@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firdaus Care · Usulan desain T6: notifikasi, laporan, integrasi</title>
+<style>
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("aset/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("aset/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --meja: #E6EAF0; --kertas: #FFFFFF; --layar: #F6F7FA;
+  --tinta: #111827; --tinta-2: #3F4859; --tinta-3: #5D6676;
+  --navy: #1C3968; --navy-hover: #24477F; --navy-900: #0F1F3D; --navy-wadah: #D6DEEE; --navy-tipis: #EEF2F8;
+  --koral: #F37A74; --koral-tua: #B8433C;
+  --merah: #B3261E; --merah-tipis: #FBE7E5; --hijau: #1E6B3A; --hijau-tipis: #E3F1E7;
+  --amber: #7A4B00; --amber-tipis: #FFE7B0;
+  --garis: #D3D9E2; --titik: #B9C1CE; --outline: #7D8AA0; --outline-chip: #A9B2C1; --batal: #ECEEF2;
+  --rail-teks: #C9D3E6;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: var(--tinta); background: var(--meja); -webkit-font-smoothing: antialiased; line-height: 1.55; overflow-x: clip; }
+::selection { background: var(--navy-wadah); color: var(--navy-900); }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--meja); }
+::-webkit-scrollbar-thumb { background: #B5BECB; border-radius: 12px; border: 3px solid var(--meja); }
+a { color: var(--navy); text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--navy-wadah); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88em; background: var(--navy-tipis); color: var(--navy-900); padding: 1px 5px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ── Dokumen ── */
+.halaman { max-width: 1256px; margin: 0 auto; padding: 0 40px; }
+section { padding: 112px 0 0; }
+h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.025em; margin: 0 0 16px; color: var(--navy-900); font-weight: 800; text-wrap: balance; }
+h3 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; color: var(--navy-900); font-weight: 800; }
+.pengantar { font-size: 18px; color: var(--tinta-2); max-width: 66ch; margin: 0 0 40px; text-wrap: pretty; }
+.catatan-bawah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
+.catatan-bawah div { border-top: 1px solid var(--garis); padding-top: 14px; font-size: 15px; color: var(--tinta-2); }
+.catatan-bawah b { display: block; color: var(--navy-900); font-size: 16px; margin-bottom: 2px; }
+
+/* ── Karcis (kertas) ── */
+.karcis-bayang { filter: drop-shadow(0 2px 2px rgba(15,31,61,.06)) drop-shadow(0 10px 18px rgba(15,31,61,.12)); }
+.karcis { background: var(--kertas); position: relative; padding: 20px 18px 24px;
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x;
+          mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x; }
+.kop { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); }
+.sobek { border: 0; border-top: 2px dashed var(--titik); margin: 14px -18px 12px; }
+.baris { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 3px 0; }
+.baris > span { color: var(--tinta-3); white-space: nowrap; }
+.baris > i { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--titik); transform: translateY(-4px); }
+.baris > b { font-weight: 700; text-align: right; white-space: nowrap; color: var(--tinta); }
+.demo { display: inline-flex; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--amber); background: var(--amber-tipis); padding: 3px 8px; border-radius: 6px; white-space: nowrap; vertical-align: 2px; }
+
+/* ── Tombol, chip, status ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 9999px; font: inherit; font-size: 15px; font-weight: 700; border: 0; cursor: pointer; white-space: nowrap; transition: background-color .2s var(--ease), box-shadow .2s var(--ease); text-decoration: none; }
+.btn svg { width: 18px; height: 18px; }
+.btn-kecil { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.btn-kecil svg { width: 16px; height: 16px; }
+.btn-isi { background: var(--navy); color: #fff; } .btn-isi:hover { background: var(--navy-hover); box-shadow: 0 2px 6px rgba(15,31,61,.25); }
+.btn-tonal { background: var(--navy-wadah); color: var(--navy-900); } .btn-tonal:hover { background: #C9D4E9; }
+.btn-garis { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--outline); } .btn-garis:hover { background: var(--navy-tipis); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; border: 0; box-shadow: inset 0 0 0 1px var(--outline-chip); color: var(--tinta-2); background: #fff; white-space: nowrap; cursor: pointer; }
+.chip:hover { background: var(--navy-tipis); }
+.chip[aria-pressed="true"], .chip.pilih { background: var(--navy-wadah); box-shadow: none; color: var(--navy-900); }
+.chip .n { font-size: 12px; color: var(--tinta-3); font-weight: 800; }
+.chip[aria-pressed="true"] .n, .chip.pilih .n { color: var(--navy-900); }
+.st { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.st svg { width: 14px; height: 14px; stroke-width: 2.4; }
+.st-navy { background: var(--navy-tipis); color: var(--navy); }
+.st-wadah { background: var(--navy-wadah); color: var(--navy-900); }
+.st-abu { background: var(--batal); color: var(--tinta-3); }
+.st-hijau { background: var(--hijau-tipis); color: var(--hijau); }
+.st-merah { background: var(--merah-tipis); color: var(--merah); }
+.st-amber { background: var(--amber-tipis); color: var(--amber); }
+.pips { display: inline-flex; gap: 3px; align-items: center; vertical-align: 1px; }
+.pips i { width: 18px; height: 6px; border-radius: 4px; background: var(--garis); transition: background-color .3s var(--ease); }
+.pips i.gagal { background: var(--merah); } .pips i.ok { background: var(--hijau); }
+
+/* ── Jendela admin (layar petugas) ── */
+.jendela { background: var(--layar); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(15,31,61,.38), 0 0 0 1px rgba(15,31,61,.06); display: grid; grid-template-columns: 72px minmax(0, 1fr); }
+.jendela.tanpa-rail { grid-template-columns: minmax(0, 1fr); }
+.rail { background: var(--navy-900); color: var(--rail-teks); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 0; }
+.rail .tanda { width: 34px; height: 34px; overflow: hidden; margin-bottom: 14px; display: block; }
+.rail .tanda img { height: 34px; width: auto; max-width: none; }
+.rail .it { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 0; font-size: 11px; font-weight: 700; line-height: 1.2; text-align: center; }
+.rail .it > span { width: 48px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+.rail .it svg { width: 19px; height: 19px; }
+.rail .it.on { color: #fff; } .rail .it.on > span { background: var(--navy-wadah); color: var(--navy-900); }
+.rail .it.baru::after { content: "baru"; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: var(--navy-900); background: var(--amber-tipis); border-radius: 4px; padding: 0 4px; margin-top: 1px; }
+.rail .pisah-rail { flex: 1; }
+.isi-admin { padding: 18px 20px 20px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.bilah { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bilah .jd { display: block; margin: 0; font-size: 22px; font-weight: 800; color: var(--navy-900); letter-spacing: -.01em; }
+.bilah .ket { font-size: 13px; color: var(--tinta-3); font-weight: 600; }
+.tab { display: flex; gap: 6px; flex-wrap: wrap; }
+.panel { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(15,31,61,.06); }
+.judul-panel { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--navy-900); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.judul-panel span { font-size: 12.5px; color: var(--tinta-3); font-weight: 600; }
+.grup { font-size: 12px; font-weight: 800; color: var(--tinta-3); display: flex; justify-content: space-between; gap: 8px; margin: 4px 2px -4px; }
+.baris-pesan { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,31,61,.06); }
+.baris-pesan .w { font-size: 16px; font-weight: 800; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.baris-pesan b { display: block; font-size: 14px; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.baris-pesan small { display: block; font-size: 12.5px; color: var(--tinta-3); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabel th { text-align: left; font-size: 12px; color: var(--tinta-3); font-weight: 800; padding: 8px 10px; border-bottom: 1px solid var(--garis); white-space: nowrap; }
+.tabel td { padding: 10px; border-bottom: 1px solid #EEF0F3; vertical-align: middle; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tabel tr:last-child td { border-bottom: 0; }
+.tabel td b { color: var(--tinta); display: block; font-weight: 700; }
+.tabel td small { display: block; font-size: 12.5px; color: var(--tinta-3); font-weight: 600; }
+.tabel .kanan { text-align: right; }
+.tabel tr.ganggu td { background: #FDF6F5; }
+
+/* ── Pembuka: jam 24 ── */
+.hero { max-width: 1440px; margin: 0 auto; padding: 40px 40px; display: grid; grid-template-columns: minmax(300px, 1fr) 340px minmax(0, 600px); gap: 44px; align-items: center; min-height: 100vh; }
+.lockup { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+.lockup .logo-navy { background: var(--navy-900); border-radius: 12px; padding: 10px 14px; display: flex; }
+.lockup .logo-navy img { height: 32px; width: auto; display: block; }
+.lockup .nama { font-size: 15px; color: var(--tinta-2); line-height: 1.35; }
+.lockup .nama b { display: block; font-size: 18px; color: var(--navy-900); }
+.hero h1 { font-size: 54px; line-height: 1.04; letter-spacing: -.035em; margin: 0 0 22px; color: var(--navy-900); font-weight: 800; text-wrap: balance; }
+.hero .lead { font-size: 18px; color: var(--tinta-2); margin: 0 0 30px; text-wrap: pretty; }
+.slip-status { padding: 22px 22px 28px; }
+.slip-status .kop { margin-bottom: 8px; }
+.slip-status a { font-weight: 800; }
+
+.jam24 { position: relative; width: 340px; height: 340px; margin: 0 auto; }
+.jam24 svg.cincin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jam24 .titik-jam { cursor: pointer; }
+.jam24 .titik-jam circle { transition: r .3s var(--ease), stroke-width .3s var(--ease), fill .3s var(--ease); }
+.jam24 .jarum { transition: transform .7s var(--ease); transform-origin: 170px 170px; }
+.piring { position: absolute; inset: 92px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 1px 2px rgba(15,31,61,.06), 0 12px 26px -12px rgba(15,31,61,.28); padding: 10px; }
+.piring .j { font-size: 44px; font-weight: 800; color: var(--navy-900); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.piring .h { font-size: 13px; font-weight: 700; color: var(--tinta-3); margin-top: 6px; }
+.piring .st { margin-top: 10px; }
+.ganti-isi { animation: naik .45s var(--ease); }
+@keyframes naik { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.daftar-jam { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.henti { width: 100%; display: grid; grid-template-columns: 58px 14px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; background: transparent; border: 0; padding: 8px 12px 8px 4px; border-radius: 12px; font: inherit; color: inherit; cursor: pointer; transition: background-color .25s var(--ease), box-shadow .25s var(--ease); }
+.henti:hover { background: rgba(255,255,255,.55); }
+.henti .w { font-size: 16px; font-weight: 800; color: var(--navy-900); text-align: right; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.henti .w small { display: block; font-size: 11px; font-weight: 700; color: var(--tinta-3); }
+.henti .bulat { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--navy); background: var(--meja); }
+.henti.ganggu .bulat { box-shadow: inset 0 0 0 2.5px var(--merah); }
+.henti.pulih .bulat { box-shadow: inset 0 0 0 2.5px var(--hijau); }
+.henti b { display: block; font-size: 14.5px; color: var(--navy-900); line-height: 1.3; }
+.henti .d { display: block; font-size: 12.5px; color: var(--tinta-3); font-weight: 600; line-height: 1.35; }
+.henti[aria-pressed="true"] { background: #fff; border-radius: 0 12px 12px 0;
+  -webkit-mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 12px; mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 12px; }
+.daftar-jam li:has(> .henti[aria-pressed="true"]) { filter: drop-shadow(0 6px 10px rgba(15,31,61,.12)); }
+.henti[aria-pressed="true"] .bulat { background: var(--navy); }
+.henti.ganggu[aria-pressed="true"] .bulat { background: var(--merah); }
+.henti.pulih[aria-pressed="true"] .bulat { background: var(--hijau); }
+.kendali { display: flex; align-items: center; gap: 12px; margin: 14px 0 0 72px; font-size: 13px; color: var(--tinta-3); font-weight: 600; }
+.kendali kbd { font: inherit; font-weight: 800; color: var(--tinta-2); background: #fff; border-radius: 4px; padding: 0 5px; box-shadow: inset 0 -1px 0 var(--garis); }
+.btn-putar .jeda { display: none; } .diputar .btn-putar .jeda { display: block; } .diputar .btn-putar .main { display: none; }
+
+#layar-malam { height: 660px; }
+#layar-malam .isi-admin { position: relative; padding: 0; }
+.momen { position: absolute; inset: 0; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s linear .45s; overflow: hidden; }
+.momen.aktif { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease) .05s, transform .45s var(--ease), visibility 0s; }
+.momen .bawah { margin-top: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.momen .bawah .ket { font-size: 12.5px; color: var(--tinta-3); font-weight: 600; }
+.btn.mati { background: var(--batal); color: var(--tinta-3); box-shadow: none; cursor: default; }
+.status-ganti { transition: background-color .3s var(--ease), color .3s var(--ease); }
+
+/* ── Grafik ── */
+.grafik-kolom { position: relative; height: 180px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 2px; padding: 0 0 0 34px; border-bottom: 1px solid var(--titik); }
+.grafik-kolom .sumbu { position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none; }
+.grafik-kolom .sumbu span { position: absolute; left: 0; right: 0; border-top: 1px solid #E8EBF0; font-size: 11px; color: var(--tinta-3); font-weight: 700; line-height: 0; }
+.grafik-kolom .sumbu span em { font-style: normal; position: absolute; left: 0; top: -1px; background: #fff; padding-right: 4px; font-variant-numeric: tabular-nums; }
+.kolom { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
+.kolom i { display: block; width: min(100%, 26px); background: var(--navy); border-radius: 4px 4px 0 0; transition: height .5s var(--ease), background-color .2s var(--ease); }
+.kolom.lemah i { background: #A9B8D3; }
+.kolom:hover i, .kolom:focus-visible i { background: var(--navy-hover); }
+.label-x { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding-left: 34px; margin-top: 6px; font-size: 11px; color: var(--tinta-3); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--navy-900); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .15s; box-shadow: 0 6px 14px rgba(15,31,61,.25); font-variant-numeric: tabular-nums; }
+.tip b { color: #fff; font-size: 14px; }
+.tip span { color: var(--rail-teks); font-weight: 600; }
+.tip.tampil { opacity: 1; }
+.batang { display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 14px; padding: 4px 0; color: var(--tinta-2); font-weight: 600; }
+.batang .jalur { height: 12px; position: relative; }
+.batang .jalur i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); border-radius: 0 4px 4px 0; transition: width .5s var(--ease); }
+.batang.titik-termal .jalur i { background: radial-gradient(circle, var(--navy) 2.2px, transparent 2.6px) 0 0 / 6px 6px; border-radius: 0; }
+.batang b { text-align: right; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.target { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; border-bottom: 2px dotted var(--titik); }
+.target:last-child { border-bottom: 0; }
+.target .nm { font-size: 14px; color: var(--tinta-2); font-weight: 700; }
+.target .nl { font-size: 26px; font-weight: 800; color: var(--tinta); letter-spacing: -.02em; text-align: right; grid-row: span 2; align-self: center; font-variant-numeric: tabular-nums; }
+.target .peluru { position: relative; height: 10px; background: var(--batal); border-radius: 9999px; margin-top: 6px; }
+.target .peluru i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9999px; background: var(--navy); transition: width .5s var(--ease); }
+.target .peluru s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--navy-900); }
+.target .ket-t { grid-column: 1 / -1; font-size: 12.5px; font-weight: 700; color: var(--hijau); margin-top: 4px; display: flex; gap: 6px; align-items: center; }
+.target .ket-t svg { width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* ── Laporan ── */
+.laporan-atas { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.segmen { display: inline-flex; background: #fff; border-radius: 12px; padding: 3px; box-shadow: inset 0 0 0 1px var(--garis); }
+.segmen button { font: inherit; font-size: 14px; font-weight: 700; color: var(--tinta-2); background: transparent; border: 0; border-radius: 8px; height: 34px; padding: 0 14px; cursor: pointer; }
+.segmen button[aria-pressed="true"] { background: var(--navy-wadah); color: var(--navy-900); }
+.laporan-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+.laporan-grid .panel { padding: 16px 18px; }
+.laporan-bawah { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.laporan-bawah .panel { padding: 16px 18px; }
+.sub-lap { font-size: 12px; font-weight: 800; color: var(--tinta-3); margin: 2px 0 2px; }
+.bintang { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; color: var(--tinta-2); padding: 3px 0; }
+.bintang-l { display: inline-flex; align-items: center; gap: 3px; } .bintang-l svg.i, svg.i.bintang-i { width: 13px; height: 13px; fill: var(--navy); stroke: var(--navy); stroke-width: 1.6; }
+.nilai-b { display: inline-flex; align-items: center; gap: 4px; }
+.bintang .jalur { height: 10px; background: var(--batal); border-radius: 9999px; overflow: hidden; }
+.bintang .jalur i { display: block; height: 100%; background: var(--navy); border-radius: 9999px; }
+.bintang b { text-align: right; font-variant-numeric: tabular-nums; }
+.kutip { font-size: 14px; color: var(--tinta-2); border-top: 1px solid var(--garis); margin-top: 10px; padding-top: 10px; }
+.kutip p { margin: 0 0 6px; }
+.kutip small { color: var(--tinta-3); font-weight: 700; }
+.cetak { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 40px; }
+.a4 { aspect-ratio: 210 / 297; background: #fff; box-shadow: 0 1px 2px rgba(15,31,61,.08), 0 18px 34px -16px rgba(15,31,61,.3); padding: 22px 20px; font-size: 7.5px; color: var(--tinta-2); display: flex; flex-direction: column; gap: 7px; transform: rotate(-1.4deg); }
+.a4 .kp { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--navy-900); padding-bottom: 6px; }
+.a4 .kp img { height: 18px; background: var(--navy-900); padding: 3px 5px; border-radius: 3px; }
+.a4 .kp b { font-size: 9px; color: var(--navy-900); }
+.a4 .ang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.a4 .ang div { border: 1px solid var(--garis); border-radius: 3px; padding: 4px; }
+.a4 .ang b { display: block; font-size: 11px; color: var(--tinta); }
+.a4 .kol { display: flex; align-items: flex-end; gap: 1.5px; height: 44px; border-bottom: 1px solid var(--titik); }
+.a4 .kol i { flex: 1; background: var(--navy); border-radius: 1px 1px 0 0; }
+.a4 .bt { display: grid; grid-template-columns: 56px 1fr 18px; gap: 4px; align-items: center; }
+.a4 .bt s { height: 5px; background: var(--navy); display: block; }
+.a4 .kaki { margin-top: auto; border-top: 1px solid var(--garis); padding-top: 5px; display: flex; justify-content: space-between; color: var(--tinta-3); }
+
+/* ── Pengingat ── */
+.aturan td:first-child b { font-size: 15px; }
+.contoh-pesan { padding: 22px 22px 26px; }
+.contoh-pesan .tpl { font-size: 15px; line-height: 1.6; color: var(--tinta-2); margin: 8px 0 0; }
+.contoh-pesan .tpl em { font-style: normal; font-weight: 800; color: var(--navy); background: var(--navy-tipis); border-radius: 4px; padding: 0 3px; }
+.legenda-st { padding: 22px 22px 26px; }
+.legenda-st .kop { margin-bottom: 6px; }
+.legenda-st .r { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dotted var(--titik); font-size: 14px; color: var(--tinta-2); }
+.legenda-st .r:last-child { border-bottom: 0; }
+.legenda-st .r .st { justify-self: start; }
+#pengingat .dua > .panel { grid-row: span 2; }
+#pengingat .dua > .karcis-bayang { grid-column: 2; }
+.status-pesan { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.status-pesan div { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tinta-2); background: #fff; border-radius: 12px; padding: 12px 14px; flex: 1 1 150px; box-shadow: 0 1px 2px rgba(15,31,61,.06); }
+
+/* ── WA demo ── */
+.wa { display: grid; grid-template-columns: 300px minmax(0, 1fr) 290px; height: 640px; }
+.wa .daftar-wa { border-right: 1px solid var(--garis); background: #fff; display: flex; flex-direction: column; min-height: 0; }
+.wa .saring { padding: 14px; display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--garis); }
+.wa .cari { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 9999px; background: var(--layar); color: var(--tinta-3); font-size: 13.5px; width: 100%; margin-bottom: 4px; }
+.wa .cari svg { width: 16px; height: 16px; }
+.wa ul { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.wa li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 14px; border-bottom: 1px solid #F0F2F5; font-size: 13px; }
+.wa li b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.wa li span { color: var(--tinta-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wa li p { grid-column: 1 / -1; margin: 0; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa li.on { background: var(--navy-wadah); }
+.wa .obrolan { background: #EFEAE2; display: flex; flex-direction: column; min-height: 0; }
+.wa .kepala-ob { background: var(--navy-900); color: #fff; padding: 12px 18px; display: flex; align-items: center; gap: 12px; }
+.wa .kepala-ob .av { width: 36px; height: 36px; border-radius: 50%; background: var(--navy-wadah); color: var(--navy-900); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.wa .kepala-ob b { display: block; font-size: 15px; }
+.wa .kepala-ob small { font-size: 12px; color: var(--rail-teks); font-weight: 600; }
+.wa .gulir { flex: 1; overflow: hidden; padding: 14px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.wa .gulir > * { flex-shrink: 0; }
+.wa .tgl { align-self: center; background: #fff; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--tinta-3); padding: 3px 10px; }
+.gelembung { max-width: 420px; background: #fff; border-radius: 4px 14px 14px 14px; padding: 9px 12px 7px; font-size: 14px; line-height: 1.5; color: var(--tinta); box-shadow: 0 1px 1px rgba(15,31,61,.08); }
+.gelembung .jn { font-size: 12px; font-weight: 800; color: var(--tinta-3); }
+.gelembung .wk { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.gelembung .wk svg { width: 15px; height: 15px; color: var(--navy); stroke-width: 2.2; }
+.gelembung.pilih { box-shadow: 0 0 0 2px var(--navy); }
+.gelembung .tombol-wa { display: block; border-top: 1px solid var(--garis); margin: 8px -12px -7px; padding: 8px 12px; text-align: center; color: var(--navy); font-weight: 800; font-size: 13.5px; }
+.wa .rinci { background: #fff; border-left: 1px solid var(--garis); padding: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; overflow: hidden; }
+.wa .rinci .lbl-r { margin: 0; font-size: 12px; font-weight: 800; color: var(--tinta-3); }
+.wa .rinci .baris { font-size: 13px; padding: 2px 0; }
+.wa .var { display: flex; flex-wrap: wrap; gap: 6px; }
+.wa .var code { font-size: 12px; }
+.log-push, .wa .log-push { list-style: none; margin: 0 0 0 5px; padding: 0; border-left: 2px solid var(--garis); overflow: visible; }
+.log-push li, .wa .log-push li { position: relative; display: block; padding: 0 0 10px 14px; border: 0; color: var(--tinta-2); font-size: 13px; }
+.log-push li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); }
+.log-push li b { font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Integrasi ── */
+.tiga-saat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+.saat { padding: 18px 18px 22px; }
+.saat .w { font-size: 28px; font-weight: 800; color: var(--navy-900); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.saat p { margin: 6px 0 10px; font-size: 14px; color: var(--tinta-2); }
+.integ { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.integ .panel { padding: 14px 16px; }
+.log { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.log li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EEF0F3; align-items: center; color: var(--tinta-2); }
+.log li:last-child { border-bottom: 0; }
+.log li .w { font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.log li b { font-weight: 700; color: var(--tinta); }
+.json { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; line-height: 1.55; background: var(--navy-900); color: #DCE4F3; border-radius: 10px; padding: 12px 14px; margin: 10px 0 0; white-space: pre; overflow: hidden; }
+.json .k { color: #9FB6E0; } .json .s { color: #F4D58D; } .json .n { color: #B5E3C1; }
+.aksi-ganggu { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(15,31,61,.06); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.aksi-ganggu .btn { align-self: flex-start; }
+.aksi-ganggu p { margin: 4px 0 6px; font-size: 14px; color: var(--tinta-2); max-width: 62ch; }
+.uji { padding: 18px 18px 22px; margin-top: 16px; }
+
+/* ── Persetujuan ── */
+.dua { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.dua > *, .integ > *, .laporan-grid > *, .laporan-bawah > *, .persetujuan > *, .cetak > * { min-width: 0; }
+.teknik { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.teknik dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 14px 20px; font-size: 15px; color: var(--tinta-2); }
+.teknik dt { font-weight: 800; color: var(--tinta); }
+.teknik dd { margin: 0; }
+.persetujuan { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-bottom: 120px; }
+.struk-setuju { padding: 30px 30px 38px; }
+.cek { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 15px 0; border-bottom: 2px dotted var(--titik); font-size: 16px; color: var(--tinta-2); }
+.cek:last-child { border-bottom: 0; }
+.cek .kotak-cek { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--navy); background: #fff; margin-top: 2px; }
+.cek b { display: block; color: var(--tinta); }
+.ganti { font-size: 15px; color: var(--tinta-2); }
+.ganti dl { margin: 0; display: grid; grid-template-columns: 180px 1fr; gap: 12px 20px; }
+.ganti dt { font-weight: 700; color: var(--tinta); } .ganti dd { margin: 0; }
+.gulir-x { overflow-x: auto; position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  .momen, .momen.aktif, .jarum, .ganti-isi, .kolom i, .batang .jalur i, .target .peluru i, .henti, .titik-jam circle, .pips i, .status-ganti { transition: none !important; animation: none !important; }
+  .momen { transform: none; } html { scroll-behavior: auto; }
+}
+@media (max-width: 1240px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero > .tengah { grid-column: 1; grid-row: 2; }
+  .hero > .jendela { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .wa { grid-template-columns: 260px minmax(0, 1fr); } .wa .rinci { display: none; }
+  .laporan-bawah { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero > .tengah, .hero > .jendela { grid-column: 1; grid-row: auto; }
+  .dua, .persetujuan, .teknik, .integ, .laporan-grid, .cetak { grid-template-columns: 1fr; }
+  .catatan-bawah, .tiga-saat { grid-template-columns: 1fr; gap: 16px; }
+  .cetak .a4 { max-width: 300px; }
+}
+@media (max-width: 760px) {
+  .halaman, .hero { padding-left: 20px; padding-right: 20px; }
+  section { padding-top: 80px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 28px; gap: 22px; }
+  .hero > div:first-child { display: contents; }
+  .lockup { order: 1; margin-bottom: 0; } .hero h1 { order: 2; font-size: 38px; margin: 0; } .hero .lead { order: 3; margin: 0; font-size: 17px; }
+  .hero > .tengah { order: 4; } .hero > .jendela { order: 5; align-self: stretch; } .hero > div:first-child > .karcis-bayang { order: 6; }
+  .baris-pesan { grid-template-columns: 44px minmax(0, 1fr); row-gap: 6px; } .baris-pesan > .st { grid-column: 2; justify-self: start; } .baris-pesan b, .baris-pesan small { white-space: normal; }
+  .legenda-st .r { grid-template-columns: 1fr; gap: 6px; }
+  #pengingat .dua > .karcis-bayang { grid-column: auto; }
+  .jam24 { width: 260px; height: 260px; } .piring { inset: 66px; } .piring .j { font-size: 32px; } .piring .h { font-size: 11.5px; margin-top: 4px; } .piring .st { margin-top: 6px; }
+  .daftar-jam { flex-direction: row; overflow-x: auto; gap: 8px; margin: 16px -20px 0; padding: 4px 20px 10px; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
+  .daftar-jam li { flex: none; scroll-snap-align: start; }
+  .henti { width: 168px; grid-template-columns: auto; gap: 2px; padding: 10px 12px; background: rgba(255,255,255,.5); }
+  .henti .w { text-align: left; } .henti .w small { display: inline; margin-left: 4px; } .henti .bulat, .henti .d { display: none; }
+  h2 { font-size: 30px; } .pengantar { font-size: 16px; }
+  .kendali { margin-left: 0; } .kendali .petunjuk { display: none; }
+  .jendela { grid-template-columns: 1fr; } .jendela .rail { display: none; }
+  #layar-malam { height: 900px; }
+  .wa { grid-template-columns: 1fr; height: auto; } .wa .daftar-wa { display: none; } .wa .obrolan { height: 560px; }
+  .laporan-bawah { grid-template-columns: 1fr; }
+  .teknik dl, .ganti dl { grid-template-columns: 1fr; gap: 4px 0; } .teknik dd, .ganti dd { margin-bottom: 10px; }
+  .batang { grid-template-columns: 110px minmax(0, 1fr) 44px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+  <symbol id="i-papan" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-grafik" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11M13 17V7M18 17v-4"/></symbol>
+  <symbol id="i-loket" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-centang" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lonceng" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-laporan" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6M8 18v-3M12 18v-6M16 18v-4"/></symbol>
+  <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-sinyal" viewBox="0 0 24 24"><path d="M3 20h.01M8 20v-4M13 20v-8M18 20V8"/></symbol>
+  <symbol id="i-putar" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-jeda" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-cetak" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect width="20" height="9" x="2" y="9" rx="2"/><path d="M6 14h12v8H6z"/></symbol>
+  <symbol id="i-kirim" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-petir" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-peringatan" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-hp" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bintang" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-centang2" viewBox="0 0 24 24"><path d="M18 7 7.5 17.5 3 13"/><path d="m22 7-8.5 8.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="malam">
+  <div>
+    <div class="lockup">
+      <span class="logo-navy"><img src="aset/logo-firdaus-hospital.png" alt="Logo Firdaus Hospital"></span>
+      <span class="nama"><b>Firdaus Care</b>Usulan desain T6 · notifikasi, laporan, integrasi</span>
+    </div>
+    <h1>Yang dikerjakan sistem saat loket tutup.</h1>
+    <p class="lead">Pengingat malam, jadwal baru tengah malam, laporan pagi, dan kirim ulang saat BPJS terganggu. Pilih satu jam di dial, dan layar petugas menunjukkan apa yang terjadi saat itu.</p>
+    <div class="karcis-bayang"><div class="karcis slip-status">
+      <div class="kop">Status usulan</div>
+      <div class="baris"><span>Struktur</span><i></i><b>Saat loket tutup</b></div>
+      <div class="baris"><span>Pengingat</span><i></i><b>Panel antrean kirim</b></div>
+      <div class="baris"><span>Laporan</span><i></i><b class="num">7 &amp; 30 hari · CSV · PDF</b></div>
+      <div class="baris"><span>WA demo</span><i></i><b>Percakapan + log push</b></div>
+      <div class="baris"><span>Integrasi</span><i></i><b>Gangguan &amp; kirim ulang</b></div>
+      <div class="baris"><span>Status</span><i></i><b><a href="#persetujuan">Menunggu persetujuan</a></b></div>
+    </div></div>
+  </div>
+
+  <nav class="tengah" aria-label="Jam kerja sistem dalam satu malam">
+    <div class="jam24">
+      <svg class="cincin" viewBox="0 0 340 340" aria-hidden="true">
+        <g id="dial-dasar"></g>
+        <g class="jarum" id="jarum"><line x1="170" y1="170" x2="170" y2="30" stroke="#0F1F3D" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="30" r="4" fill="#0F1F3D"/></g>
+        <g id="dial-titik"></g>
+      </svg>
+      <div class="piring" aria-hidden="true"><span class="j" id="piring-jam">19.00</span><span class="h" id="piring-hari">Selasa, 24 November</span><span class="st st-wadah" id="piring-tugas">Pengingat H-1</span></div>
+    </div>
+    <ol class="daftar-jam">
+      <li><button class="henti" type="button" data-ke="0" aria-pressed="true" aria-controls="layar-malam"><span class="w">19.00<small>Selasa</small></span><span class="bulat"></span><span><b>Pengingat H-1 berangkat</b><span class="d">142 pesan WA + push · Pengingat</span></span></button></li>
+      <li><button class="henti" type="button" data-ke="1" aria-pressed="false" aria-controls="layar-malam"><span class="w">00.05<small>Rabu</small></span><span class="bulat"></span><span><b>Jadwal &amp; slot dibuat</b><span class="d">Tugas terjadwal · Integrasi</span></span></button></li>
+      <li><button class="henti" type="button" data-ke="2" aria-pressed="false" aria-controls="layar-malam"><span class="w">06.00</span><span class="bulat"></span><span><b>Laporan kemarin siap</b><span class="d">Kunjungan, tunggu, no-show · Laporan</span></span></button></li>
+      <li><button class="henti" type="button" data-ke="3" aria-pressed="false" aria-controls="layar-malam"><span class="w">07.00</span><span class="bulat"></span><span><b>Pengingat 2 jam sebelum jadwal</b><span class="d">Masuk WA &amp; HP pasien · WA demo</span></span></button></li>
+      <li><button class="henti ganggu" type="button" data-ke="4" aria-pressed="false" aria-controls="layar-malam"><span class="w">09.30</span><span class="bulat"></span><span><b>BPJS Antrean terganggu</b><span class="d">Kirim ulang otomatis · Integrasi</span></span></button></li>
+      <li><button class="henti pulih" type="button" data-ke="5" aria-pressed="false" aria-controls="layar-malam"><span class="w">09.41</span><span class="bulat"></span><span><b>BPJS pulih sendiri</b><span class="d">12 task ID terkirim · Integrasi</span></span></button></li>
+    </ol>
+    <div class="kendali">
+      <button class="btn btn-tonal btn-kecil btn-putar" type="button" id="putar-malam"><svg class="i main"><use href="#i-putar"/></svg><svg class="i jeda"><use href="#i-jeda"/></svg><span class="lbl-putar">Putar malam</span></button>
+      <span class="petunjuk">atau <kbd>↑</kbd> <kbd>↓</kbd></span>
+    </div>
+  </nav>
+
+  <p class="sr" aria-live="polite" id="layar-ket">19.00 Selasa, halaman Pengingat: 38 pengingat H-1 siap dikirim.</p>
+  <div class="jendela" id="layar-malam" aria-label="Layar petugas pada jam yang dipilih">
+    <nav class="rail" aria-hidden="true">
+      <span class="tanda"><img src="aset/logo-firdaus-hospital.png" alt=""></span>
+      <span class="it"><span><svg class="i"><use href="#i-papan"/></svg></span>Antrean</span>
+      <span class="it"><span><svg class="i"><use href="#i-grafik"/></svg></span>Hari ini</span>
+      <span class="it" data-rail="2"><span><svg class="i"><use href="#i-laporan"/></svg></span>Laporan</span>
+      <span class="it" data-rail="0"><span><svg class="i"><use href="#i-lonceng"/></svg></span>Pengingat</span>
+      <span class="it"><span><svg class="i"><use href="#i-kalender"/></svg></span>Jadwal</span>
+      <span class="pisah-rail"></span>
+      <span class="it" data-rail="3"><span><svg class="i"><use href="#i-pesan"/></svg></span>WA demo</span>
+      <span class="it" data-rail="1 4 5"><span><svg class="i"><use href="#i-sinyal"/></svg></span>Integrasi</span>
+    </nav>
+    <div class="isi-admin">
+
+      <!-- 0 · 19.00 Pengingat -->
+      <div class="momen aktif" aria-hidden="false">
+        <div class="bilah"><span class="jd">Pengingat</span><span class="ket num">Selasa 24 Nov · <span id="jam-kirim">19.00</span></span></div>
+        <div class="tab"><span class="chip pilih">Akan dikirim <span class="n num" id="n-antre">38</span></span><span class="chip">Terkirim hari ini <span class="n num" id="n-kirim">104</span></span><span class="chip">Gagal <span class="n num">0</span></span></div>
+        <div class="grup"><span>Pengingat H-1 · besok Rabu 25 Nov</span><span class="num">19.00</span></div>
+        <div class="baris-pesan"><span class="w">19.00</span><div><b>Rahmawati · Lab gula darah puasa 07.30</b><small>WA + push · puasa mulai 22.00</small></div><span class="st st-navy status-ganti" data-kirim>Antre</span></div>
+        <div class="baris-pesan"><span class="w">19.00</span><div><b>Hendra · Hemodialisa 07.00</b><small>WA · minta konfirmasi hadir</small></div><span class="st st-navy status-ganti" data-kirim>Antre</span></div>
+        <div class="baris-pesan"><span class="w">19.00</span><div><b>Siti · Poli Penyakit Dalam 09.00</b><small>dr. Rizki Savina, Sp.PD · nomor PD-012</small></div><span class="st st-navy status-ganti" data-kirim>Antre</span></div>
+        <div class="baris-pesan"><span class="w">19.00</span><div><b>Budi · Poli Anak 10.00</b><small>dr. Jully Kasie, Sp.A · nomor AN-007</small></div><span class="st st-navy status-ganti" data-kirim>Antre</span></div>
+        <div class="grup"><span>Batas bayar MCU</span><span class="num">19.20</span></div>
+        <div class="baris-pesan"><span class="w">19.20</span><div><b>Yusuf · MCU Paket Karyawan</b><small>VA Bank simulasi · batal otomatis bila lewat</small></div><span class="st st-amber">Menunggu bayar</span></div>
+        <div class="bawah"><span class="btn btn-isi btn-kecil" id="btn-kirim"><svg class="i"><use href="#i-kirim"/></svg>Kirim sekarang (demo)</span><span class="ket" id="ket-kirim">Jam demo tetap 09.30, jadi tombol ini mengirim antrean tanpa menunggu jamnya.</span></div>
+      </div>
+
+      <!-- 1 · 00.05 Tugas terjadwal -->
+      <div class="momen" aria-hidden="true">
+        <div class="bilah"><span class="jd">Integrasi</span><span class="ket num">Rabu 25 Nov · 00.05</span></div>
+        <div class="tab"><span class="chip">Sistem luar</span><span class="chip pilih">Tugas terjadwal</span><span class="chip">Log</span></div>
+        <div class="panel" style="padding:6px 8px">
+          <table class="tabel">
+            <thead><tr><th scope="col">Tugas</th><th scope="col">Jadwal</th><th scope="col">Terakhir</th><th scope="col">Hasil</th></tr></thead>
+            <tbody>
+              <tr><td><b>Buat sesi praktik</b><small>14 hari ke depan</small></td><td>00.05</td><td>00.05</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>126 sesi</span></td></tr>
+              <tr><td><b>Buat slot penunjang</b><small>lab, radiologi, HD, MCU</small></td><td>00.15</td><td>kemarin 00.15</td><td><span class="st st-abu">Menunggu</span></td></tr>
+              <tr><td><b>Pengingat</b><small>H-1, 2 jam, bayar, HD</small></td><td>tiap menit</td><td>00.05</td><td><span class="st st-abu">0 antre</span></td></tr>
+              <tr><td><b>Tutup sesi berakhir</b><small>tandai tidak hadir</small></td><td>tiap 5 menit</td><td>00.05</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>0 baru</span></td></tr>
+              <tr><td><b>Kirim ulang integrasi</b><small>antre gagal kirim</small></td><td>tiap 30 detik</td><td>00.04</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>kosong</span></td></tr>
+              <tr><td><b>Rekap laporan harian</b><small>data kemarin</small></td><td>06.00</td><td>kemarin 06.00</td><td><span class="st st-abu">Menunggu</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bawah"><span class="ket">Tugas berjalan di dalam API. Bila server mati semalam, tugas yang terlewat dijalankan saat server hidup lagi.</span></div>
+      </div>
+
+      <!-- 2 · 06.00 Laporan -->
+      <div class="momen" aria-hidden="true">
+        <div class="bilah"><span class="jd">Laporan</span><span class="ket num">Rabu 25 Nov · 06.00 · <span class="demo">DATA DEMO</span></span></div>
+        <div class="tab"><span class="chip">Kemarin</span><span class="chip pilih">7 hari</span><span class="chip">30 hari</span></div>
+        <div class="panel" style="padding:4px 14px">
+          <div class="target"><span class="nm">Daftar online</span><span class="nl">58%</span><div class="peluru"><i style="width:58%"></i><s style="left:50%"></s></div></div>
+          <div class="target"><span class="nm">Tunggu di admisi</span><span class="nl">11 mnt</span><div class="peluru"><i style="width:37%"></i><s style="left:60%"></s></div></div>
+          <div class="target"><span class="nm">Tidak hadir</span><span class="nl">7,4%</span><div class="peluru"><i style="width:74%"></i><s style="left:100%"></s></div></div>
+        </div>
+        <div class="panel" style="padding:12px 14px">
+          <div class="judul-panel">Kunjungan per hari <span class="num">1.853 dalam 7 hari</span></div>
+          <div class="grafik-kolom" style="height:110px" data-mini="1"></div>
+          <div class="label-x"><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span><span>Sen</span><span>Sel</span></div>
+        </div>
+        <div class="bawah"><span class="btn btn-tonal btn-kecil"><svg class="i"><use href="#i-unduh"/></svg>Unduh CSV</span><span class="btn btn-garis btn-kecil"><svg class="i"><use href="#i-cetak"/></svg>Cetak PDF</span></div>
+      </div>
+
+      <!-- 3 · 07.00 WA demo -->
+      <div class="momen" aria-hidden="true">
+        <div class="bilah"><span class="jd">WA demo</span><span class="ket num">Rabu 25 Nov · 07.00</span></div>
+        <div class="tab"><span class="chip">Semua</span><span class="chip pilih">Pengingat <span class="n num">61</span></span><span class="chip">Antrean</span><span class="chip">Hasil</span><span class="chip">Tagihan</span></div>
+        <div class="panel" style="overflow:hidden;background:#EFEAE2;display:flex;flex-direction:column;gap:10px;padding:14px;flex:1">
+          <span class="tgl" style="align-self:center;background:#fff;border-radius:8px;font-size:12px;font-weight:800;color:var(--tinta-3);padding:3px 10px">0812 0000 0003 · Rahmawati</span>
+          <div class="gelembung"><span class="jn">Pengingat H-1</span><br>Halo Ibu Rahmawati, besok Rabu 25 November Anda terjadwal di Laboratorium pukul 07.30. Puasa mulai pukul 22.00, boleh minum air putih.<span class="wk">Selasa 19.00 <svg class="i"><use href="#i-centang2"/></svg></span></div>
+          <div class="gelembung pilih"><span class="jn">Pengingat 2 jam</span><br>Pemeriksaan gula darah puasa pukul 07.30. Check-in di kiosk lantai 1 mulai 07.00. Kode booking LAB-0412.<span class="wk">07.00 <svg class="i"><use href="#i-centang2"/></svg></span><span class="tombol-wa">Lihat karcis</span></div>
+        </div>
+        <div class="bawah"><span class="st st-hijau"><svg class="i"><use href="#i-hp"/></svg>Push ke aplikasi 07.00.02</span><span class="ket">Pesan yang sama masuk ke HP lewat saluran Pengingat &amp; tagihan.</span></div>
+      </div>
+
+      <!-- 4 · 09.30 Integrasi gangguan -->
+      <div class="momen" aria-hidden="true">
+        <div class="bilah"><span class="jd">Integrasi</span><span class="ket num">Rabu 25 Nov · <span id="jam-integ">09.30</span></span></div>
+        <div class="tab"><span class="chip pilih">Sistem luar</span><span class="chip">Tugas terjadwal</span><span class="chip">Log</span></div>
+        <div class="panel" style="padding:6px 8px">
+          <table class="tabel">
+            <thead><tr><th scope="col">Sistem</th><th scope="col" class="kanan">24 jam</th><th scope="col" class="kanan">Gagal</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>SIMRS</b><small>No. RM &amp; kunjungan</small></td><td class="kanan">1.204</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr class="ganggu" id="baris-bpjs"><td><b>BPJS Antrean</b><small>task ID 1–7 · <span class="pips" id="pips-bpjs"><i></i><i></i><i></i></span></small></td><td class="kanan">876</td><td class="kanan" id="gagal-bpjs" style="color:var(--merah);font-weight:800">12</td><td><span class="st st-merah" id="st-bpjs"><svg class="i"><use href="#i-peringatan"/></svg>Gangguan · antre 12</span></td></tr>
+              <tr><td><b>BPJS VClaim</b><small>cek peserta, SEP</small></td><td class="kanan">412</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr><td><b>SATUSEHAT</b><small>Encounter</small></td><td class="kanan">298</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr><td><b>WhatsApp</b><small>pesan pasien</small></td><td class="kanan">418</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" style="padding:10px 14px">
+          <ul class="log" id="log-integ">
+            <li><span class="w">09.30.04</span><span><b>BPJS Antrean</b> · updatewaktu task 3 · HTTP 503</span><span class="st st-merah">Gagal</span></li>
+            <li><span class="w">09.30.34</span><span><b>BPJS Antrean</b> · kirim ulang 12 task ID</span><span class="st st-merah">Gagal</span></li>
+          </ul>
+        </div>
+        <div class="bawah"><span class="btn btn-tonal btn-kecil"><svg class="i"><use href="#i-ulang"/></svg>Uji koneksi</span><span class="ket">Dicoba lagi 09.31.34, lalu tiap 2 menit sampai pulih.</span></div>
+      </div>
+
+      <!-- 5 · 09.41 Integrasi pulih -->
+      <div class="momen" aria-hidden="true">
+        <div class="bilah"><span class="jd">Integrasi</span><span class="ket num">Rabu 25 Nov · 09.41</span></div>
+        <div class="tab"><span class="chip pilih">Sistem luar</span><span class="chip">Tugas terjadwal</span><span class="chip">Log</span></div>
+        <div class="panel" style="padding:6px 8px">
+          <table class="tabel">
+            <thead><tr><th scope="col">Sistem</th><th scope="col" class="kanan">24 jam</th><th scope="col" class="kanan">Gagal</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>SIMRS</b><small>No. RM &amp; kunjungan</small></td><td class="kanan">1.204</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr><td><b>BPJS Antrean</b><small>task ID 1–7 · <span class="pips"><i class="gagal"></i><i class="gagal"></i><i class="ok"></i></span></small></td><td class="kanan">888</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Pulih · 12 terkirim</span></td></tr>
+              <tr><td><b>BPJS VClaim</b><small>cek peserta, SEP</small></td><td class="kanan">412</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr><td><b>SATUSEHAT</b><small>Encounter</small></td><td class="kanan">298</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+              <tr><td><b>WhatsApp</b><small>pesan pasien</small></td><td class="kanan">418</td><td class="kanan">0</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" style="padding:10px 14px">
+          <ul class="log">
+            <li><span class="w">09.41.34</span><span><b>BPJS Antrean</b> · 12 task ID terkirim dengan jam asli</span><span class="st st-hijau">Pulih</span></li>
+            <li><span class="w">09.42.10</span><span><b>Uji koneksi</b> · 212 ms · admin.it</span><span class="st st-hijau">200</span></li>
+          </ul>
+        </div>
+        <div class="bawah"><span class="ket">Tidak ada yang perlu dilakukan petugas. Task ID BPJS hari ini tetap 98,9% terkirim.</span></div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<div class="halaman">
+
+<!-- ── Laporan ── -->
+<section id="laporan">
+  <h2>Laporan pagi untuk manajemen</h2>
+  <p class="pengantar">Satu halaman menjawab empat pertanyaan proyek: berapa yang daftar online, berapa lama menunggu di admisi, berapa yang tidak datang, dan apakah task ID BPJS terkirim. Garis tegak di setiap batang adalah target proyek. Periode di bawah bisa dicoba.</p>
+  <div class="jendela">
+    <nav class="rail" aria-hidden="true">
+      <span class="tanda"><img src="aset/logo-firdaus-hospital.png" alt=""></span>
+      <span class="it"><span><svg class="i"><use href="#i-papan"/></svg></span>Antrean</span>
+      <span class="it"><span><svg class="i"><use href="#i-grafik"/></svg></span>Hari ini</span>
+      <span class="it on baru"><span><svg class="i"><use href="#i-laporan"/></svg></span>Laporan</span>
+      <span class="it baru"><span><svg class="i"><use href="#i-lonceng"/></svg></span>Pengingat</span>
+      <span class="it"><span><svg class="i"><use href="#i-kalender"/></svg></span>Jadwal</span>
+      <span class="it"><span><svg class="i"><use href="#i-lab"/></svg></span>Penunjang</span>
+      <span class="pisah-rail"></span>
+      <span class="it"><span><svg class="i"><use href="#i-pesan"/></svg></span>WA demo</span>
+      <span class="it"><span><svg class="i"><use href="#i-sinyal"/></svg></span>Integrasi</span>
+    </nav>
+    <div class="isi-admin" style="gap:16px;padding:22px 24px 26px">
+      <div class="laporan-atas">
+        <div class="bilah" style="gap:14px;justify-content:flex-start"><span class="jd">Laporan</span><span class="ket num" id="lap-rentang">26 Oktober – 24 November 2026</span><span class="demo">DATA DEMO</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="segmen" role="group" aria-label="Periode laporan">
+            <button type="button" data-periode="hari" aria-pressed="false">Hari ini</button>
+            <button type="button" data-periode="7" aria-pressed="false">7 hari</button>
+            <button type="button" data-periode="30" aria-pressed="true">30 hari</button>
+          </div>
+          <span class="chip">Semua poli</span><span class="chip">Semua penjamin</span>
+          <button type="button" class="btn btn-tonal btn-kecil" id="unduh-csv"><svg class="i"><use href="#i-unduh"/></svg>Unduh CSV</button>
+          <button type="button" class="btn btn-garis btn-kecil" onclick="document.getElementById('cetak').scrollIntoView({behavior:'smooth'})"><svg class="i"><use href="#i-cetak"/></svg>Cetak PDF</button>
+        </div>
+      </div>
+
+      <div class="laporan-grid">
+        <div class="panel" style="padding:6px 18px">
+          <div class="target"><span class="nm">Daftar online</span><span class="nl" data-kpi="online">58%</span><div class="peluru" title="Target 50% atau lebih"><i data-kpi-bar="online"></i><s style="left:50%"></s></div><span class="ket-t"><svg class="i"><use href="#i-centang"/></svg><span data-kpi-ket="online">Target ≥ 50% tercapai</span></span></div>
+          <div class="target"><span class="nm">Rata-rata tunggu di admisi</span><span class="nl" data-kpi="tunggu">11 mnt</span><div class="peluru" title="Target turun 40% dari 30 menit"><i data-kpi-bar="tunggu"></i><s style="left:60%"></s></div><span class="ket-t"><svg class="i"><use href="#i-centang"/></svg><span data-kpi-ket="tunggu">Turun 63% dari 30 mnt · target 40%</span></span></div>
+          <div class="target"><span class="nm">Tidak hadir</span><span class="nl" data-kpi="noshow">7,4%</span><div class="peluru" title="Target di bawah 10%"><i data-kpi-bar="noshow"></i><s style="left:100%"></s></div><span class="ket-t"><svg class="i"><use href="#i-centang"/></svg><span data-kpi-ket="noshow">Target &lt; 10% tercapai</span></span></div>
+          <div class="target"><span class="nm">Task ID BPJS terkirim</span><span class="nl" data-kpi="task">97,2%</span><div class="peluru" title="Target 95% atau lebih"><i data-kpi-bar="task"></i><s style="left:95%"></s></div><span class="ket-t"><svg class="i"><use href="#i-centang"/></svg><span data-kpi-ket="task">Target ≥ 95% tercapai</span></span></div>
+        </div>
+        <div class="panel">
+          <div class="judul-panel"><span style="font-size:15px;color:var(--navy-900);font-weight:800" id="judul-kunjungan">Kunjungan per hari</span><span class="num" id="total-kunjungan">7.945 kunjungan</span></div>
+          <div class="grafik-kolom" id="grafik-hari" style="height:220px" role="img" aria-label="Grafik kunjungan per hari"></div>
+          <div class="label-x" id="label-hari"></div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--tinta-3);font-weight:600">Poli tutup hari Minggu. Arahkan kursor ke batang untuk angka harian.</p>
+        </div>
+      </div>
+
+      <div class="laporan-bawah">
+        <div class="panel"><div class="judul-panel">Kunjungan per poli <span>8 poli terbanyak + lainnya</span></div><div id="per-poli"></div></div>
+        <div class="panel"><div class="judul-panel">Penjamin &amp; sumber daftar</div><div class="sub-lap">Penjamin</div><div id="per-penjamin"></div><div class="sub-lap" style="margin-top:14px">Sumber daftar · online = aplikasi + web</div><div id="per-sumber"></div></div>
+        <div class="panel"><div class="judul-panel">Lama tunggu di admisi <span>menit</span></div><div class="grafik-kolom" id="grafik-tunggu" style="height:150px" role="img" aria-label="Sebaran lama tunggu di admisi"></div><div class="label-x" id="label-tunggu"></div>
+          <div class="judul-panel" style="margin-top:18px">Kepuasan pasien <span class="num" id="n-survei">1.214 ulasan</span></div>
+          <div id="survei"></div>
+          <div class="kutip"><p>"Datang jam 09.10 sesuai perkiraan, langsung dipanggil 15 menit kemudian."</p><small>Poli Penyakit Dalam · bintang 5</small></div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:10px 14px">
+        <div class="judul-panel" style="margin:6px 6px 4px">Per dokter <span>urut menurut jumlah kunjungan</span></div>
+        <div class="gulir-x"><table class="tabel" style="min-width:760px">
+          <thead><tr><th scope="col">Dokter</th><th scope="col">Poli</th><th scope="col" class="kanan">Kunjungan</th><th scope="col" class="kanan">Online</th><th scope="col" class="kanan">Tunggu di poli</th><th scope="col" class="kanan">Tidak hadir</th><th scope="col" class="kanan">Kepuasan</th></tr></thead>
+          <tbody id="per-dokter"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cetak" id="cetak">
+    <div class="a4" aria-hidden="true">
+      <div class="kp"><img src="aset/logo-firdaus-hospital.png" alt=""><b>Laporan pendaftaran · 26 Okt – 24 Nov 2026</b></div>
+      <div class="ang"><div>Kunjungan<b>7.945</b></div><div>Online<b>58%</b></div><div>Tunggu<b>11 mnt</b></div><div>Tidak hadir<b>7,4%</b></div></div>
+      <div>Kunjungan per hari</div>
+      <div class="kol" id="a4-kol"></div>
+      <div>Per poli</div>
+      <div class="bt"><span>Penyakit Dalam</span><s style="width:100%"></s><span>1.925</span></div>
+      <div class="bt"><span>Anak</span><s style="width:72%"></s><span>1.385</span></div>
+      <div class="bt"><span>Obgin</span><s style="width:58%"></s><span>1.112</span></div>
+      <div class="bt"><span>Saraf</span><s style="width:40%"></s><span>776</span></div>
+      <div class="bt"><span>Jantung</span><s style="width:36%"></s><span>694</span></div>
+      <div>Per dokter · per penjamin · sumber daftar · kepuasan (halaman 2)</div>
+      <div class="kaki"><span>Dicetak Rabu 25 Nov 2026 06.12 · manajemen</span><span>1 / 2</span></div>
+    </div>
+    <div>
+      <h3>Cetak PDF dan unduh CSV</h3>
+      <p class="pengantar" style="margin-bottom:18px">Tombol Cetak PDF membuka tata letak A4 yang sudah dirapikan untuk rapat: logo RS, empat angka utama, grafik, lalu tabel. Rel navigasi dan tombol tidak ikut tercetak. Simpan sebagai PDF lewat dialog cetak browser.</p>
+      <p class="pengantar" style="margin:0">Unduh CSV berisi satu baris per kunjungan (tanggal, poli, dokter, penjamin, sumber daftar, jam check-in, jam dipanggil, status) supaya bagian keuangan atau mutu bisa mengolahnya di Excel. Coba tombol Unduh CSV di atas: hasilnya file contoh dari data demo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pengingat ── -->
+<section id="pengingat">
+  <h2>Pengingat yang dijadwalkan sendiri</h2>
+  <p class="pengantar">Setiap booking membuat jadwal pesannya sendiri. Penjadwal di dalam API memeriksa setiap menit dan mengirim yang sudah jatuh tempo lewat WhatsApp dan push. Bila booking dibatalkan atau sudah check-in, pesannya dilewati, tidak dikirim.</p>
+  <div class="dua">
+    <div class="panel" style="padding:6px 10px">
+      <div class="gulir-x"><table class="tabel aturan" style="min-width:640px">
+        <thead><tr><th scope="col">Pengingat</th><th scope="col">Kapan</th><th scope="col">Saluran</th><th scope="col">Dilewati bila</th></tr></thead>
+        <tbody>
+          <tr><td><b>Pengingat H-1</b><small>PENGINGAT_H1</small></td><td>Pukul 19.00 sehari sebelumnya</td><td>WA + push</td><td>booking batal</td></tr>
+          <tr><td><b>Pengingat 2 jam</b><small>PENGINGAT_H0</small></td><td>2 jam sebelum perkiraan dilayani, paling pagi 06.00</td><td>WA + push</td><td>sudah check-in, booking batal</td></tr>
+          <tr><td><b>Persiapan puasa</b><small>PERSIAPAN_PUASA</small></td><td>Pukul 18.00 sehari sebelum lab puasa / MCU</td><td>WA + push</td><td>booking batal</td></tr>
+          <tr><td><b>Batas bayar MCU</b><small>BATAS_BAYAR</small></td><td>10 menit sebelum batas 30 menit habis</td><td>WA + push</td><td>sudah dibayar</td></tr>
+          <tr><td><b>Pembayaran kedaluwarsa</b><small>BAYAR_KEDALUWARSA</small></td><td>Saat batas bayar lewat, booking dibatalkan otomatis</td><td>WA + push</td><td>sudah dibayar</td></tr>
+          <tr><td><b>Konfirmasi hadir HD</b><small>KONFIRMASI_HD</small></td><td>Pukul 19.00 sehari sebelum jadwal hemodialisa</td><td>WA + push</td><td>sudah dikonfirmasi</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="karcis-bayang"><div class="karcis contoh-pesan">
+      <div class="kop">Contoh isi · Pengingat H-1</div>
+      <p class="tpl">Halo <em>{nama}</em>, besok <em>{tanggal}</em> Anda terjadwal di <em>{layanan}</em> (<em>{dokter}</em>). Nomor antrean <em>{nomor_antrean}</em>, perkiraan pukul <em>{estimasi}</em>. <em>{persiapan}</em></p>
+      <hr class="sobek">
+      <div class="baris"><span>Template</span><i></i><b>sama untuk WA &amp; push</b></div>
+      <div class="baris"><span>Diubah di</span><i></i><b>Pengingat › Template</b></div>
+      <div class="baris"><span>Bahasa</span><i></i><b>Indonesia</b></div>
+    </div></div>
+    <div class="karcis-bayang"><div class="karcis legenda-st">
+      <div class="kop">Status setiap pesan</div>
+      <div class="r"><span class="st st-navy">Antre</span><span>Sudah dijadwalkan, menunggu jamnya.</span></div>
+      <div class="r"><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Terkirim</span><span>Diterima WhatsApp dan aplikasi.</span></div>
+      <div class="r"><span class="st st-wadah"><svg class="i"><use href="#i-centang2"/></svg>Dibaca</span><span>Pasien membuka pesan atau notifikasinya.</span></div>
+      <div class="r"><span class="st st-merah"><svg class="i"><use href="#i-peringatan"/></svg>Gagal</span><span>Dikirim ulang 3 kali, lalu tampil di tab Gagal.</span></div>
+      <div class="r"><span class="st st-abu">Dilewati</span><span>Booking batal atau sudah check-in.</span></div>
+    </div></div>
+  </div>
+  <div class="catatan-bawah">
+    <div><b>Kirim sekarang (demo)</b>Jam demo tetap 09.30, jadi pengingat pukul 19.00 tidak akan jatuh tempo saat presentasi. Tombol ini mengirim antrean yang dipilih saat itu juga, dan pesannya langsung muncul di WA demo dan HP.</div>
+    <div><b>Tidak dobel</b>Satu booking hanya mendapat satu pesan per jenis, walau penjadwal berjalan ulang atau server sempat mati.</div>
+    <div><b>Jam tenang</b>Tidak ada pengingat antara 21.00 dan 06.00, kecuali kabar dokter cuti yang memengaruhi jadwal besok pagi.</div>
+  </div>
+</section>
+
+<!-- ── WA demo ── -->
+<section id="wa">
+  <h2>Kotak Masuk WA demo, lengkap dengan log push</h2>
+  <p class="pengantar">Saat demo, penonton bisa melihat pesan yang "terkirim" ke pasien tanpa ada pesan yang benar-benar keluar. Halaman ini kini dikelompokkan per pasien, bisa disaring per jenis, dan setiap pesan menunjukkan template serta jejak push ke aplikasinya.</p>
+  <div class="jendela tanpa-rail">
+    <div class="wa">
+      <div class="daftar-wa">
+        <div class="saring">
+          <span class="cari"><svg class="i"><use href="#i-cari"/></svg>Cari nomor atau nama</span>
+          <span class="chip">Semua</span><span class="chip pilih">Pengingat</span><span class="chip">Antrean</span><span class="chip">Hasil</span><span class="chip">Tagihan</span><span class="chip">OTP</span>
+        </div>
+        <ul>
+          <li class="on"><b>0812 0000 0003</b><span>07.00</span><p>Rahmawati · Pengingat 2 jam</p></li>
+          <li><b>0812 0000 0004</b><span>06.58</span><p>Hendra · Konfirmasi hadir HD diterima</p></li>
+          <li><b>0812 0000 0001</b><span>Sel 19.00</span><p>Budi · Pengingat H-1 untuk Siti dan Budi</p></li>
+          <li><b>0813 1188 2045</b><span>Sel 19.20</span><p>Yusuf · Batas bayar MCU 10 menit lagi</p></li>
+          <li><b>0857 2290 1176</b><span>Sel 18.00</span><p>Persiapan puasa MCU</p></li>
+          <li><b>0821 4471 0932</b><span>Sel 16.41</span><p>Hasil rontgen sudah terbit</p></li>
+          <li><b>0878 0306 5519</b><span>Sel 15.12</span><p>Dokter cuti, pilih jadwal pengganti</p></li>
+        </ul>
+      </div>
+      <div class="obrolan">
+        <div class="kepala-ob"><span class="av">R</span><div><b>Rahmawati · 0812 0000 0003</b><small>Pesan dari Firdaus Hospital · tidak ada yang benar-benar terkirim</small></div></div>
+        <div class="gulir">
+          <span class="tgl">Senin, 23 November</span>
+          <div class="gelembung"><span class="jn">Booking berhasil</span><br>Kode booking LAB-0412. Pemeriksaan gula darah puasa, Rabu 25 November pukul 07.30, Laboratorium lantai 1.<span class="wk">14.12 <svg class="i"><use href="#i-centang2"/></svg></span><span class="tombol-wa">Lihat karcis</span></div>
+          <span class="tgl">Selasa, 24 November</span>
+          <div class="gelembung"><span class="jn">Persiapan puasa</span><br>Untuk pemeriksaan besok, mohon puasa mulai pukul 22.00. Minum air putih tetap boleh.<span class="wk">18.00 <svg class="i"><use href="#i-centang2"/></svg></span></div>
+          <div class="gelembung"><span class="jn">Pengingat H-1</span><br>Halo Ibu Rahmawati, besok Rabu 25 November Anda terjadwal di Laboratorium pukul 07.30.<span class="wk">19.00 <svg class="i"><use href="#i-centang2"/></svg></span></div>
+          <span class="tgl">Hari ini</span>
+          <div class="gelembung pilih"><span class="jn">Pengingat 2 jam</span><br>Pemeriksaan gula darah puasa pukul 07.30. Check-in di kiosk lantai 1 mulai 07.00. Kode booking LAB-0412.<span class="wk">07.00 <svg class="i"><use href="#i-centang2"/></svg></span><span class="tombol-wa">Lihat karcis</span></div>
+        </div>
+      </div>
+      <aside class="rinci" aria-label="Rincian pesan terpilih">
+        <div class="lbl-r">Pesan terpilih</div>
+        <div>
+          <div class="baris"><span>Template</span><i></i><b>PENGINGAT_H0</b></div>
+          <div class="baris"><span>Booking</span><i></i><b class="num">LAB-0412</b></div>
+          <div class="baris"><span>Dijadwalkan</span><i></i><b class="num">07.00</b></div>
+          <div class="baris"><span>WhatsApp</span><i></i><b>terkirim, dibaca 07.04</b></div>
+        </div>
+        <div class="lbl-r">Variabel</div>
+        <div class="var"><code>nama=Rahmawati</code><code>layanan=Lab</code><code>estimasi=07.30</code><code>jam_checkin=07.00</code></div>
+        <div class="lbl-r">Jejak push aplikasi</div>
+        <ul class="log-push">
+          <li><b>07.00.01</b> dibuat, saluran Pengingat &amp; tagihan</li>
+          <li><b>07.00.02</b> diterima HP (aplikasi terbuka)</li>
+          <li><b>07.03.40</b> diketuk, membuka karcis LAB-0412</li>
+        </ul>
+        <span class="btn btn-garis btn-kecil" style="align-self:flex-start">Lihat semua template</span>
+      </aside>
+    </div>
+  </div>
+  <div class="catatan-bawah">
+    <div><b>Satu sumber pesan</b>WA demo dan push aplikasi memakai template yang sama, jadi isi pesan di WA dan di HP tidak pernah berbeda.</div>
+    <div><b>Per pasien, bukan per pesan</b>Percakapan dikelompokkan per nomor seperti WhatsApp. Penonton bisa mengikuti satu pasien dari booking sampai hasil terbit.</div>
+    <div><b>Saat WhatsApp asli dipakai</b>Halaman ini tetap ada sebagai log pengiriman: status terkirim dan dibaca diambil dari laporan WhatsApp Business.</div>
+  </div>
+</section>
+
+<!-- ── Integrasi ── -->
+<section id="integrasi">
+  <h2>Gangguan yang pulih sendiri</h2>
+  <p class="pengantar">Saat BPJS, SIMRS, atau SATUSEHAT tidak menjawab, pasien tidak ikut gagal. Booking tetap jalan, panggilan yang gagal masuk antrean kirim ulang, dan halaman Integrasi menunjukkan apa yang tertunda sampai sistem luar pulih. Untuk demo, gangguan bisa dibuat dengan satu tombol.</p>
+  <div class="tiga-saat">
+    <div class="karcis-bayang"><div class="karcis saat"><div class="kop">Sebelum</div><div class="w">09.29</div><p>Semua sistem normal. Task ID BPJS terkirim dalam ± 200 ms.</p><span class="pips"><i class="ok"></i><i class="ok"></i><i class="ok"></i></span> <span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></div></div>
+    <div class="karcis-bayang"><div class="karcis saat"><div class="kop">Gangguan</div><div class="w">09.30</div><p>BPJS Antrean menjawab HTTP 503. Dua belas task ID masuk antrean kirim ulang: 30 detik, 1 menit, lalu tiap 2 menit.</p><span class="pips"><i class="gagal"></i><i class="gagal"></i><i></i></span> <span class="st st-merah"><svg class="i"><use href="#i-peringatan"/></svg>Gangguan · antre 12</span></div></div>
+    <div class="karcis-bayang"><div class="karcis saat"><div class="kop">Pulih</div><div class="w">09.41</div><p>Gangguan selesai, percobaan berikutnya berhasil. Dua belas task ID terkirim dengan jam aslinya, jadi laporan BPJS tetap benar.</p><span class="pips"><i class="gagal"></i><i class="gagal"></i><i class="ok"></i></span> <span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Pulih · 12 terkirim</span></div></div>
+  </div>
+  <div class="jendela tanpa-rail">
+    <div class="isi-admin" style="padding:22px 24px 26px;gap:14px">
+      <div class="bilah"><span class="jd">Integrasi</span><span class="ket">Panggilan ke sistem luar dalam 24 jam terakhir · semua mode simulasi</span></div>
+      <div class="tab"><span class="chip pilih">Sistem luar</span><span class="chip">Tugas terjadwal</span><span class="chip">Log</span></div>
+      <div class="integ">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="panel gulir-x">
+          <table class="tabel" style="min-width:640px">
+            <thead><tr><th scope="col">Sistem</th><th scope="col">Mode</th><th scope="col" class="kanan">Berhasil</th><th scope="col" class="kanan">Gagal</th><th scope="col" class="kanan">Rata-rata</th><th scope="col">Status</th><th scope="col"><span class="sr">Tindakan</span></th></tr></thead>
+            <tbody>
+              <tr><td><b>SIMRS</b><small>No. RM, kunjungan</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">1.204</td><td class="kanan">0</td><td class="kanan">180 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td><td><span class="btn btn-garis btn-kecil">Uji</span></td></tr>
+              <tr><td><b>BPJS VClaim</b><small>cek peserta, rujukan, SEP</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">412</td><td class="kanan">0</td><td class="kanan">340 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td><td><span class="btn btn-garis btn-kecil">Uji</span></td></tr>
+              <tr><td><b>BPJS Antrean</b><small>tambah antrean, task ID 1–7</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">876</td><td class="kanan" style="color:var(--merah);font-weight:800">12</td><td class="kanan">212 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Pulih 09.41</span></td><td><span class="btn btn-tonal btn-kecil">Log</span></td></tr>
+              <tr><td><b>SATUSEHAT</b><small>Encounter, Observation</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">298</td><td class="kanan">0</td><td class="kanan">260 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td><td><span class="btn btn-garis btn-kecil">Uji</span></td></tr>
+              <tr><td><b>Pembayaran</b><small>QRIS, virtual account</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">64</td><td class="kanan">0</td><td class="kanan">150 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td><td><span class="btn btn-garis btn-kecil">Uji</span></td></tr>
+              <tr><td><b>WhatsApp</b><small>pesan pasien, OTP</small></td><td><span class="st st-navy">Simulasi</span></td><td class="kanan">418</td><td class="kanan">0</td><td class="kanan">90 ms</td><td><span class="st st-hijau"><svg class="i"><use href="#i-centang"/></svg>Normal</span></td><td><span class="btn btn-garis btn-kecil">Uji</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="aksi-ganggu">
+            <span class="btn btn-isi btn-kecil"><svg class="i"><use href="#i-petir"/></svg>Simulasikan gangguan</span>
+            <p>Pilih sistem dan lamanya (2, 5, atau 10 menit). Selama gangguan, panggilan ke sistem itu dijawab galat 503 dan masuk antrean kirim ulang. Gangguan berhenti sendiri setelah waktunya habis.</p>
+            <div class="baris"><span>Hanya untuk</span><i></i><b>IT &amp; superadmin</b></div>
+            <div class="baris"><span>Gangguan terakhir</span><i></i><b class="num">BPJS Antrean · 09.30–09.41</b></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="judul-panel">Log BPJS Antrean <span>terbaru di atas</span></div>
+            <ul class="log">
+              <li><span class="w">09.41.34</span><span><b>kirim ulang</b> · 12 task ID</span><span class="st st-hijau">200</span></li>
+              <li><span class="w">09.39.34</span><span><b>kirim ulang</b> · percobaan 6</span><span class="st st-merah">503</span></li>
+              <li><span class="w">09.30.34</span><span><b>kirim ulang</b> · percobaan 1</span><span class="st st-merah">503</span></li>
+              <li><span class="w">09.30.04</span><span><b>updatewaktu</b> · task 3</span><span class="st st-merah">503</span></li>
+            </ul>
+            <div class="json"><span class="k">"kodebooking"</span>: <span class="s">"PD-0412-1125"</span>,
+<span class="k">"taskid"</span>: <span class="n">3</span>,
+<span class="k">"waktu"</span>: <span class="n">1795571404000</span>
+<span class="k">← "metadata"</span>: {
+    <span class="k">"code"</span>: <span class="n">200</span>, <span class="k">"message"</span>: <span class="s">"Ok."</span> }</div>
+          </div>
+          <div class="karcis-bayang"><div class="karcis uji">
+            <div class="kop">Uji koneksi · BPJS Antrean</div>
+            <div class="baris"><span>Hasil</span><i></i><b style="color:var(--hijau)">Tersambung</b></div>
+            <div class="baris"><span>Waktu jawab</span><i></i><b class="num">212 ms</b></div>
+            <div class="baris"><span>Mode</span><i></i><b>Simulasi</b></div>
+            <div class="baris"><span>Diuji</span><i></i><b class="num">09.42 · admin.it</b></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="catatan-bawah">
+    <div><b>Jam asli tetap terjaga</b>Task ID yang dikirim ulang membawa waktu kejadian aslinya, bukan waktu kirim ulang, sesuai aturan Antrean Online BPJS.</div>
+    <div><b>Lewat 1 jam masih gagal</b>Panggilan pindah ke daftar "perlu tindakan" dan petugas IT mendapat tanda di rel navigasi. Tombol Kirim ulang tersedia per baris.</div>
+    <div><b>Mode asli nanti</b>Kolom Mode berubah menjadi Asli setelah kredensial BPJS, SATUSEHAT, dan WhatsApp diisi di konfigurasi server. Halamannya tetap sama.</div>
+  </div>
+</section>
+
+<!-- ── Cara dibangun ── -->
+<section id="teknik">
+  <h2>Cara T6 dibangun</h2>
+  <p class="pengantar">Semua tambahan berjalan di dalam API dan web admin yang sudah ada. Tidak ada layanan baru yang perlu dipasang, dan aplikasi Android dari T5 langsung menerima pengingat lewat saluran yang sudah dibuat.</p>
+  <div class="teknik">
+    <dl>
+      <dt>Penjadwal pengingat</dt><dd>Tugas berkala tiap menit di API, memakai <code>@nestjs/schedule</code> yang sudah dipakai untuk sesi praktik. Kolom <code>jadwalKirim</code> ditambahkan ke notifikasi berstatus Antre.</dd>
+      <dt>Template baru</dt><dd><code>PERSIAPAN_PUASA</code>, <code>BATAS_BAYAR</code>, <code>BAYAR_KEDALUWARSA</code>, <code>KONFIRMASI_HD</code>; H-1 dan 2 jam sudah ada sejak T1.</dd>
+      <dt>Kirim sekarang</dt><dd>Endpoint khusus mode demo; tidak tersedia bila server berjalan dengan jam asli.</dd>
+      <dt>Laporan</dt><dd>Endpoint <code>GET /laporan</code> menghitung langsung dari booking dan riwayat status (tidak ada tabel rekap terpisah). CSV dibuat di server; PDF lewat tata letak cetak di browser.</dd>
+    </dl>
+    <dl>
+      <dt>Data 30 hari</dt><dd>Seed menambah ± 8.000 kunjungan fiktif untuk 26 Oktober sampai 24 November, lengkap dengan jam check-in, dipanggil, dan ulasan. Ditandai DATA DEMO di layar.</dd>
+      <dt>Kirim ulang</dt><dd>Setiap adapter dibungkus satu lapisan: panggilan gagal disimpan, diulang 30 detik, 1 menit, lalu tiap 2 menit; bila lewat 1 jam masih gagal, masuk "perlu tindakan".</dd>
+      <dt>Simulasi gangguan</dt><dd>Saklar per adapter dengan batas waktu; hanya untuk peran IT dan superadmin.</dd>
+      <dt>Hak akses</dt><dd>Laporan untuk manajemen &amp; IT; Pengingat untuk admisi, manajemen, IT; Integrasi untuk IT &amp; manajemen; WA demo untuk semua petugas selama demo.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ── Persetujuan ── -->
+<section id="persetujuan">
+  <h2>Yang perlu disetujui sebelum T6 dibangun</h2>
+  <p class="pengantar">Bila semua butir di bawah sudah sesuai, T6 langsung dibangun: penjadwal pengingat, halaman Pengingat dan Laporan, WA demo yang ditingkatkan, dan Integrasi dengan kirim ulang.</p>
+  <div class="persetujuan">
+    <div class="karcis-bayang"><div class="karcis struk-setuju">
+      <div class="kop" style="margin-bottom:8px">Lembar persetujuan T6</div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Enam jenis pengingat</b>H-1 pukul 19.00, 2 jam sebelum jadwal, persiapan puasa, batas bayar MCU, pembayaran kedaluwarsa, konfirmasi hadir HD; jam tenang 21.00–06.00.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Halaman Pengingat dengan "Kirim sekarang (demo)"</b>Tab Akan dikirim, Terkirim, Gagal; template bisa dilihat dan diubah.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Laporan manajemen</b>Hari ini, 7, dan 30 hari; empat target proyek; per poli, dokter, penjamin, sumber daftar, lama tunggu, kepuasan; CSV dan cetak PDF.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>WA demo per pasien</b>Saring per jenis, rincian template, dan jejak push aplikasi.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Integrasi yang pulih sendiri</b>Simulasi gangguan, kirim ulang otomatis, log per sistem, uji koneksi, dan daftar tugas terjadwal.</div></div>
+    </div></div>
+    <div class="ganti">
+      <h3>Yang perlu dikonfirmasi</h3>
+      <dl>
+        <dt>Target proyek</dt><dd>Garis target di laporan memakai angka usulan: daftar online ≥ 50%, tunggu admisi turun 40% dari 30 menit, tidak hadir &lt; 10%, task ID BPJS ≥ 95%. Mohon dikoreksi bila RS memakai angka lain.</dd>
+        <dt>Jam pengingat</dt><dd>H-1 pukul 19.00 dan jam tenang 21.00–06.00. Bisa diganti di Pengaturan aturan bisnis.</dd>
+        <dt>Data demo 30 hari</dt><dd>Semua angka laporan berasal dari data fiktif dan ditandai DATA DEMO. Tidak ada data pasien asli.</dd>
+        <dt>Untuk produksi</dt><dd>Akun WhatsApp Business dan kredensial BPJS/SATUSEHAT tidak dibutuhkan untuk prototipe; hanya saat beralih ke mode asli.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="tip" id="tip" role="status" aria-live="off"></div>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var angka = function (n) { return n.toLocaleString('id-ID'); };
+
+  /* ── Jam 24: dial, jarum, dan layar petugas ── */
+  var STOP = [
+    { jam: 19, mnt: 0, teks: '19.00', hari: 'Selasa, 24 November', tugas: 'Pengingat H-1', st: 'st-wadah', ket: '19.00 Selasa, halaman Pengingat: 38 pengingat H-1 siap dikirim.' },
+    { jam: 0, mnt: 5, teks: '00.05', hari: 'Rabu, 25 November', tugas: 'Tugas tengah malam', st: 'st-wadah', ket: '00.05 Rabu, Integrasi tab Tugas terjadwal: 126 sesi praktik baru dibuat.' },
+    { jam: 6, mnt: 0, teks: '06.00', hari: 'Rabu, 25 November', tugas: 'Laporan kemarin', st: 'st-wadah', ket: '06.00, halaman Laporan 7 hari: daftar online 58 persen, tunggu 11 menit, tidak hadir 7,4 persen.' },
+    { jam: 7, mnt: 0, teks: '07.00', hari: 'Rabu, 25 November', tugas: 'Pengingat 2 jam', st: 'st-wadah', ket: '07.00, WA demo: pengingat 2 jam untuk Rahmawati terkirim ke WhatsApp dan aplikasi.' },
+    { jam: 9, mnt: 30, teks: '09.30', hari: 'Rabu, 25 November', tugas: 'BPJS terganggu', st: 'st-merah', jenis: 'merah', r: 0, ket: '09.30, Integrasi: BPJS Antrean gangguan, 12 task ID masuk antrean kirim ulang.' },
+    { jam: 9, mnt: 41, teks: '09.41', hari: 'Rabu, 25 November', tugas: 'BPJS pulih', st: 'st-hijau', jenis: 'hijau', r: -30, ket: '09.41, Integrasi: BPJS Antrean pulih, 12 task ID terkirim dengan jam aslinya.' }
+  ];
+  var C = 170, R = 136;
+  var sudut = function (j, m) { return ((j + m / 60) / 24) * 360; };
+  var titik = function (deg, r) { var a = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  var busur = function (d1, d2, r) { var p1 = titik(d1, r), p2 = titik(d2, r), besar = (d2 - d1) > 180 ? 1 : 0; return 'M' + p1[0] + ' ' + p1[1] + ' A' + r + ' ' + r + ' 0 ' + besar + ' 1 ' + p2[0] + ' ' + p2[1]; };
+
+  var dasar = '';
+  // Malam (21.00–06.00) diarsir navy, jam pelayanan (07.00–16.00) pita tipis.
+  dasar += '<path d="' + busur(sudut(21, 0), 360, R) + '" fill="none" stroke="#0F1F3D" stroke-width="30"/>';
+  dasar += '<path d="' + busur(0, sudut(6, 0), R) + '" fill="none" stroke="#0F1F3D" stroke-width="30"/>';
+  // Gangguan 09.30–09.41: ruas merah tipis di tepi luar cincin.
+  dasar += '<path d="' + busur(sudut(9, 30), sudut(9, 41), R + 15) + '" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round"/>';
+  dasar += '<path d="' + busur(sudut(7, 0), sudut(16, 0), R) + '" fill="none" stroke="#FFFFFF" stroke-width="30"/>';
+  dasar += '<circle cx="170" cy="170" r="' + (R + 15) + '" fill="none" stroke="#B9C1CE" stroke-width="1.5"/>';
+  dasar += '<circle cx="170" cy="170" r="' + (R - 15) + '" fill="none" stroke="#B9C1CE" stroke-width="1.5" stroke-dasharray="2 5"/>';
+  for (var h = 0; h < 24; h++) {
+    var a1 = titik(h * 15, R + 15), a2 = titik(h * 15, R + (h % 6 === 0 ? 24 : 20));
+    dasar += '<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] + '" y2="' + a2[1] + '" stroke="#7D8AA0" stroke-width="' + (h % 6 === 0 ? 2 : 1.2) + '"/>';
+  }
+  [['00', 0], ['06', 90], ['12', 180], ['18', 270]].forEach(function (l) {
+    var p = titik(l[1], R + 34);
+    dasar += '<text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-family="Manrope" font-size="12" font-weight="800" fill="#5D6676">' + l[0] + '</text>';
+  });
+  var pLoket = titik(sudut(11.5, 0), R);
+  dasar += '<text x="' + pLoket[0] + '" y="' + (pLoket[1] + 4) + '" text-anchor="middle" font-family="Manrope" font-size="10.5" font-weight="800" fill="#5D6676" >Loket buka</text>';
+  var pMalam = titik(sudut(1.5, 0), R);
+  dasar += '<text x="' + pMalam[0] + '" y="' + (pMalam[1] + 4) + '" text-anchor="middle" font-family="Manrope" font-size="10.5" font-weight="800" fill="#FFFFFF" transform="rotate(22 ' + pMalam[0] + ' ' + pMalam[1] + ')">Malam</text>';
+  document.getElementById('dial-dasar').innerHTML = dasar;
+
+  var isiTitik = '';
+  STOP.forEach(function (s, i) {
+    var p = titik(sudut(s.jam, s.mnt), R + (s.r || 0));
+    s.warna = s.jenis === 'merah' ? '#B3261E' : s.jenis === 'hijau' ? '#1E6B3A' : '#1C3968';
+    isiTitik += '<g class="titik-jam" data-ke="' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="16" fill="transparent"/><circle class="t" cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#fff" stroke="' + s.warna + '" stroke-width="3"/></g>';
+  });
+  document.getElementById('dial-titik').innerHTML = isiTitik;
+
+  var tombol = [].slice.call(document.querySelectorAll('.henti'));
+  var momen = [].slice.call(document.querySelectorAll('#layar-malam .momen'));
+  var titikJam = [].slice.call(document.querySelectorAll('.titik-jam'));
+  var railIt = [].slice.call(document.querySelectorAll('#layar-malam .rail [data-rail]'));
+  var jarum = document.getElementById('jarum');
+  var tengah = document.querySelector('.tengah');
+  var btnPutar = document.getElementById('putar-malam');
+  var lblPutar = btnPutar.querySelector('.lbl-putar');
+  var aktif = 0, putaran = sudut(19, 0), pewaktu = [], pewaktuPutar = null;
+
+  function bersihkan() { pewaktu.forEach(clearTimeout); pewaktu = []; }
+
+  function animasiKirim() {
+    var st = [].slice.call(momen[0].querySelectorAll('[data-kirim]'));
+    var nA = document.getElementById('n-antre'), nK = document.getElementById('n-kirim'), jk = document.getElementById('jam-kirim');
+    st.forEach(function (e) { e.className = 'st st-navy status-ganti'; e.textContent = 'Antre'; });
+    var bk = document.getElementById('btn-kirim'), kk = document.getElementById('ket-kirim');
+    nA.textContent = '38'; nK.textContent = '104'; jk.textContent = '19.00';
+    bk.classList.remove('mati'); bk.removeAttribute('aria-disabled');
+    kk.textContent = 'Jam demo tetap 09.30, jadi tombol ini mengirim antrean tanpa menunggu jamnya.';
+    if (reduce) return;
+    st.forEach(function (e, k) {
+      pewaktu.push(setTimeout(function () {
+        e.className = 'st st-hijau status-ganti'; e.innerHTML = '<svg class="i"><use href="#i-centang"/></svg>Terkirim';
+        nA.textContent = String(38 - (k + 1) * 9 - (k === 3 ? 2 : 0)); nK.textContent = String(104 + (k + 1) * 9 + (k === 3 ? 2 : 0));
+        if (k === 3) {
+          jk.textContent = '19.01';
+          bk.classList.add('mati'); bk.setAttribute('aria-disabled', 'true');
+          kk.textContent = 'Antrean kosong: semua pengingat H-1 terkirim pukul 19.01.';
+        }
+      }, 900 + k * 550));
+    });
+  }
+  function animasiGangguan() {
+    var pips = document.querySelectorAll('#pips-bpjs i'), st = document.getElementById('st-bpjs'), baris = document.getElementById('baris-bpjs');
+    var log = document.getElementById('log-integ'), ji = document.getElementById('jam-integ');
+    pips.forEach(function (p) { p.className = ''; });
+    pips[0].className = 'gagal';
+    st.className = 'st st-merah'; st.innerHTML = '<svg class="i"><use href="#i-peringatan"/></svg>Gangguan · antre 12';
+    baris.classList.add('ganggu'); ji.textContent = '09.30';
+    var l2 = log.children[1];
+    l2.style.visibility = reduce ? 'visible' : 'hidden';
+    if (reduce) { pips[1].className = 'gagal'; ji.textContent = '09.32'; return; }
+    pewaktu.push(setTimeout(function () { pips[1].className = 'gagal'; ji.textContent = '09.32'; l2.style.visibility = 'visible'; l2.classList.add('ganti-isi'); }, 1500));
+  }
+
+  function pilih(k, fokus) {
+    if (k < 0 || k >= STOP.length) return;
+    bersihkan();
+    var s = STOP[k];
+    momen.forEach(function (m, i) { m.classList.toggle('aktif', i === k); m.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
+    tombol.forEach(function (t, i) { t.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+    titikJam.forEach(function (g, i) { var c = g.querySelector('.t'); c.setAttribute('r', i === k ? 10 : 7); c.setAttribute('fill', i === k ? STOP[i].warna : '#fff'); c.setAttribute('stroke', i === k ? '#fff' : STOP[i].warna); });
+    railIt.forEach(function (r) { r.classList.toggle('on', r.getAttribute('data-rail').split(' ').indexOf(String(k)) >= 0); });
+    // Jarum berputar maju searah jarum jam, melewati tengah malam.
+    var target = sudut(s.jam, s.mnt), kini = ((putaran % 360) + 360) % 360, beda = target - kini;
+    if (beda < 0) beda += 360;
+    putaran += beda;
+    jarum.style.transform = 'rotate(' + putaran + 'deg)';
+    var pj = document.getElementById('piring-jam'), ph = document.getElementById('piring-hari'), pt = document.getElementById('piring-tugas');
+    pj.textContent = s.teks; ph.textContent = s.hari; pt.textContent = s.tugas; pt.className = 'st ' + s.st;
+    [pj, ph, pt].forEach(function (e) { e.classList.remove('ganti-isi'); void e.offsetWidth; e.classList.add('ganti-isi'); });
+    document.getElementById('layar-ket').textContent = s.ket;
+    aktif = k;
+    if (k === 0) animasiKirim();
+    if (k === 2) gambarMini();
+    if (k === 4) animasiGangguan();
+    if (fokus) tombol[k].focus();
+  }
+
+  tombol.forEach(function (t, i) {
+    t.addEventListener('click', function () { berhentiPutar(); pilih(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); berhentiPutar(); pilih(Math.min(aktif + 1, STOP.length - 1), true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); berhentiPutar(); pilih(Math.max(aktif - 1, 0), true); }
+    });
+  });
+  titikJam.forEach(function (g, i) { g.addEventListener('click', function () { berhentiPutar(); pilih(i); }); });
+
+  function berhentiPutar() { clearTimeout(pewaktuPutar); pewaktuPutar = null; tengah.classList.remove('diputar'); lblPutar.textContent = 'Putar malam'; }
+  function langkahPutar() {
+    var b = aktif + 1;
+    if (b >= STOP.length) { berhentiPutar(); return; }
+    pilih(b);
+    pewaktuPutar = setTimeout(langkahPutar, b === 4 ? 4200 : 3600);
+  }
+  btnPutar.addEventListener('click', function () {
+    if (pewaktuPutar) { berhentiPutar(); return; }
+    tengah.classList.add('diputar'); lblPutar.textContent = 'Jeda';
+    pilih(0);
+    pewaktuPutar = setTimeout(langkahPutar, 3800);
+  });
+
+  /* ── Data demo laporan (fiktif) ── */
+  var acak = (function () { var s = 20261125; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+  var HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  var harian = [];
+  var mulai = new Date(2026, 9, 26); // Senin 26 Oktober 2026
+  for (var d = 0; d < 30; d++) {
+    var t = new Date(mulai.getTime() + d * 86400000), w = t.getDay();
+    var dasarN = w === 0 ? 0 : w === 1 ? 342 : w === 6 ? 168 : 296;
+    harian.push({ tgl: t, n: w === 0 ? 0 : Math.round(dasarN + (acak() - .5) * 44 + d * 1.1), minggu: w === 0 });
+  }
+  var jamHariIni = [{ l: '07', n: 46 }, { l: '08', n: 71 }, { l: '09', n: 64 }, { l: '10', n: 52 }, { l: '11', n: 38 }, { l: '12', n: 14 }, { l: '13', n: 29 }, { l: '14', n: 22 }, { l: '15', n: 9 }];
+  // Semua rincian berjumlah sama dengan total kunjungan 30 hari (7.945).
+  var POLI = [['Penyakit Dalam', 1925], ['Anak', 1385], ['Obstetri & Ginekologi', 1112], ['Saraf', 776], ['Jantung', 694], ['Bedah', 648], ['Mata', 581], ['THT', 426], ['10 poli lainnya', 398]];
+  var PENJAMIN = [['BPJS Kesehatan', 4845], ['Umum', 1944], ['Asuransi', 737], ['Perusahaan', 419]];
+  var SUMBER = [['Loket admisi', 3337], ['Aplikasi Android', 2943], ['Web pasien', 1665]];
+  var TUNGGU = [['0–5', 1502], ['5–10', 2758], ['10–15', 1980], ['15–20', 963], ['20–30', 566], ['> 30', 176]];
+  var SURVEI = [[5, 742], [4, 318], [3, 102], [2, 34], [1, 18]];
+  var DOKTER = [
+    ['dr. Rizki Savina, Sp.PD', 'Penyakit Dalam', 560, '64%', '18 mnt', '5,8%', '4,7'],
+    ['dr. Jully Kasie, Sp.A, M.A.R.S', 'Anak', 503, '71%', '14 mnt', '4,9%', '4,8'],
+    ['dr. Elisabet Sipayung, Sp.PD', 'Penyakit Dalam', 502, '61%', '21 mnt', '6,4%', '4,6'],
+    ['dr. Arie Widayasa, Sp.OG', 'Obstetri & Ginekologi', 467, '68%', '16 mnt', '5,2%', '4,7'],
+    ['dr. Mira Fauziah, Sp.A', 'Anak', 455, '66%', '15 mnt', '6,1%', '4,6'],
+    ['dr. Kresna Adhiatma, Sp.PD', 'Penyakit Dalam', 381, '55%', '24 mnt', '8,8%', '4,4'],
+    ['dr. Mukti Fahimi, Sp.PD, FINASIM', 'Penyakit Dalam', 340, '52%', '22 mnt', '9,6%', '4,5']
+  ];
+  var PERIODE = {
+    hari: { skala: 1 / 30, rentang: 'Rabu, 25 November 2026 · sampai 09.30', judul: 'Kunjungan per jam hari ini', kpi: { online: [61, '61%', 'Target ≥ 50% tercapai'], tunggu: [30, '9 mnt', 'Turun 70% dari 30 mnt · target 40%'], noshow: [52, '5,2%', 'Sementara, sesi masih berjalan'], task: [99, '98,9%', 'Target ≥ 95% tercapai'] } },
+    7: { skala: 7 / 30, rentang: '18 – 24 November 2026', judul: 'Kunjungan per hari', kpi: { online: [59, '59%', 'Target ≥ 50% tercapai'], tunggu: [35, '10,5 mnt', 'Turun 65% dari 30 mnt · target 40%'], noshow: [71, '7,1%', 'Target < 10% tercapai'], task: [97.6, '97,6%', 'Target ≥ 95% tercapai'] } },
+    30: { skala: 1, rentang: '26 Oktober – 24 November 2026', judul: 'Kunjungan per hari', kpi: { online: [58, '58%', 'Target ≥ 50% tercapai'], tunggu: [37, '11 mnt', 'Turun 63% dari 30 mnt · target 40%'], noshow: [74, '7,4%', 'Target < 10% tercapai'], task: [97.2, '97,2%', 'Target ≥ 95% tercapai'] } }
+  };
+
+  var tip = document.getElementById('tip');
+  function pasangTip(el, html) {
+    var tampil = function () { var r = el.getBoundingClientRect(); tip.innerHTML = html; tip.style.left = (r.left + r.width / 2 + scrollX) + 'px'; tip.style.top = (r.top + scrollY + (el.querySelector('i') ? el.offsetHeight - el.querySelector('i').offsetHeight : 0)) + 'px'; tip.classList.add('tampil'); };
+    el.addEventListener('mouseenter', tampil); el.addEventListener('focus', tampil);
+    el.addEventListener('mouseleave', function () { tip.classList.remove('tampil'); }); el.addEventListener('blur', function () { tip.classList.remove('tampil'); });
+  }
+  function kolom(wadah, labelWadah, data, opsi) {
+    opsi = opsi || {};
+    var maks = Math.max.apply(null, data.map(function (x) { return x.n; }));
+    var atas = Math.ceil(maks / (opsi.langkah || 100)) * (opsi.langkah || 100);
+    var sumbu = '<div class="sumbu">';
+    [0, .5, 1].forEach(function (f) { sumbu += '<span style="bottom:' + (f * 100) + '%"><em>' + angka(Math.round(atas * f)) + '</em></span>'; });
+    wadah.innerHTML = sumbu + '</div>';
+    data.forEach(function (x) {
+      var k = document.createElement('div');
+      k.className = 'kolom' + (x.lemah ? ' lemah' : '');
+      k.tabIndex = opsi.fokus === false ? -1 : 0;
+      k.setAttribute('aria-label', x.tip.replace(/<[^>]+>/g, ' '));
+      k.innerHTML = '<i style="height:0"></i>';
+      wadah.appendChild(k);
+      if (opsi.fokus !== false) pasangTip(k, x.tip);
+      requestAnimationFrame(function () { k.firstChild.style.height = (x.n / atas * 100) + '%'; });
+    });
+    if (labelWadah) labelWadah.innerHTML = data.map(function (x) { return '<span>' + x.l + '</span>'; }).join('');
+  }
+  function batang(wadah, data, skala, termal) {
+    var maks = data[0][1] * skala;
+    wadah.innerHTML = data.map(function (x) {
+      var n = Math.round(x[1] * skala);
+      return '<div class="batang' + (termal ? ' titik-termal' : '') + '"><span>' + x[0] + '</span><span class="jalur"><i style="width:' + (n / maks * 100) + '%"></i></span><b>' + angka(n) + '</b></div>';
+    }).join('');
+  }
+
+  function gambarLaporan(p) {
+    var cfg = PERIODE[p];
+    document.querySelectorAll('.segmen button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.periode === String(p) ? 'true' : 'false'); });
+    document.getElementById('lap-rentang').textContent = cfg.rentang;
+    document.getElementById('judul-kunjungan').textContent = cfg.judul;
+    var data, total;
+    if (p === 'hari') {
+      data = jamHariIni.map(function (x) { return { l: x.l, n: x.n, lemah: x.l === '09', tip: '<b>' + x.n + '</b> <span>check-in pukul ' + x.l + '.00' + (x.l === '09' ? ' (berjalan)' : '') + '</span>' }; });
+      total = jamHariIni.reduce(function (a, x) { return a + x.n; }, 0);
+    } else {
+      var sumber = p === 7 ? harian.slice(-7) : harian;
+      data = sumber.map(function (x) {
+        var lbl = p === 7 ? HARI[x.tgl.getDay()] : (x.tgl.getDay() === 1 ? String(x.tgl.getDate()) : '');
+        return { l: lbl, n: x.n, tip: x.minggu ? '<b>Tutup</b> <span>Minggu ' + x.tgl.getDate() + '/' + (x.tgl.getMonth() + 1) + '</span>' : '<b>' + angka(x.n) + '</b> <span>' + HARI[x.tgl.getDay()] + ' ' + x.tgl.getDate() + '/' + (x.tgl.getMonth() + 1) + '</span>' };
+      });
+      total = sumber.reduce(function (a, x) { return a + x.n; }, 0);
+    }
+    document.getElementById('total-kunjungan').textContent = angka(total) + ' kunjungan';
+    kolom(document.getElementById('grafik-hari'), document.getElementById('label-hari'), data, { langkah: p === 'hari' ? 20 : 100 });
+    Object.keys(cfg.kpi).forEach(function (k) {
+      var v = cfg.kpi[k];
+      document.querySelector('[data-kpi="' + k + '"]').textContent = v[1];
+      document.querySelector('[data-kpi-bar="' + k + '"]').style.width = Math.min(v[0], 100) + '%';
+      document.querySelector('[data-kpi-ket="' + k + '"]').textContent = v[2];
+    });
+    var sk = cfg.skala;
+    batang(document.getElementById('per-poli'), POLI, sk, true);
+    batang(document.getElementById('per-penjamin'), PENJAMIN, sk);
+    batang(document.getElementById('per-sumber'), SUMBER.slice().sort(function (a, b) { return b[1] - a[1]; }), sk);
+    kolom(document.getElementById('grafik-tunggu'), document.getElementById('label-tunggu'), TUNGGU.map(function (x) { var n = Math.round(x[1] * sk); return { l: x[0], n: n, tip: '<b>' + angka(n) + '</b> <span>pasien menunggu ' + x[0] + ' mnt</span>' }; }), { langkah: p === 'hari' ? 20 : 500 });
+    var nS = SURVEI.reduce(function (a, x) { return a + x[1]; }, 0);
+    document.getElementById('n-survei').textContent = angka(Math.round(nS * sk)) + ' ulasan · rata-rata 4,4';
+    document.getElementById('survei').innerHTML = SURVEI.map(function (x) { var n = Math.round(x[1] * sk); return '<div class="bintang"><span class="bintang-l">' + x[0] + '<svg class="i" aria-label="bintang"><use href="#i-bintang"/></svg></span><span class="jalur"><i style="width:' + (x[1] / SURVEI[0][1] * 100) + '%"></i></span><b>' + angka(n) + '</b></div>'; }).join('');
+    document.getElementById('per-dokter').innerHTML = DOKTER.map(function (r) {
+      var n = Math.round(r[2] * sk);
+      return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="kanan">' + angka(n) + '</td><td class="kanan">' + r[3] + '</td><td class="kanan">' + r[4] + '</td><td class="kanan">' + r[5] + '</td><td class="kanan"><span class="nilai-b">' + r[6] + '<svg class="i bintang-i" aria-label="bintang"><use href="#i-bintang"/></svg></span></td></tr>';
+    }).join('');
+  }
+  document.querySelectorAll('.segmen button').forEach(function (b) {
+    b.addEventListener('click', function () { gambarLaporan(b.dataset.periode === 'hari' ? 'hari' : Number(b.dataset.periode)); });
+  });
+  gambarLaporan(30);
+
+  // Grafik mini di layar 06.00 dan halaman cetak A4.
+  function gambarMini() {
+    var mini = document.querySelector('[data-mini]');
+    kolom(mini, null, harian.slice(-7).map(function (x) { return { l: '', n: x.n, tip: '' }; }), { langkah: 100, fokus: false });
+  }
+  gambarMini();
+  var a4 = document.getElementById('a4-kol'), mx = Math.max.apply(null, harian.map(function (x) { return x.n; }));
+  a4.innerHTML = harian.map(function (x) { return '<i style="height:' + (x.n / mx * 100) + '%"></i>'; }).join('');
+
+  // Unduh CSV contoh dari data demo.
+  document.getElementById('unduh-csv').addEventListener('click', function () {
+    var baris = ['tanggal,hari,kunjungan'];
+    harian.forEach(function (x) { baris.push(x.tgl.getFullYear() + '-' + String(x.tgl.getMonth() + 1).padStart(2, '0') + '-' + String(x.tgl.getDate()).padStart(2, '0') + ',' + HARI[x.tgl.getDay()] + ',' + x.n); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([baris.join('\n')], { type: 'text/csv' }));
+    a.download = 'laporan-kunjungan-demo.csv'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  pilih(0);
+})();
+</script>
+</body>
+</html>

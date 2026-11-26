@@ -1,0 +1,7 @@
+{
+  "name": "antrean-live",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Notifikasi antrean yang menempel di layar kunci (layanan latar Android)",
+  "main": "index.ts"
+}

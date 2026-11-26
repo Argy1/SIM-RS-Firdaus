@@ -1,0 +1,26 @@
+{
+  "name": "@firdaus/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Komponen & token dunia \"Karcis Antrean\" yang dipakai web pasien dan admin (sumber TSX, ditranspilasi oleh Next)",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ikon": "./src/ikon.tsx",
+    "./ui": "./src/ui.tsx",
+    "./karcis.css": "./src/karcis.css",
+    "./jejak": "./src/jejak.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@firdaus/shared": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

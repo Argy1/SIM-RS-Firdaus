@@ -1,0 +1,4 @@
+@import "tailwindcss";
+/* Token & komponen dunia Karcis Antrean dipakai bersama dengan admin. */
+@import "@firdaus/ui/karcis.css";
+@source "../../../packages/ui/src";

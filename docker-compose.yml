@@ -1,0 +1,25 @@
+# Layanan pendukung untuk pengembangan lokal.
+# PostgreSQL memakai port 5433 karena 5432 sudah dipakai PostgreSQL lain di laptop.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: firdaus-care-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: firdaus
+      POSTGRES_PASSWORD: firdaus_dev
+      POSTGRES_DB: firdaus_care
+      TZ: Asia/Jakarta
+      PGTZ: Asia/Jakarta
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U firdaus -d firdaus_care"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -1,0 +1,84 @@
+{
+  "expo": {
+    "name": "Firdaus Care",
+    "slug": "firdaus-care",
+    "scheme": "firdauscare",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#E6EAF0",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rsfirdaus.care"
+    },
+    "android": {
+      "package": "com.rsfirdaus.care",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F1F3D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "backgroundColor": "#0F1F3D"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Manrope-Medium.ttf",
+            "./assets/fonts/Manrope-SemiBold.ttf",
+            "./assets/fonts/Manrope-Bold.ttf",
+            "./assets/fonts/Manrope-ExtraBold.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notif-icon.png",
+          "color": "#1C3968"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Firdaus Care memakai foto untuk mengunggah surat pengantar dokter.",
+          "cameraPermission": "Firdaus Care memakai kamera untuk memotret surat pengantar dokter."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "./plugins/jalur-cxx-pendek.js"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

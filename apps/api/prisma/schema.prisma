@@ -1,0 +1,1108 @@
+// Skema database Firdaus Care.
+// Rancangan lengkap ada di docs/06-model-data.md.
+//
+// Konvensi:
+// - Nama model & kolom berbahasa Indonesia; tabel di database snake_case (@@map / @map).
+// - Uang disimpan sebagai Int dalam Rupiah (tanpa desimal).
+// - Tanggal tanpa jam memakai @db.Date; jam praktik disimpan sebagai teks "HH:mm" (WIB).
+// - Model berawalan "Sim" adalah data sistem luar (SIMRS, BPJS) yang disimulasikan
+//   untuk demo. Di produksi data ini diambil langsung dari sistem aslinya.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enum ─────────────────────────────
+
+enum JenisKelamin {
+  L
+  P
+}
+
+enum StatusVerifikasiPasien {
+  BARU
+  TERVERIFIKASI
+  GANDA
+}
+
+enum Hubungan {
+  DIRI_SENDIRI
+  ANAK
+  ORANG_TUA
+  PASANGAN
+  LAINNYA
+}
+
+enum JenisKlinik {
+  REGULER
+  EKSEKUTIF
+  SUNDAY
+}
+
+enum StatusSesi {
+  BUKA
+  PENUH
+  CUTI
+  LIBUR
+  SELESAI
+}
+
+enum JenisBooking {
+  POLI
+  LAB
+  RADIOLOGI
+  HD
+  MCU
+  REHAB
+}
+
+enum StatusBooking {
+  MENUNGGU_BAYAR
+  TERJADWAL
+  CHECK_IN
+  DIPANGGIL
+  DILAYANI
+  SELESAI
+  DIBATALKAN
+  TIDAK_HADIR
+  KEDALUWARSA
+}
+
+enum SumberBooking {
+  APP
+  WEB
+  LOKET
+  KIOSK
+  MOBILE_JKN
+}
+
+enum JenisPenjamin {
+  UMUM
+  BPJS
+  ASURANSI
+  PERUSAHAAN
+}
+
+enum JenisUnitPenunjang {
+  LAB
+  RADIOLOGI
+  HD
+  MCU
+  REHAB
+}
+
+enum StatusSlot {
+  BUKA
+  PENUH
+  TUTUP
+}
+
+enum JenisDokumen {
+  KTP
+  KARTU_BPJS
+  KARTU_ASURANSI
+  PENGANTAR
+  RUJUKAN
+  LAINNYA
+}
+
+enum StatusDokumen {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+}
+
+enum StatusOrderPenunjang {
+  BELUM_DIJADWALKAN
+  DIJADWALKAN
+  SELESAI
+  BATAL
+}
+
+enum StatusHasil {
+  /// Diunggah petugas unit, menunggu validasi dokter penanggung jawab.
+  DRAF
+  TERVALIDASI
+  /// Dikembalikan dokter ke petugas unit untuk diperbaiki.
+  DIKEMBALIKAN
+}
+
+enum StatusPermintaan {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+}
+
+enum ShiftHd {
+  PAGI
+  SIANG
+  SORE
+}
+
+enum StatusPembayaran {
+  MENUNGGU
+  BERHASIL
+  GAGAL
+  KEDALUWARSA
+  REFUND
+}
+
+enum MetodeBayar {
+  QRIS
+  VA_BCA
+  VA_MANDIRI
+  VA_BNI
+  VA_BRI
+  KARTU_KREDIT
+  TUNAI
+}
+
+enum KanalNotifikasi {
+  WA
+  PUSH
+}
+
+enum StatusNotifikasi {
+  ANTRE
+  TERKIRIM
+  GAGAL
+  DIBACA
+}
+
+enum PeranPetugas {
+  SUPERADMIN
+  ADMISI
+  PERAWAT_POLI
+  PETUGAS_PENUNJANG
+  /// Dokter penanggung jawab unit penunjang (Sp.PK, Sp.Rad): memvalidasi hasil.
+  DOKTER_PENUNJANG
+  MANAJEMEN
+  IT
+}
+
+enum StatusAntreanLoket {
+  MENUNGGU
+  DIPANGGIL
+  DILAYANI
+  SELESAI
+  DILEWATI
+}
+
+enum ModeIntegrasi {
+  SIMULASI
+  ASLI
+}
+
+enum StatusLogIntegrasi {
+  BERHASIL
+  GAGAL
+}
+
+enum StatusKirimUlang {
+  ANTRE
+  TERKIRIM
+  PERLU_TINDAKAN
+}
+
+enum StatusPesertaBpjs {
+  AKTIF
+  TIDAK_AKTIF
+}
+
+enum JenisRujukan {
+  RUJUKAN_FKTP
+  RUJUKAN_RS
+  SURAT_KONTROL
+}
+
+// ───────────────────────── Akun & pasien ─────────────────────────
+
+/// Akun login pasien (berdasarkan nomor HP). Satu akun bisa mengelola beberapa pasien (keluarga).
+model Akun {
+  id             String    @id @default(uuid()) @db.Uuid
+  noHp           String    @unique @map("no_hp")
+  nama           String?
+  email          String?
+  pushToken      String?   @map("push_token")
+  bahasa         String    @default("id")
+  diblokirSampai DateTime? @map("diblokir_sampai")
+  terakhirMasuk  DateTime? @map("terakhir_masuk")
+  dibuatPada     DateTime  @default(now()) @map("dibuat_pada")
+  diubahPada     DateTime  @updatedAt @map("diubah_pada")
+
+  pasien      AkunPasien[]
+  persetujuan Persetujuan[]
+  booking     Booking[]
+  notifikasi  Notifikasi[]
+  sesiLogin   SesiLogin[]
+
+  @@map("akun")
+}
+
+/// Kode OTP login. Disimpan dalam bentuk hash, berlaku singkat.
+model Otp {
+  id          String   @id @default(uuid()) @db.Uuid
+  noHp        String   @map("no_hp")
+  kodeHash    String   @map("kode_hash")
+  kedaluwarsa DateTime
+  percobaan   Int      @default(0)
+  dipakai     Boolean  @default(false)
+  dibuatPada  DateTime @default(now()) @map("dibuat_pada")
+
+  @@index([noHp, dibuatPada])
+  @@map("otp")
+}
+
+/// Refresh token yang masih berlaku (untuk akun pasien maupun petugas).
+model SesiLogin {
+  id          String    @id @default(uuid()) @db.Uuid
+  akunId      String?   @map("akun_id") @db.Uuid
+  petugasId   String?   @map("petugas_id") @db.Uuid
+  tokenHash   String    @unique @map("token_hash")
+  perangkat   String?
+  kedaluwarsa DateTime
+  dicabutPada DateTime? @map("dicabut_pada")
+  dibuatPada  DateTime  @default(now()) @map("dibuat_pada")
+
+  akun    Akun?    @relation(fields: [akunId], references: [id], onDelete: Cascade)
+  petugas Petugas? @relation(fields: [petugasId], references: [id], onDelete: Cascade)
+
+  @@map("sesi_login")
+}
+
+/// Persetujuan kebijakan privasi (UU PDP).
+model Persetujuan {
+  id         String   @id @default(uuid()) @db.Uuid
+  akunId     String   @map("akun_id") @db.Uuid
+  versi      String
+  ip         String?
+  dibuatPada DateTime @default(now()) @map("dibuat_pada")
+
+  akun Akun @relation(fields: [akunId], references: [id], onDelete: Cascade)
+
+  @@map("persetujuan")
+}
+
+/// Data pasien. Di produksi, data SIMRS adalah acuan; tabel ini salinan dengan no_rm sebagai penghubung.
+model Pasien {
+  id               String                 @id @default(uuid()) @db.Uuid
+  noRm             String?                @unique @map("no_rm")
+  nik              String?
+  noBpjs           String?                @map("no_bpjs")
+  nama             String
+  tempatLahir      String?                @map("tempat_lahir")
+  tglLahir         DateTime               @map("tgl_lahir") @db.Date
+  jenisKelamin     JenisKelamin           @map("jenis_kelamin")
+  alamat           String?
+  noHp             String?                @map("no_hp")
+  email            String?
+  golonganDarah    String?                @map("golongan_darah")
+  statusVerifikasi StatusVerifikasiPasien @default(BARU) @map("status_verifikasi")
+  ihsId            String?                @map("ihs_id")
+  catatan          String?
+  dibuatPada       DateTime               @default(now()) @map("dibuat_pada")
+  diubahPada       DateTime               @updatedAt @map("diubah_pada")
+
+  akun           AkunPasien[]
+  dokumen        Dokumen[]
+  booking        Booking[]
+  jadwalHd       JadwalHd[]
+  paketTerapi    PaketTerapi[]
+  orderPenunjang OrderPenunjang[]
+
+  @@index([nik])
+  @@index([noBpjs])
+  @@index([nama])
+  @@map("pasien")
+}
+
+model AkunPasien {
+  akunId     String   @map("akun_id") @db.Uuid
+  pasienId   String   @map("pasien_id") @db.Uuid
+  hubungan   Hubungan
+  dibuatPada DateTime @default(now()) @map("dibuat_pada")
+
+  akun   Akun   @relation(fields: [akunId], references: [id], onDelete: Cascade)
+  pasien Pasien @relation(fields: [pasienId], references: [id], onDelete: Cascade)
+
+  @@id([akunId, pasienId])
+  @@map("akun_pasien")
+}
+
+model Dokumen {
+  id               String        @id @default(uuid()) @db.Uuid
+  pasienId         String        @map("pasien_id") @db.Uuid
+  bookingId        String?       @map("booking_id") @db.Uuid
+  jenis            JenisDokumen
+  namaFile         String        @map("nama_file")
+  lokasi           String
+  mime             String
+  ukuran           Int
+  status           StatusDokumen @default(MENUNGGU)
+  catatan          String?
+  diverifikasiOleh String?       @map("diverifikasi_oleh") @db.Uuid
+  dibuatPada       DateTime      @default(now()) @map("dibuat_pada")
+
+  pasien  Pasien   @relation(fields: [pasienId], references: [id], onDelete: Cascade)
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@map("dokumen")
+}
+
+// ─────────────────────── Poli, dokter, jadwal ───────────────────────
+
+model Poli {
+  id         String   @id @default(uuid()) @db.Uuid
+  /// Juga dipakai sebagai awalan nomor antrean, mis. "PD" → PD-012.
+  kode       String   @unique
+  nama       String
+  slug       String   @unique
+  deskripsi  String?
+  layanan    String[]
+  lokasi     String?
+  kodeBpjs   String?  @map("kode_bpjs")
+  terimaBpjs Boolean  @default(true) @map("terima_bpjs")
+  urutan     Int      @default(0)
+  aktif      Boolean  @default(true)
+  dibuatPada DateTime @default(now()) @map("dibuat_pada")
+  diubahPada DateTime @updatedAt @map("diubah_pada")
+
+  jadwal  JadwalPraktik[]
+  petugas Petugas[]
+
+  @@map("poli")
+}
+
+model Dokter {
+  id               String   @id @default(uuid()) @db.Uuid
+  nama             String
+  /// Gelar & spesialisasi singkat untuk tampilan, mis. "Sp.PD".
+  spesialisasi     String
+  kodeBpjs         String?  @map("kode_bpjs")
+  foto             String?
+  profil           String?
+  /// Perlu perjanjian terlebih dahulu (mis. psikolog).
+  denganPerjanjian Boolean  @default(false) @map("dengan_perjanjian")
+  aktif            Boolean  @default(true)
+  dibuatPada       DateTime @default(now()) @map("dibuat_pada")
+  diubahPada       DateTime @updatedAt @map("diubah_pada")
+
+  jadwal         JadwalPraktik[]
+  cuti           CutiDokter[]     @relation("CutiDokter")
+  menggantikan   CutiDokter[]     @relation("DokterPengganti")
+  sesiPengganti  SesiPraktik[]    @relation("SesiDokterPengganti")
+  orderPenunjang OrderPenunjang[]
+  paketTerapi    PaketTerapi[]
+
+  @@map("dokter")
+}
+
+/// Jadwal mingguan dokter di suatu poli.
+model JadwalPraktik {
+  id              String      @id @default(uuid()) @db.Uuid
+  dokterId        String      @map("dokter_id") @db.Uuid
+  poliId          String      @map("poli_id") @db.Uuid
+  /// 1 = Senin ... 7 = Minggu
+  hari            Int
+  jamMulai        String      @map("jam_mulai")
+  jamSelesai      String      @map("jam_selesai")
+  /// Website menulis "selesai"; jam selesai adalah perkiraan.
+  selesaiTentatif Boolean     @default(false) @map("selesai_tentatif")
+  jenisKlinik     JenisKlinik @default(REGULER) @map("jenis_klinik")
+  kuotaJkn        Int         @map("kuota_jkn")
+  kuotaNonJkn     Int         @map("kuota_non_jkn")
+  /// Persentase kuota yang dibuka untuk pendaftaran online.
+  persenOnline    Int         @default(70) @map("persen_online")
+  durasiRataMenit Int         @default(10) @map("durasi_rata_menit")
+  /// Awalan nomor antrean, unik per dokter & jenis klinik dalam satu poli, mis. "PDA" → PDA-012.
+  kodeAntrean     String      @map("kode_antrean")
+  catatan         String?
+  aktif           Boolean     @default(true)
+  dibuatPada      DateTime    @default(now()) @map("dibuat_pada")
+  diubahPada      DateTime    @updatedAt @map("diubah_pada")
+
+  dokter Dokter        @relation(fields: [dokterId], references: [id])
+  poli   Poli          @relation(fields: [poliId], references: [id])
+  sesi   SesiPraktik[]
+  cuti   CutiDokter[]
+
+  @@index([poliId, hari])
+  @@index([dokterId])
+  @@map("jadwal_praktik")
+}
+
+/// Sesi praktik per tanggal, dibuat otomatis dari jadwal untuk 30 hari ke depan.
+/// Kuota disalin dari jadwal agar perubahan jadwal tidak mengubah sesi yang sudah ada booking-nya.
+model SesiPraktik {
+  id                String     @id @default(uuid()) @db.Uuid
+  jadwalId          String     @map("jadwal_id") @db.Uuid
+  tanggal           DateTime   @db.Date
+  jamMulai          String     @map("jam_mulai")
+  jamSelesai        String     @map("jam_selesai")
+  status            StatusSesi @default(BUKA)
+  kuotaJkn          Int        @map("kuota_jkn")
+  kuotaNonJkn       Int        @map("kuota_non_jkn")
+  terpakaiJkn       Int        @default(0) @map("terpakai_jkn")
+  terpakaiNonJkn    Int        @default(0) @map("terpakai_non_jkn")
+  /// Urutan antrean terakhir yang sudah diberikan di sesi ini.
+  urutanTerakhir    Int        @default(0) @map("urutan_terakhir")
+  /// Nomor urut yang sedang/terakhir dipanggil.
+  nomorDipanggil    Int?       @map("nomor_dipanggil")
+  dokterPenggantiId String?    @map("dokter_pengganti_id") @db.Uuid
+  catatan           String?
+  dibuatPada        DateTime   @default(now()) @map("dibuat_pada")
+  diubahPada        DateTime   @updatedAt @map("diubah_pada")
+
+  jadwal          JadwalPraktik @relation(fields: [jadwalId], references: [id])
+  dokterPengganti Dokter?       @relation("SesiDokterPengganti", fields: [dokterPenggantiId], references: [id])
+  booking         Booking[]
+
+  @@unique([jadwalId, tanggal])
+  @@index([tanggal])
+  @@map("sesi_praktik")
+}
+
+model CutiDokter {
+  id                String   @id @default(uuid()) @db.Uuid
+  dokterId          String   @map("dokter_id") @db.Uuid
+  /// Kosong = semua jadwal dokter pada rentang tanggal.
+  jadwalId          String?  @map("jadwal_id") @db.Uuid
+  tanggalMulai      DateTime @map("tanggal_mulai") @db.Date
+  tanggalSelesai    DateTime @map("tanggal_selesai") @db.Date
+  alasan            String
+  dokterPenggantiId String?  @map("dokter_pengganti_id") @db.Uuid
+  dibuatOleh        String?  @map("dibuat_oleh") @db.Uuid
+  dibuatPada        DateTime @default(now()) @map("dibuat_pada")
+
+  dokter          Dokter         @relation("CutiDokter", fields: [dokterId], references: [id])
+  dokterPengganti Dokter?        @relation("DokterPengganti", fields: [dokterPenggantiId], references: [id])
+  jadwal          JadwalPraktik? @relation(fields: [jadwalId], references: [id])
+
+  @@index([dokterId, tanggalMulai])
+  @@map("cuti_dokter")
+}
+
+model HariLibur {
+  id         String   @id @default(uuid()) @db.Uuid
+  tanggal    DateTime @unique @db.Date
+  keterangan String
+
+  @@map("hari_libur")
+}
+
+// ─────────────────────────── Penunjang ───────────────────────────
+
+model UnitPenunjang {
+  id               String             @id @default(uuid()) @db.Uuid
+  kode             String             @unique
+  nama             String
+  jenis            JenisUnitPenunjang
+  /// Untuk radiologi: RONTGEN / USG / CT.
+  modalitas        String?
+  lokasi           String?
+  /// Hari buka, 1 = Senin ... 7 = Minggu.
+  hariBuka         Int[]              @map("hari_buka")
+  jamBuka          String             @map("jam_buka")
+  jamTutup         String             @map("jam_tutup")
+  durasiSlotMenit  Int                @default(30) @map("durasi_slot_menit")
+  kapasitasPerSlot Int                @default(4) @map("kapasitas_per_slot")
+  /// Pasien datang tanpa jam (lab): cukup pilih tanggal.
+  tanpaSlotJam     Boolean            @default(false) @map("tanpa_slot_jam")
+  aktif            Boolean            @default(true)
+  urutan           Int                @default(0)
+  dibuatPada       DateTime           @default(now()) @map("dibuat_pada")
+  diubahPada       DateTime           @updatedAt @map("diubah_pada")
+
+  layanan LayananPenunjang[]
+  slot    SlotPenunjang[]
+  petugas Petugas[]
+
+  @@map("unit_penunjang")
+}
+
+model LayananPenunjang {
+  id             String   @id @default(uuid()) @db.Uuid
+  unitId         String   @map("unit_id") @db.Uuid
+  kode           String   @unique
+  nama           String
+  kategori       String?
+  /// Wajib membawa surat pengantar dokter.
+  butuhPengantar Boolean  @default(false) @map("butuh_pengantar")
+  butuhPuasa     Boolean  @default(false) @map("butuh_puasa")
+  lamaPuasaJam   Int?     @map("lama_puasa_jam")
+  persiapan      String?
+  durasiMenit    Int      @default(15) @map("durasi_menit")
+  harga          Int
+  estimasiHasil  String?  @map("estimasi_hasil")
+  aktif          Boolean  @default(true)
+  dibuatPada     DateTime @default(now()) @map("dibuat_pada")
+  diubahPada     DateTime @updatedAt @map("diubah_pada")
+
+  unit        UnitPenunjang    @relation(fields: [unitId], references: [id])
+  bookingItem BookingItem[]
+  paketItem   PaketMcuItem[]
+  order       OrderPenunjang[]
+  paketTerapi PaketTerapi[]
+
+  @@map("layanan_penunjang")
+}
+
+model SlotPenunjang {
+  id         String     @id @default(uuid()) @db.Uuid
+  unitId     String     @map("unit_id") @db.Uuid
+  tanggal    DateTime   @db.Date
+  jamMulai   String     @map("jam_mulai")
+  jamSelesai String     @map("jam_selesai")
+  kapasitas  Int
+  terpakai   Int        @default(0)
+  status     StatusSlot @default(BUKA)
+
+  unit    UnitPenunjang     @relation(fields: [unitId], references: [id])
+  booking Booking[]
+  tukar   PermintaanTukar[]
+
+  @@unique([unitId, tanggal, jamMulai])
+  @@map("slot_penunjang")
+}
+
+model PaketMcu {
+  id                String        @id @default(uuid()) @db.Uuid
+  kode              String        @unique
+  nama              String
+  deskripsi         String?
+  harga             Int
+  /// L / P / null = semua.
+  untukJenisKelamin JenisKelamin? @map("untuk_jenis_kelamin")
+  persiapan         String?
+  urutan            Int           @default(0)
+  aktif             Boolean       @default(true)
+  dibuatPada        DateTime      @default(now()) @map("dibuat_pada")
+  diubahPada        DateTime      @updatedAt @map("diubah_pada")
+
+  item    PaketMcuItem[]
+  booking Booking[]
+
+  @@map("paket_mcu")
+}
+
+model PaketMcuItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  paketId   String  @map("paket_id") @db.Uuid
+  layananId String? @map("layanan_id") @db.Uuid
+  nama      String
+  urutan    Int     @default(0)
+
+  paket   PaketMcu          @relation(fields: [paketId], references: [id], onDelete: Cascade)
+  layanan LayananPenunjang? @relation(fields: [layananId], references: [id])
+
+  @@map("paket_mcu_item")
+}
+
+// ──────────────────────────── Booking ────────────────────────────
+
+model Penjamin {
+  id     String        @id @default(uuid()) @db.Uuid
+  kode   String        @unique
+  nama   String
+  jenis  JenisPenjamin
+  aktif  Boolean       @default(true)
+  urutan Int           @default(0)
+
+  booking Booking[]
+
+  @@map("penjamin")
+}
+
+model Booking {
+  id               String        @id @default(uuid()) @db.Uuid
+  kodeBooking      String        @unique @map("kode_booking")
+  pasienId         String        @map("pasien_id") @db.Uuid
+  akunId           String?       @map("akun_id") @db.Uuid
+  jenis            JenisBooking
+  sesiPraktikId    String?       @map("sesi_praktik_id") @db.Uuid
+  slotPenunjangId  String?       @map("slot_penunjang_id") @db.Uuid
+  /// Tanggal kunjungan (disalin dari sesi/slot agar mudah difilter).
+  tanggal          DateTime      @db.Date
+  paketMcuId       String?       @map("paket_mcu_id") @db.Uuid
+  penjaminId       String        @map("penjamin_id") @db.Uuid
+  noPolis          String?       @map("no_polis")
+  noRujukan        String?       @map("no_rujukan")
+  noSuratKontrol   String?       @map("no_surat_kontrol")
+  noSep            String?       @map("no_sep")
+  /// Pakai kuota JKN (BPJS) atau non-JKN.
+  kuotaJkn         Boolean       @default(false) @map("kuota_jkn")
+  nomorAntrean     String?       @map("nomor_antrean")
+  urutan           Int?
+  /// Urutan pemanggilan ×10. Pasien yang dilewati disisipkan beberapa nomor kemudian.
+  urutanPanggil    Int?          @map("urutan_panggil")
+  estimasiDilayani DateTime?     @map("estimasi_dilayani")
+  status           StatusBooking
+  sumber           SumberBooking
+  keluhan          String?
+  totalBiaya       Int?          @map("total_biaya")
+  jumlahUbah       Int           @default(0) @map("jumlah_ubah")
+  jumlahPanggil    Int           @default(0) @map("jumlah_panggil")
+  alasanBatal      String?       @map("alasan_batal")
+  checkInPada      DateTime?     @map("check_in_pada")
+  dipanggilPada    DateTime?     @map("dipanggil_pada")
+  mulaiLayanPada   DateTime?     @map("mulai_layan_pada")
+  selesaiPada      DateTime?     @map("selesai_pada")
+  dibatalkanPada   DateTime?     @map("dibatalkan_pada")
+  /// Diisi bila booking ini adalah hasil pindah jadwal dari booking lain.
+  dipindahDariId   String?       @unique @map("dipindah_dari_id") @db.Uuid
+  /// Booking sesi terapi rehab: paket asal & sesi ke berapa.
+  paketTerapiId    String?       @map("paket_terapi_id") @db.Uuid
+  sesiKe           Int?          @map("sesi_ke")
+  /// Pasien rutin (HD) mengonfirmasi akan hadir.
+  dikonfirmasiPada DateTime?     @map("dikonfirmasi_pada")
+  dibuatPada       DateTime      @default(now()) @map("dibuat_pada")
+  diubahPada       DateTime      @updatedAt @map("diubah_pada")
+
+  pasien          Pasien            @relation(fields: [pasienId], references: [id])
+  akun            Akun?             @relation(fields: [akunId], references: [id])
+  sesiPraktik     SesiPraktik?      @relation(fields: [sesiPraktikId], references: [id])
+  slotPenunjang   SlotPenunjang?    @relation(fields: [slotPenunjangId], references: [id])
+  paketMcu        PaketMcu?         @relation(fields: [paketMcuId], references: [id])
+  penjamin        Penjamin          @relation(fields: [penjaminId], references: [id])
+  dipindahDari    Booking?          @relation("PindahJadwal", fields: [dipindahDariId], references: [id])
+  paketTerapi     PaketTerapi?      @relation(fields: [paketTerapiId], references: [id])
+  permintaanTukar PermintaanTukar[]
+  dipindahKe      Booking?          @relation("PindahJadwal")
+  item            BookingItem[]
+  riwayat         RiwayatStatus[]
+  pembayaran      Pembayaran?
+  hasil           HasilPenunjang[]
+  dokumen         Dokumen[]
+  orderDibuat     OrderPenunjang[]  @relation("OrderAsal")
+  orderDipenuhi   OrderPenunjang[]  @relation("OrderTujuan")
+  notifikasi      Notifikasi[]
+  survei          Survei?
+  antreanLoket    AntreanLoket[]
+
+  @@index([tanggal, status])
+  @@index([pasienId])
+  @@index([akunId])
+  @@index([sesiPraktikId])
+  @@map("booking")
+}
+
+model BookingItem {
+  id        String @id @default(uuid()) @db.Uuid
+  bookingId String @map("booking_id") @db.Uuid
+  layananId String @map("layanan_id") @db.Uuid
+  harga     Int
+
+  booking Booking          @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  layanan LayananPenunjang @relation(fields: [layananId], references: [id])
+
+  @@map("booking_item")
+}
+
+/// Jejak perubahan status booking. Tidak pernah dihapus (dasar laporan waktu tunggu & task ID BPJS).
+model RiwayatStatus {
+  id            String         @id @default(uuid()) @db.Uuid
+  bookingId     String         @map("booking_id") @db.Uuid
+  dari          StatusBooking?
+  ke            StatusBooking
+  taskIdBpjs    Int?           @map("task_id_bpjs")
+  olehPetugasId String?        @map("oleh_petugas_id") @db.Uuid
+  olehAkunId    String?        @map("oleh_akun_id") @db.Uuid
+  catatan       String?
+  waktu         DateTime       @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, waktu])
+  @@map("riwayat_status")
+}
+
+/// Pemeriksaan penunjang yang diminta dokter poli dan belum/sudah dijadwalkan pasien.
+model OrderPenunjang {
+  id              String               @id @default(uuid()) @db.Uuid
+  pasienId        String               @map("pasien_id") @db.Uuid
+  bookingAsalId   String?              @map("booking_asal_id") @db.Uuid
+  bookingTujuanId String?              @map("booking_tujuan_id") @db.Uuid
+  layananId       String               @map("layanan_id") @db.Uuid
+  dokterId        String               @map("dokter_id") @db.Uuid
+  catatanKlinis   String?              @map("catatan_klinis")
+  status          StatusOrderPenunjang @default(BELUM_DIJADWALKAN)
+  dibuatPada      DateTime             @default(now()) @map("dibuat_pada")
+
+  pasien        Pasien           @relation(fields: [pasienId], references: [id])
+  bookingAsal   Booking?         @relation("OrderAsal", fields: [bookingAsalId], references: [id])
+  bookingTujuan Booking?         @relation("OrderTujuan", fields: [bookingTujuanId], references: [id])
+  layanan       LayananPenunjang @relation(fields: [layananId], references: [id])
+  dokter        Dokter           @relation(fields: [dokterId], references: [id])
+
+  @@map("order_penunjang")
+}
+
+model HasilPenunjang {
+  id             String      @id @default(uuid()) @db.Uuid
+  bookingId      String      @map("booking_id") @db.Uuid
+  /// Nomor hasil yang tampil ke pasien, mis. LAB-0412.
+  nomor          String      @unique
+  judul          String
+  ringkasan      String?
+  /// Kesan / kesimpulan dokter (radiologi, MCU).
+  kesan          String?
+  /// Nilai pemeriksaan: [{ nama, hasil, satuan, rujukan, tanda: TINGGI|RENDAH|null }].
+  nilai          Json?
+  catatanDokter  String?     @map("catatan_dokter")
+  lokasiFile     String      @map("lokasi_file")
+  namaFile       String      @map("nama_file")
+  status         StatusHasil @default(DRAF)
+  diunggahOleh   String?     @map("diunggah_oleh") @db.Uuid
+  /// Dokter penanggung jawab yang dipilih petugas untuk memvalidasi.
+  validatorId    String?     @map("validator_id") @db.Uuid
+  divalidasiOleh String?     @map("divalidasi_oleh") @db.Uuid
+  alasanKembali  String?     @map("alasan_kembali")
+  diunggahPada   DateTime    @default(now()) @map("diunggah_pada")
+  divalidasiPada DateTime?   @map("divalidasi_pada")
+  terbitPada     DateTime?   @map("terbit_pada")
+  dibuatPada     DateTime    @default(now()) @map("dibuat_pada")
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("hasil_penunjang")
+}
+
+/// Jadwal rutin cuci darah pasien.
+model JadwalHd {
+  id         String   @id @default(uuid()) @db.Uuid
+  pasienId   String   @map("pasien_id") @db.Uuid
+  hari       Int[]
+  shift      ShiftHd
+  mesin      String?
+  mulai      DateTime @db.Date
+  aktif      Boolean  @default(true)
+  dibuatPada DateTime @default(now()) @map("dibuat_pada")
+
+  pasien Pasien @relation(fields: [pasienId], references: [id])
+
+  @@map("jadwal_hd")
+}
+
+/// Paket sesi terapi rehab medik dari dokter (mis. 8 kali fisioterapi).
+model PaketTerapi {
+  id            String    @id @default(uuid()) @db.Uuid
+  pasienId      String    @map("pasien_id") @db.Uuid
+  layananId     String    @map("layanan_id") @db.Uuid
+  dokterId      String?   @map("dokter_id") @db.Uuid
+  jumlahSesi    Int       @map("jumlah_sesi")
+  sesiTerpakai  Int       @default(0) @map("sesi_terpakai")
+  berlakuSampai DateTime? @map("berlaku_sampai") @db.Date
+  dibuatPada    DateTime  @default(now()) @map("dibuat_pada")
+
+  pasien  Pasien           @relation(fields: [pasienId], references: [id])
+  layanan LayananPenunjang @relation(fields: [layananId], references: [id])
+  dokter  Dokter?          @relation(fields: [dokterId], references: [id])
+  sesi    Booking[]
+
+  @@map("paket_terapi")
+}
+
+/// Permintaan pasien rutin (HD) untuk menukar satu jadwal; diputuskan petugas unit.
+model PermintaanTukar {
+  id           String           @id @default(uuid()) @db.Uuid
+  bookingId    String           @map("booking_id") @db.Uuid
+  slotTujuanId String           @map("slot_tujuan_id") @db.Uuid
+  alasan       String?
+  status       StatusPermintaan @default(MENUNGGU)
+  diputusOleh  String?          @map("diputus_oleh") @db.Uuid
+  diputusPada  DateTime?        @map("diputus_pada")
+  dibuatPada   DateTime         @default(now()) @map("dibuat_pada")
+
+  booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  slotTujuan SlotPenunjang @relation(fields: [slotTujuanId], references: [id])
+
+  @@map("permintaan_tukar")
+}
+
+model Pembayaran {
+  id              String           @id @default(uuid()) @db.Uuid
+  bookingId       String           @unique @map("booking_id") @db.Uuid
+  jumlah          Int
+  metode          MetodeBayar?
+  status          StatusPembayaran @default(MENUNGGU)
+  referensi       String?          @unique
+  /// Nomor VA / isi QRIS (simulasi).
+  kodeBayar       String?          @map("kode_bayar")
+  kedaluwarsaPada DateTime         @map("kedaluwarsa_pada")
+  dibayarPada     DateTime?        @map("dibayar_pada")
+  refundPada      DateTime?        @map("refund_pada")
+  dibuatPada      DateTime         @default(now()) @map("dibuat_pada")
+  diubahPada      DateTime         @updatedAt @map("diubah_pada")
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("pembayaran")
+}
+
+/// Antrean loket admisi (pasien baru, walk-in, kendala data).
+model AntreanLoket {
+  id            String             @id @default(uuid()) @db.Uuid
+  tanggal       DateTime           @db.Date
+  /// Mis. "A-007".
+  nomor         String
+  urutan        Int
+  keperluan     String
+  bookingId     String?            @map("booking_id") @db.Uuid
+  loket         String?
+  status        StatusAntreanLoket @default(MENUNGGU)
+  dipanggilPada DateTime?          @map("dipanggil_pada")
+  selesaiPada   DateTime?          @map("selesai_pada")
+  dibuatPada    DateTime           @default(now()) @map("dibuat_pada")
+
+  booking Booking? @relation(fields: [bookingId], references: [id])
+
+  @@unique([tanggal, urutan])
+  @@map("antrean_loket")
+}
+
+model Survei {
+  id         String   @id @default(uuid()) @db.Uuid
+  bookingId  String   @unique @map("booking_id") @db.Uuid
+  nilai      Int
+  komentar   String?
+  dibuatPada DateTime @default(now()) @map("dibuat_pada")
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("survei")
+}
+
+// ───────────────────────── Notifikasi ─────────────────────────
+
+model TemplateNotifikasi {
+  id         String          @id @default(uuid()) @db.Uuid
+  /// Kode kejadian, mis. BOOKING_BERHASIL, PENGINGAT_H1.
+  kode       String
+  kanal      KanalNotifikasi
+  judul      String
+  /// Isi dengan variabel {nama}, {kode_booking}, dst.
+  isi        String
+  aktif      Boolean         @default(true)
+  diubahPada DateTime        @updatedAt @map("diubah_pada")
+
+  @@unique([kode, kanal])
+  @@map("template_notifikasi")
+}
+
+model Notifikasi {
+  id           String           @id @default(uuid()) @db.Uuid
+  akunId       String?          @map("akun_id") @db.Uuid
+  bookingId    String?          @map("booking_id") @db.Uuid
+  kanal        KanalNotifikasi
+  tujuan       String
+  templateKode String?          @map("template_kode")
+  judul        String
+  isi          String
+  status       StatusNotifikasi @default(ANTRE)
+  dikirimPada  DateTime?        @map("dikirim_pada")
+  dibacaPada   DateTime?        @map("dibaca_pada")
+  dibuatPada   DateTime         @default(now()) @map("dibuat_pada")
+
+  akun    Akun?    @relation(fields: [akunId], references: [id], onDelete: SetNull)
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([akunId, dibuatPada])
+  @@index([kanal, dibuatPada])
+  @@map("notifikasi")
+}
+
+// ─────────────────────── Petugas & sistem ───────────────────────
+
+model Petugas {
+  id              String       @id @default(uuid()) @db.Uuid
+  username        String       @unique
+  nama            String
+  hashKataSandi   String       @map("hash_kata_sandi")
+  peran           PeranPetugas
+  poliId          String?      @map("poli_id") @db.Uuid
+  unitPenunjangId String?      @map("unit_penunjang_id") @db.Uuid
+  aktif           Boolean      @default(true)
+  terakhirMasuk   DateTime?    @map("terakhir_masuk")
+  dibuatPada      DateTime     @default(now()) @map("dibuat_pada")
+  diubahPada      DateTime     @updatedAt @map("diubah_pada")
+
+  poli          Poli?          @relation(fields: [poliId], references: [id])
+  unitPenunjang UnitPenunjang? @relation(fields: [unitPenunjangId], references: [id])
+  sesiLogin     SesiLogin[]
+  auditLog      AuditLog[]
+
+  @@map("petugas")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  petugasId String?  @map("petugas_id") @db.Uuid
+  akunId    String?  @map("akun_id") @db.Uuid
+  aksi      String
+  entitas   String
+  entitasId String?  @map("entitas_id")
+  sebelum   Json?
+  sesudah   Json?
+  ip        String?
+  waktu     DateTime @default(now())
+
+  petugas Petugas? @relation(fields: [petugasId], references: [id])
+
+  @@index([entitas, entitasId])
+  @@index([waktu])
+  @@map("audit_log")
+}
+
+/// Catatan setiap panggilan ke sistem luar (SIMRS, BPJS, SATUSEHAT, pembayaran, WA).
+model LogIntegrasi {
+  id          String             @id @default(uuid()) @db.Uuid
+  adapter     String
+  operasi     String
+  mode        ModeIntegrasi
+  request     Json?
+  response    Json?
+  status      StatusLogIntegrasi
+  pesanGalat  String?            @map("pesan_galat")
+  durasiMs    Int                @map("durasi_ms")
+  percobaanKe Int                @default(1) @map("percobaan_ke")
+  bookingId   String?            @map("booking_id") @db.Uuid
+  waktu       DateTime           @default(now())
+
+  @@index([adapter, waktu])
+  @@map("log_integrasi")
+}
+
+/// Panggilan integrasi yang gagal dan dijadwalkan untuk dikirim ulang (T6).
+model KirimUlang {
+  id             String           @id @default(uuid()) @db.Uuid
+  adapter        String
+  operasi        String
+  /// Parameter asli panggilan (tanggal sebagai teks ISO), dipakai ulang apa adanya.
+  payload        Json
+  percobaan      Int              @default(0)
+  status         StatusKirimUlang @default(ANTRE)
+  berikutnyaPada DateTime         @map("berikutnya_pada")
+  galatTerakhir  String?          @map("galat_terakhir")
+  kodeBooking    String?          @map("kode_booking")
+  dibuatPada     DateTime         @default(now()) @map("dibuat_pada")
+  selesaiPada    DateTime?        @map("selesai_pada")
+
+  @@index([status, berikutnyaPada])
+  @@map("kirim_ulang")
+}
+
+/// Gangguan buatan untuk demo: panggilan ke adapter ini gagal sampai waktu habis.
+model GangguanIntegrasi {
+  id            String   @id @default(uuid()) @db.Uuid
+  adapter       String
+  mulai         DateTime @default(now())
+  sampai        DateTime
+  olehPetugasId String?  @map("oleh_petugas_id") @db.Uuid
+
+  @@index([adapter, sampai])
+  @@map("gangguan_integrasi")
+}
+
+/// Jejak setiap tugas terjadwal (halaman Integrasi → Tugas terjadwal).
+model RiwayatTugas {
+  id       String   @id @default(uuid()) @db.Uuid
+  tugas    String
+  mulai    DateTime @default(now())
+  durasiMs Int      @map("durasi_ms")
+  berhasil Boolean
+  hasil    String
+
+  @@index([tugas, mulai])
+  @@map("riwayat_tugas")
+}
+
+/// Aturan bisnis yang bisa diubah admin tanpa ubah kode (lihat docs/03-aturan-bisnis.md).
+model Pengaturan {
+  kunci      String   @id
+  nilai      Json
+  keterangan String
+  diubahPada DateTime @updatedAt @map("diubah_pada")
+
+  @@map("pengaturan")
+}
+
+/// Ketersediaan tempat tidur rawat inap (informasi saja).
+model KelasKamar {
+  id         String   @id @default(uuid()) @db.Uuid
+  kode       String   @unique
+  nama       String
+  fasilitas  String[]
+  totalBed   Int      @map("total_bed")
+  terisi     Int
+  tarifMulai Int?     @map("tarif_mulai")
+  urutan     Int      @default(0)
+  diubahPada DateTime @updatedAt @map("diubah_pada")
+
+  @@map("kelas_kamar")
+}
+
+// ──────────────── Data sistem luar (simulasi untuk demo) ────────────────
+
+/// Master pasien di SIMRS (simulasi). Dipakai untuk "hubungkan pasien lama".
+model SimPasienSimrs {
+  noRm              String       @id @map("no_rm")
+  nik               String?
+  noBpjs            String?      @map("no_bpjs")
+  nama              String
+  tempatLahir       String?      @map("tempat_lahir")
+  tglLahir          DateTime     @map("tgl_lahir") @db.Date
+  jenisKelamin      JenisKelamin @map("jenis_kelamin")
+  alamat            String?
+  noHp              String?      @map("no_hp")
+  golonganDarah     String?      @map("golongan_darah")
+  kunjunganTerakhir DateTime?    @map("kunjungan_terakhir") @db.Date
+
+  @@index([nik])
+  @@index([noBpjs])
+  @@map("sim_pasien_simrs")
+}
+
+/// Kepesertaan BPJS Kesehatan (simulasi VClaim).
+model SimPesertaBpjs {
+  noKartu          String            @id @map("no_kartu")
+  nik              String
+  nama             String
+  tglLahir         DateTime          @map("tgl_lahir") @db.Date
+  jenisKelamin     JenisKelamin      @map("jenis_kelamin")
+  status           StatusPesertaBpjs
+  keteranganStatus String?           @map("keterangan_status")
+  kelas            Int
+  jenisPeserta     String            @map("jenis_peserta")
+  faskesTk1        String            @map("faskes_tk1")
+
+  rujukan SimRujukan[]
+
+  @@index([nik])
+  @@map("sim_peserta_bpjs")
+}
+
+/// Rujukan / surat kontrol BPJS (simulasi VClaim).
+model SimRujukan {
+  noRujukan    String       @id @map("no_rujukan")
+  noKartu      String       @map("no_kartu")
+  jenis        JenisRujukan
+  tglRujukan   DateTime     @map("tgl_rujukan") @db.Date
+  /// Kode poli tujuan di sistem ini (Poli.kode).
+  poliTujuan   String       @map("poli_tujuan")
+  diagnosaKode String       @map("diagnosa_kode")
+  diagnosaNama String       @map("diagnosa_nama")
+  asalFaskes   String       @map("asal_faskes")
+  /// Untuk surat kontrol: tanggal rencana kontrol.
+  tglRencana   DateTime?    @map("tgl_rencana") @db.Date
+
+  peserta SimPesertaBpjs @relation(fields: [noKartu], references: [noKartu])
+
+  @@index([noKartu])
+  @@map("sim_rujukan")
+}

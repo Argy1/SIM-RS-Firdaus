@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firdaus Care · Usulan desain T4: layanan penunjang &amp; hasil</title>
+<style>
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("aset/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("aset/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --meja: #E6EAF0; --kertas: #FFFFFF; --layar: #F6F7FA;
+  --tinta: #111827; --tinta-2: #3F4859; --tinta-3: #5D6676;
+  --navy: #1C3968; --navy-hover: #24477F; --navy-900: #0F1F3D; --navy-wadah: #D6DEEE; --navy-tipis: #EEF2F8;
+  --koral: #F37A74; --koral-tua: #B8433C;
+  --merah: #B3261E; --merah-tipis: #FBE7E5; --garis: #D3D9E2; --titik: #B9C1CE; --outline: #7D8AA0; --outline-chip: #A9B2C1; --batal: #ECEEF2;
+  --rail-teks: #C9D3E6;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: var(--tinta); background: var(--meja); -webkit-font-smoothing: antialiased; line-height: 1.55; }
+::selection { background: var(--navy-wadah); color: var(--navy-900); }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--meja); }
+::-webkit-scrollbar-thumb { background: #B5BECB; border-radius: 12px; border: 3px solid var(--meja); }
+a { color: var(--navy); text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--navy-wadah); }
+.num { font-variant-numeric: tabular-nums; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ── Dokumen ── */
+.halaman { max-width: 1256px; margin: 0 auto; padding: 0 40px; }
+section { padding: 112px 0 0; }
+h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.025em; margin: 0 0 16px; color: var(--navy-900); font-weight: 800; text-wrap: balance; }
+.pengantar { font-size: 18px; color: var(--tinta-2); max-width: 66ch; margin: 0 0 40px; text-wrap: pretty; }
+.catatan-bawah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; }
+.catatan-bawah div { border-top: 1px solid var(--garis); padding-top: 14px; font-size: 15px; color: var(--tinta-2); }
+.catatan-bawah b { display: block; color: var(--navy-900); font-size: 16px; margin-bottom: 2px; }
+
+/* ── Karcis ── */
+.karcis-bayang { filter: drop-shadow(0 2px 2px rgba(15,31,61,.06)) drop-shadow(0 10px 18px rgba(15,31,61,.12)); }
+.karcis { background: var(--kertas); position: relative; padding: 20px 18px 24px;
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x;
+          mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x; }
+.kop { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); }
+.label { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-3); }
+.nomor { font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sobek { border: 0; border-top: 2px dashed var(--titik); margin: 14px -18px 12px; }
+.baris { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 3px 0; }
+.baris > span { color: var(--tinta-3); white-space: nowrap; }
+.baris > i { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--titik); transform: translateY(-4px); }
+.baris > b { font-weight: 700; text-align: right; white-space: nowrap; }
+.judul-k { font-size: 21px; font-weight: 800; line-height: 1.2; margin-top: 8px; letter-spacing: -.01em; }
+.sub-k { font-size: 14px; color: var(--tinta-2); }
+.pips { display: inline-flex; gap: 3px; align-items: center; margin-right: 6px; vertical-align: 1px; }
+.pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
+.pips i.h { background: transparent; box-shadow: inset 0 0 0 1.5px var(--titik); }
+
+/* ── Jejak (stamp trail) ── */
+.jejak { display: flex; flex-direction: column; margin-top: 4px; }
+.cap-j { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; min-height: 48px; position: relative; }
+.cap-j:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 39px; height: 18px; border-left: 2px dashed var(--titik); }
+.cap-j .s { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed var(--titik); color: var(--tinta-3); font-size: 14px; font-weight: 800; }
+.cap-j .s svg { display: none; }
+.cap-j:nth-child(1) { --r: -8deg; } .cap-j:nth-child(2) { --r: -12deg; } .cap-j:nth-child(3) { --r: -9deg; } .cap-j:nth-child(4) { --r: -11deg; } .cap-j:nth-child(5) { --r: -7deg; }
+.cap-j.ok .s { border: 2.5px solid var(--navy); color: var(--navy); transform: rotate(var(--r)); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px var(--navy); mix-blend-mode: multiply; font-size: 13px; }
+.cap-j b { display: block; font-size: 15px; line-height: 1.3; }
+.cap-j small { display: block; font-size: 13px; color: var(--tinta-3); font-weight: 600; line-height: 1.35; }
+.cap-j .w { font-size: 14px; font-weight: 800; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.cap-j.tunggu .s { border-color: var(--navy); border-style: dashed; color: var(--navy); background: var(--navy-tipis); }
+.cap-j.tunggu .w { color: var(--tinta-3); font-weight: 700; font-size: 13px; }
+.jejak-mini { display: flex; gap: 4px; align-items: center; }
+.jejak-mini i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--titik); }
+.jejak-mini i.ok { background: var(--navy); box-shadow: none; }
+
+/* ── Tombol, chip, status ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 24px; font: inherit; font-size: 15px; font-weight: 700; border: 0; cursor: pointer; white-space: nowrap; transition: background-color .2s var(--ease), box-shadow .2s var(--ease); }
+.btn svg { width: 18px; height: 18px; }
+.btn-isi { background: var(--navy); color: #fff; } .btn-isi:hover { background: var(--navy-hover); box-shadow: 0 2px 6px rgba(15,31,61,.25); }
+.btn-tonal { background: var(--navy-wadah); color: var(--navy-900); } .btn-tonal:hover { background: #C9D4E9; }
+.btn-garis { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--outline); } .btn-garis:hover { background: var(--navy-tipis); }
+.btn-teks { background: transparent; color: var(--navy); padding: 0 12px; } .btn-teks:hover { background: var(--navy-tipis); }
+.btn-besar { min-height: 56px; border-radius: 28px; font-size: 17px; font-weight: 800; padding: 0 28px; }
+.btn-penuh { width: 100%; }
+.btn[disabled] { background: #E1E4EA; color: var(--tinta-3); box-shadow: none; cursor: default; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--outline-chip); color: var(--tinta-2); background: #fff; white-space: nowrap; }
+.chip.pilih { background: var(--navy-wadah); box-shadow: none; color: var(--navy-900); }
+.st { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.st-navy { background: var(--navy-tipis); color: var(--navy); } .st-wadah { background: var(--navy-wadah); color: var(--navy-900); }
+.st-abu { background: var(--batal); color: var(--tinta-3); } .st-merah { background: var(--merah-tipis); color: var(--merah); }
+.st-garis { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--outline-chip); }
+.demo { display: inline-flex; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #7A4B00; background: #FFE7B0; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.luar { color: var(--merah); font-weight: 800; }
+.tanda { font-size: 11px; font-weight: 800; background: var(--merah-tipis); color: var(--merah); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
+.cap-daftar { position: absolute; right: 14px; top: 46px; width: 92px; height: 92px; padding: 12px; border-radius: 50%; border: 3px solid var(--koral-tua); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--koral-tua); color: var(--koral-tua); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 11px; letter-spacing: .03em; line-height: 1.25; transform: rotate(-12deg); mix-blend-mode: multiply; }
+
+/* ── HP ── */
+.hp { width: 360px; flex: none; background: #12161E; border-radius: 44px; padding: 11px; box-shadow: 0 30px 60px -20px rgba(15,31,61,.4); }
+.hp .layar { height: 720px; border-radius: 34px; overflow: hidden; background: var(--meja); display: flex; flex-direction: column; }
+.hp .bar { min-height: 64px; display: flex; align-items: center; gap: 10px; padding: 18px 18px 6px; font-size: 19px; font-weight: 800; color: var(--navy-900); }
+.hp .bar svg { width: 22px; height: 22px; color: var(--navy-900); }
+.hp .bar .demo { margin-left: auto; font-size: 11px; }
+.hp .isi { flex: 1; padding: 10px 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.hp .karcis { padding: 18px 16px 22px; }
+.hp .sobek { margin: 12px -16px 10px; }
+.hp .catatan { font-size: 13px; color: var(--tinta-2); text-align: center; }
+.daftar { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(15,31,61,.06); overflow: hidden; }
+.butir { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 16px; border-bottom: 1px solid #ECEFF3; font-size: 14px; }
+.butir:last-child { border-bottom: 0; }
+.butir b { font-size: 15px; } .butir span { color: var(--tinta-3); }
+.butir .harga { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.butir.pilih { background: var(--navy-wadah); } .butir.pilih span { color: var(--tinta-2); }
+.tgl { display: flex; gap: 6px; }
+.tg { width: 50px; height: 58px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #C3CAD6; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--tinta-3); }
+.tg b { font-size: 18px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tg.pilih { background: var(--navy); box-shadow: none; color: #C9D6EE; } .tg.pilih b { color: #fff; }
+.tg.habis { background: #ECEEF2; box-shadow: none; color: var(--tinta-3); } .tg.habis b { color: var(--tinta-3); text-decoration: line-through; }
+.slot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.slot span { height: 38px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #C3CAD6; display: grid; place-items: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slot span.pilih { background: var(--navy); color: #fff; box-shadow: none; }
+.slot span.isi-penuh { background: #ECEEF2; color: var(--tinta-3); box-shadow: none; text-decoration: line-through; }
+.pesan { display: grid; grid-template-columns: 22px 1fr; gap: 10px; border-radius: 14px; background: #fff; padding: 12px 14px; font-size: 14px; color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--garis); }
+.pesan svg { width: 20px; height: 20px; color: var(--navy); margin-top: 1px; }
+.pesan b { color: var(--tinta); }
+.pesan.peringatan { box-shadow: inset 0 0 0 1.5px var(--merah); } .pesan.peringatan svg { color: var(--merah); }
+
+/* ── Kerangka admin ── */
+.layar-admin { width: 100%; height: 760px; border-radius: 16px; overflow: hidden; background: var(--meja); display: grid; grid-template-columns: 88px 1fr; box-shadow: 0 30px 60px -24px rgba(15,31,61,.4), 0 0 0 1px #C8CFDA; }
+.rail { background: var(--navy-900); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 0; color: var(--rail-teks); }
+.rail .mark { width: 40px; height: 40px; overflow: hidden; margin-bottom: 18px; }
+.rail .mark img { height: 40px; width: auto; max-width: none; }
+.rail .it { width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 12px; font-weight: 700; text-align: center; }
+.rail .it span { width: 56px; height: 32px; border-radius: 16px; display: grid; place-items: center; }
+.rail .it.on { color: #fff; } .rail .it.on span { background: var(--navy-wadah); color: var(--navy-900); }
+.rail .bawah { margin-top: auto; }
+.isi-admin { display: flex; flex-direction: column; min-width: 0; padding: 18px 24px 20px; gap: 14px; }
+.atas { display: flex; align-items: center; gap: 10px; min-height: 48px; flex-wrap: wrap; }
+.atas h3 { font-size: 24px; font-weight: 800; color: var(--navy-900); letter-spacing: -.02em; margin: 0 12px 0 0; white-space: nowrap; }
+.atas .kanan { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.petugas { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--navy-900); white-space: nowrap; }
+.petugas i { width: 36px; height: 36px; border-radius: 50%; background: var(--navy-wadah); display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.panel { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(15,31,61,.06); }
+.panel h4 { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy-900); display: flex; justify-content: space-between; align-items: baseline; }
+.panel h4 span { font-size: 13px; color: var(--tinta-3); font-weight: 600; }
+.stub { background: #fff; margin-bottom: 10px; padding: 10px 14px 10px 22px; filter: drop-shadow(0 6px 10px rgba(15,31,61,.1)); transition: opacity .4s var(--ease), transform .4s var(--ease);
+  -webkit-mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 14px; mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 100% 14px; }
+.stub .r1 { display: flex; gap: 8px; align-items: baseline; }
+.stub .no { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stub .r1 i { flex: 1; border-bottom: 2px dotted var(--titik); transform: translateY(-4px); min-width: 10px; }
+.stub .w { font-size: 13px; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stub .nm { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.stub .mt { font-size: 12px; color: var(--tinta-3); font-weight: 700; border-top: 2px dashed var(--garis); margin-top: 8px; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stub.aktif { background: var(--navy-wadah); } .stub.aktif .mt, .stub.aktif .w { color: var(--tinta-2); }
+.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabel th { text-align: left; font-size: 12px; color: var(--tinta-3); font-weight: 800; padding: 8px 6px; border-bottom: 1px solid var(--garis); white-space: nowrap; }
+.tabel td { padding: 8px 6px; border-bottom: 1px solid #F0F2F5; font-variant-numeric: tabular-nums; }
+.tabel tr:last-child td { border-bottom: 0; }
+.pdf { background: var(--layar); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--garis); padding: 14px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--tinta-3); }
+.pdf b { color: var(--tinta-2); font-size: 13px; }
+.pdf i { display: block; height: 6px; background: #E1E5EC; border-radius: 3px; }
+
+/* ── Demo validasi (gerak khas) ── */
+.demo-jejak { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.berkas { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; background: var(--layar); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--garis); padding: 8px 8px 8px 12px; font-size: 12px; color: var(--tinta-3); }
+.berkas svg { width: 20px; height: 20px; color: var(--navy); }
+.berkas b { display: block; font-size: 13px; color: var(--tinta); }
+.tabel td.luar { white-space: nowrap; }
+.hp { position: relative; }
+.wa { display: none; position: absolute; left: 22px; right: 22px; top: 78px; z-index: 3; background: #fff; border-radius: 14px; padding: 10px 14px; font-size: 13px; color: var(--tinta-2); box-shadow: 0 10px 24px -8px rgba(15,31,61,.35); }
+.wa b { color: var(--tinta); display: block; font-size: 13px; }
+.hasil-kunci { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tinta-3); font-weight: 700; }
+.hasil-kunci svg { width: 16px; height: 16px; }
+.hasil-buka { display: none; }
+.wa-tampil .wa { display: block; animation: wa-masuk .5s var(--ease) both; }
+.wa-tampil #hp-jejak .karcis > .kop, .wa-tampil #hp-jejak .karcis > .judul-k { visibility: hidden; }
+.wa-tampil.wa-pergi .wa { animation: wa-keluar .4s var(--ease) both; }
+.terbit .hasil-kunci { display: none; }
+.terbit .hasil-buka { display: flex; animation: muncul .4s var(--ease) 1.2s both; }
+.terbit .cap-j[data-ke="4"], .terbit .cap-j[data-ke="5"] { --x: 0; }
+.terbit .cap-j[data-ke="4"] .s, .terbit .cap-j[data-ke="5"] .s { border: 2.5px solid var(--navy); border-style: solid; color: var(--navy); background: transparent; transform: rotate(var(--r)); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px var(--navy); mix-blend-mode: multiply; font-size: 13px; }
+.terbit .cap-j[data-ke="4"] .s { animation: cap-turun .45s cubic-bezier(.3,1.6,.5,1) .1s both; }
+.terbit .cap-j[data-ke="5"] .s { animation: cap-turun .45s cubic-bezier(.3,1.6,.5,1) .65s both; }
+.terbit .cap-j[data-ke="4"] .w, .terbit .cap-j[data-ke="5"] .w { color: var(--navy-900); font-weight: 800; font-size: 14px; }
+.stub-validasi { max-height: 140px; overflow: hidden; }
+.terbit .stub-validasi { opacity: 0; transform: translateX(40px); max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0; transition: opacity .35s var(--ease), transform .35s var(--ease), max-height .4s var(--ease) .3s, margin .4s var(--ease) .3s, padding .4s var(--ease) .3s; }
+.terbit #tombol-validasi { display: none; }
+#tombol-ulang { display: none; }
+.terbit #tombol-ulang { display: inline-flex; }
+.cap-j.ok .s, .terbit .cap-j[data-ke="4"] .s, .terbit .cap-j[data-ke="5"] .s { position: relative; background: #E9EEF7; border-width: 2.5px 3px 2px 2.5px; border-style: solid; border-color: var(--navy); }
+.cap-j.ok .s::after, .terbit .cap-j[data-ke="4"] .s::after, .terbit .cap-j[data-ke="5"] .s::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(28,57,104,.38); border-left-color: transparent; transform: translate(2px, -1px); }
+@keyframes cap-turun { from { opacity: 0; transform: rotate(var(--r)) scale(1.7); } to { opacity: 1; transform: rotate(var(--r)) scale(1); } }
+@keyframes wa-masuk { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes wa-keluar { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes muncul { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #demo-jejak *, #demo-jejak *::before, #demo-jejak *::after { animation: none !important; transition: none !important; }
+  .terbit .stub-validasi { transition: none !important; }
+}
+
+/* ── Hero ── */
+.hero { display: grid; grid-template-columns: 1fr 360px; gap: 72px; align-items: center; min-height: 100vh; padding: 48px 0; }
+.lockup { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
+.lockup .logo-navy { background: var(--navy-900); border-radius: 12px; padding: 10px 14px; display: flex; }
+.lockup .logo-navy img { height: 34px; width: auto; display: block; }
+.lockup .nama { font-size: 15px; color: var(--tinta-2); line-height: 1.35; }
+.lockup .nama b { display: block; font-size: 18px; color: var(--navy-900); }
+.hero h1 { font-size: 72px; line-height: 1.02; letter-spacing: -.035em; margin: 0 0 24px; color: var(--navy-900); font-weight: 800; text-wrap: balance; max-width: 11ch; }
+.hero .lead { font-size: 20px; color: var(--tinta-2); max-width: 46ch; margin: 0 0 36px; text-wrap: pretty; }
+.slip-status { width: min(460px, 100%); padding: 22px 24px 28px; }
+.slip-status .kop { margin-bottom: 8px; }
+.slip-status a { font-weight: 800; }
+
+/* ── Rak geser ── */
+body { overflow-x: clip; }
+.rak { display: flex; gap: 36px; overflow-x: auto; padding: 8px 40px 40px; margin: 0 calc(50% - 50vw) 0 -40px; scroll-snap-type: x mandatory; scroll-padding: 40px; }
+.rak figure { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 18px; }
+.rak figcaption { max-width: 360px; font-size: 15px; color: var(--tinta-2); }
+.rak figcaption b { display: block; font-size: 17px; color: var(--navy-900); margin-bottom: 2px; }
+
+/* ── Meja unit: papan slot radiologi ── */
+.unit { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; flex: 1; min-height: 0; }
+.waktu { display: grid; grid-template-columns: 92px repeat(8, minmax(0, 1fr)); font-size: 12px; }
+.waktu .jm { color: var(--tinta-3); font-weight: 800; padding: 6px 4px; border-bottom: 1px solid var(--garis); font-variant-numeric: tabular-nums; }
+.waktu .md { font-size: 14px; font-weight: 800; color: var(--navy-900); padding: 10px 8px 10px 0; border-bottom: 1px solid #F0F2F5; line-height: 1.25; }
+.waktu .md small { display: block; font-size: 12px; color: var(--tinta-3); font-weight: 600; }
+.waktu .sel { border-bottom: 1px solid #F0F2F5; border-left: 1px dashed #E1E5EC; padding: 6px 3px; display: flex; gap: 3px; }
+.blok { flex: 1; border-radius: 6px; background: var(--navy-tipis); color: var(--navy-900); font-weight: 700; padding: 5px 6px; font-size: 12px; line-height: 1.3; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.blok small { display: block; font-weight: 600; color: var(--tinta-3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.blok.hadir { background: var(--navy-wadah); }
+.blok.selesai { background: var(--batal); color: var(--tinta-3); }
+.blok.kosong { background: transparent; box-shadow: inset 0 0 0 1px dashed var(--garis); color: var(--tinta-3); border: 1.5px dashed var(--garis); font-weight: 600; }
+.garis-kini { position: relative; }
+.unggah { border: 2px dashed var(--outline-chip); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font-size: 14px; color: var(--tinta-2); background: var(--layar); }
+.unggah svg { width: 26px; height: 26px; color: var(--navy); }
+.unggah b { color: var(--tinta); display: block; }
+.field { position: relative; display: block; }
+.field .kotak { min-height: 48px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--outline); padding: 12px 14px; font-size: 14px; background: #fff; display: block; }
+.field .kotak.panjang { min-height: 92px; color: var(--tinta-2); line-height: 1.5; }
+.field .nama-field { position: absolute; top: -9px; left: 10px; background: #fff; padding: 0 4px; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+.field.fokus .kotak { box-shadow: inset 0 0 0 2.5px var(--navy); } .field.fokus .nama-field { color: var(--navy); }
+
+/* ── Kartu sesi (rehab) ── */
+.lubang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 2px; }
+.lb { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--tinta-3); }
+.lb i { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--titik); display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 800; color: var(--tinta-3); }
+.lb.done i { background: var(--meja); box-shadow: inset 0 3px 6px rgba(15,31,61,.35); color: transparent; }
+.lb.next i { box-shadow: inset 0 0 0 3px var(--navy); color: var(--navy); background: var(--navy-tipis); }
+
+/* ── QR bayar ── */
+.qr { width: 172px; height: 172px; margin: 4px auto 0; display: block; }
+
+/* ── Persetujuan ── */
+.persetujuan { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-bottom: 120px; }
+.struk-setuju { padding: 30px 30px 38px; }
+.cek { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 15px 0; border-bottom: 2px dotted var(--titik); font-size: 16px; color: var(--tinta-2); }
+.cek:last-child { border-bottom: 0; }
+.cek .kotak-cek { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--navy); background: #fff; margin-top: 2px; }
+.cek .kotak-cek svg { width: 16px; height: 16px; stroke-width: 3; }
+.cek b { display: block; color: var(--tinta); }
+.ganti { font-size: 15px; color: var(--tinta-2); }
+.ganti h3 { font-size: 20px; margin: 0 0 14px; color: var(--navy-900); }
+.ganti dl { margin: 0; display: grid; grid-template-columns: 180px 1fr; gap: 12px 20px; }
+.ganti dt { font-weight: 700; color: var(--tinta); } .ganti dd { margin: 0; }
+
+@media (max-width: 1080px) {
+  .hero, .persetujuan, .demo-jejak { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 56px; }
+  .hero .hp, .demo-jejak .hp { margin: 0 auto; }
+  .layar-admin { height: auto; min-height: 760px; }
+  .unit { grid-template-columns: 1fr; }
+  .catatan-bawah { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 700px) {
+  .halaman { padding: 0 20px; }
+  section { padding-top: 80px; }
+  .hero { min-height: 0; padding-top: 28px; gap: 32px; }
+  .hero > div:first-child { display: contents; }
+  .lockup { order: -4; margin-bottom: 8px; } .hero h1 { order: -3; font-size: 44px; margin: 0; } .hero .hp { order: -2; }
+  .hero .lead, .hero > div:first-child > .karcis-bayang { order: -1; }
+  .hero .lead { font-size: 17px; margin: 0; }
+  h2 { font-size: 30px; } .pengantar { font-size: 16px; }
+  .gulir { overflow-x: auto; margin: 0 -20px; padding: 0 20px 12px; }
+  .gulir .layar-admin { width: 1180px; }
+  .gulir .unit { grid-template-columns: minmax(0, 1fr) 340px; }
+  .gulir-jejak { overflow: visible; margin: 0; padding: 0; }
+  .gulir-jejak .layar-admin { width: auto; min-height: 0; height: auto !important; grid-template-columns: 1fr; background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+  .gulir-jejak .rail, .gulir-jejak .daftar-validasi, .gulir-jejak .atas .chip { display: none; }
+  .gulir-jejak .isi-admin { padding: 0; }
+  .gulir-jejak .atas { flex-wrap: nowrap; }
+  .gulir-jejak .atas h3 { font-size: 20px; margin-right: 0; }
+  .gulir-jejak .atas .kanan { margin-left: auto; }
+  .gulir-jejak .petugas { font-size: 13px; gap: 8px; }
+  .gulir-jejak .petugas i { width: 32px; height: 32px; }
+  .gulir-jejak .meja-validasi { grid-template-columns: 1fr !important; }
+  .gulir-jejak .tabel { font-size: 13px; }
+  .hp { zoom: .9; }
+  .rak { margin: 0 -20px; padding: 8px 20px 32px; gap: 20px; }
+  .ganti dl { grid-template-columns: 1fr; gap: 4px; } .ganti dd { margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-papan" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-grafik" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11M13 17V7M18 17v-4"/></symbol>
+  <symbol id="i-loket" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-sinyal" viewBox="0 0 24 24"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20h.01"/></symbol>
+  <symbol id="i-centang" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-peringatan" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-kunci" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-dok" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-unggah" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
+
+<div class="halaman">
+
+<!-- ── Pembuka ── -->
+<header class="hero">
+  <div>
+    <div class="lockup">
+      <span class="logo-navy"><img src="aset/logo-firdaus-hospital.png" alt="Logo Firdaus Hospital"></span>
+      <span class="nama"><b>Firdaus Care</b>Usulan desain T4 · layanan penunjang &amp; hasil</span>
+    </div>
+    <h1>Setiap hasil punya jejak.</h1>
+    <p class="lead">Lab, radiologi, MCU, hemodialisa, dan rehab memakai karcis yang sama dengan poli. Karcis itu dicap di setiap meja yang dilewatinya, sehingga pasien selalu tahu hasilnya sedang di mana dan kapan terbit.</p>
+    <div class="karcis-bayang"><div class="karcis slip-status">
+      <div class="kop">Status usulan</div>
+      <div class="baris"><span>Struktur</span><i></i><b>Jejak hasil</b></div>
+      <div class="baris"><span>Validasi hasil</span><i></i><b>Dua langkah</b></div>
+      <div class="baris"><span>Tampilan hasil</span><i></i><b>Ringkasan + PDF</b></div>
+      <div class="baris"><span>Status</span><i></i><b><a href="#persetujuan">Menunggu persetujuan</a></b></div>
+    </div></div>
+  </div>
+
+  <div class="hp" aria-label="Contoh layar HP pasien: karcis lab dengan jejak hasil">
+    <div class="layar">
+      <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Pemeriksaan lab<span class="demo">MODE DEMO</span></div>
+      <div class="isi">
+        <div class="karcis-bayang"><div class="karcis">
+          <div class="kop">Laboratorium · LAB-0412</div>
+          <div class="judul-k">Profil Lipid &amp; Gula Darah Puasa</div>
+          <div class="sub-k">Budi Santoso · Rabu, 25 November 2026</div>
+          <hr class="sobek">
+          <div class="label">Jejak hasil</div>
+          <div class="jejak">
+            <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>1</span></span><div><b>Terdaftar</b><small>Puasa 10 jam mulai 21.30</small></div><span class="w">Sel 19.04</span></div>
+            <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>2</span></span><div><b>Sampel diambil</b><small>Lantai 1 · Laboratorium</small></div><span class="w">07.42</span></div>
+            <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>3</span></span><div><b>Hasil diunggah</b><small>Analis Dimas Saputra</small></div><span class="w">09.18</span></div>
+            <div class="cap-j tunggu"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>4</span></span><div><b>Divalidasi dokter</b><small>dr. Lestari, Sp.PK · biasanya ± 30 mnt</small></div><span class="w">menunggu</span></div>
+            <div class="cap-j"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>5</span></span><div><b>Terbit di HP</b><small>Anda dikabari lewat WhatsApp</small></div><span class="w"></span></div>
+          </div>
+        </div></div>
+        <p class="catatan">Hasil baru bisa dibuka setelah dicap dokter. Rata-rata hari ini 26 menit sejak diunggah.</p>
+        <button class="btn btn-tonal btn-penuh" type="button" style="margin-top:auto">Lihat karcis &amp; petunjuk puasa</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Jejak hasil: gerak khas ── -->
+<section id="jejak">
+  <h2>Dari meja dokter ke HP pasien</h2>
+  <p class="pengantar">Analis mengunggah hasil, lalu dokter penanggung jawab memeriksa dan memvalidasi. Baru setelah itu hasil terbit di akun pasien. Coba tekan <b>Validasi &amp; terbitkan</b>: cap ke-4 dan ke-5 mendarat di karcis pasien, struk hasil terbuka, dan WhatsApp terkirim.</p>
+  <div class="demo-jejak" id="demo-jejak">
+    <div class="gulir gulir-jejak">
+    <div class="layar-admin" style="height:720px">
+      <nav class="rail" aria-label="Navigasi admin">
+        <span class="mark"><img src="aset/logo-firdaus-hospital.png" alt=""></span>
+        <span class="it"><span><svg class="i"><use href="#i-papan"/></svg></span>Antrean</span>
+        <span class="it"><span><svg class="i"><use href="#i-grafik"/></svg></span>Hari ini</span>
+        <span class="it on"><span><svg class="i"><use href="#i-lab"/></svg></span>Penunjang</span>
+        <span class="it"><span><svg class="i"><use href="#i-kalender"/></svg></span>Jadwal</span>
+        <span class="it bawah"><span><svg class="i"><use href="#i-pesan"/></svg></span>WA demo</span>
+      </nav>
+      <div class="isi-admin">
+        <div class="atas"><h3>Validasi hasil</h3><span class="chip pilih">Lab · 4</span><span class="chip">Radiologi · 3</span><span class="chip">MCU · 2</span>
+          <div class="kanan"><span class="petugas"><i>L</i>dr. Lestari, Sp.PK</span></div></div>
+        <div class="meja-validasi" style="display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;flex:1;min-height:0">
+          <div class="daftar-validasi">
+            <div class="stub aktif stub-validasi"><div class="r1"><span class="no">LAB-0412</span><i></i><span class="w">09.18</span></div><div class="nm">Budi Santoso · 46 th</div><div class="mt"><span>Lipid, GDP</span><span class="st st-merah">2 di luar normal</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">LAB-0409</span><i></i><span class="w">09.11</span></div><div class="nm">Siti Rahmawati · 71 th</div><div class="mt"><span>Darah rutin</span><span>normal</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">LAB-0407</span><i></i><span class="w">09.02</span></div><div class="nm">Rafa Aditya · 9 th</div><div class="mt"><span>Urine lengkap</span><span>normal</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">LAB-0405</span><i></i><span class="w">08.55</span></div><div class="nm">Putri Ayu Lestari · 34 th</div><div class="mt"><span>HbA1c</span><span class="st st-merah">1 di luar normal</span></div></div>
+          </div>
+          <div class="panel" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div><div style="font-size:19px;font-weight:800;color:var(--navy-900)">Budi Santoso · LAB-0412</div><div style="font-size:14px;color:var(--tinta-2)">Pengantar dr. Rizki Savina, Sp.PD · sampel 07.42 · diunggah Dimas S. 09.18</div></div>
+            <div>
+              <table class="tabel"><thead><tr><th>Pemeriksaan</th><th>Hasil</th><th>Rujukan</th></tr></thead><tbody>
+                <tr><td>Gula Darah Puasa</td><td class="luar">128 mg/dL<span class="tanda">tinggi</span></td><td>70–99</td></tr>
+                <tr><td>Kolesterol Total</td><td class="luar">236 mg/dL<span class="tanda">tinggi</span></td><td>&lt; 200</td></tr>
+                <tr><td>HDL</td><td>48 mg/dL</td><td>&gt; 40</td></tr>
+                <tr><td>LDL</td><td>151 mg/dL</td><td>&lt; 160</td></tr>
+                <tr><td>Trigliserida</td><td>142 mg/dL</td><td>&lt; 150</td></tr>
+              </tbody></table>
+            </div>
+            <div class="berkas"><svg class="i"><use href="#i-dok"/></svg><div><b>LAB-0412.pdf</b>1 halaman · dari SIMRS lab</div><span class="btn btn-teks" style="min-height:36px">Pratinjau</span></div>
+            <div class="field"><span class="kotak">Kadar gula puasa dan kolesterol di atas normal. Disarankan kontrol ke Poli Penyakit Dalam.</span><span class="nama-field">Catatan dokter untuk pasien (opsional)</span></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <button class="btn btn-isi btn-besar" type="button" id="tombol-validasi"><svg class="i"><use href="#i-centang"/></svg>Validasi &amp; terbitkan</button>
+              <button class="btn btn-tonal" type="button">Kembalikan ke analis</button>
+              <button class="btn btn-garis" type="button" id="tombol-ulang"><svg class="i"><use href="#i-ulang"/></svg>Ulangi demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="hp" id="hp-jejak" aria-label="HP pasien yang ikut berubah saat hasil divalidasi">
+        <div class="wa" role="status"><b>WhatsApp · Firdaus Hospital</b>Hasil Profil Lipid &amp; Gula Darah Puasa Bpk. Budi sudah terbit. Buka di aplikasi Firdaus Care.</div>
+        <div class="layar" style="height:640px">
+          <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Pemeriksaan lab<span class="demo">MODE DEMO</span></div>
+          <div class="isi">
+            <div class="karcis-bayang"><div class="karcis">
+              <div class="kop">Laboratorium · LAB-0412</div>
+              <div class="judul-k" style="font-size:19px">Profil Lipid &amp; Gula Darah Puasa</div>
+              <hr class="sobek">
+              <div class="jejak">
+                <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>1</span></span><div><b>Terdaftar</b></div><span class="w">Sel 19.04</span></div>
+                <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>2</span></span><div><b>Sampel diambil</b></div><span class="w">07.42</span></div>
+                <div class="cap-j ok"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>3</span></span><div><b>Hasil diunggah</b></div><span class="w">09.18</span></div>
+                <div class="cap-j tunggu" data-ke="4"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>4</span></span><div><b>Divalidasi dokter</b></div><span class="w"><span class="sebelum">menunggu</span><span class="sesudah" hidden>09.46</span></span></div>
+                <div class="cap-j" data-ke="5"><span class="s"><svg class="i"><use href="#i-centang"/></svg><span>5</span></span><div><b>Terbit di HP</b></div><span class="w"><span class="sesudah" hidden>09.46</span></span></div>
+              </div>
+              <hr class="sobek">
+              <div class="hasil-kunci"><svg class="i"><use href="#i-kunci"/></svg>Struk hasil terbuka setelah divalidasi dokter</div>
+              <div class="hasil-buka" style="flex-direction:column;gap:2px">
+                <div class="baris"><span>Gula darah puasa</span><i></i><b class="luar num">128 · tinggi</b></div>
+                <div class="baris"><span>Kolesterol total</span><i></i><b class="luar num">236 · tinggi</b></div>
+                <div class="baris"><span>Trigliserida</span><i></i><b class="num">142 · normal</b></div>
+              </div>
+            </div></div>
+            <button class="btn btn-isi btn-penuh hasil-buka" type="button" style="justify-content:center"><svg class="i"><use href="#i-dok"/></svg>Buka hasil lengkap (PDF)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="catatan-bawah">
+    <div><b>Dua langkah, dua nama</b>Setiap hasil mencatat siapa yang mengunggah dan dokter mana yang memvalidasi, beserta jamnya. Pasien melihat keduanya di karcis.</div>
+    <div><b>Nilai di luar normal diberi kata</b>Angka di luar rujukan ditulis merah dan selalu disertai kata "tinggi" atau "rendah", tidak hanya warna.</div>
+    <div><b>Dokter pengirim ikut tahu</b>Dokter poli yang membuat pengantar menerima salinan hasil di daftar pasiennya.</div>
+  </div>
+</section>
+
+<!-- ── Hasil di akun pasien ── -->
+<section>
+  <h2>Hasil di akun pasien</h2>
+  <p class="pengantar">Semua hasil lab, radiologi, dan MCU tersimpan di satu tempat. Setiap baris menunjukkan jejaknya dalam lima titik, jadi hasil yang belum terbit tetap kelihatan sedang di tahap mana.</p>
+  <div class="rak">
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar">Hasil pemeriksaan<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div style="display:flex;gap:8px"><span class="chip pilih">Semua</span><span class="chip">Budi</span><span class="chip">Rafa</span></div>
+          <div class="daftar">
+            <div class="butir"><b>Profil Lipid &amp; GDP</b><span class="st st-navy">terbit</span><span>Lab · Budi · Rab 25 Nov</span><span class="jejak-mini"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div>
+            <div class="butir"><b>Rontgen Thorax PA</b><span class="st st-garis">divalidasi</span><span>Radiologi · Budi · Rab 25 Nov</span><span class="jejak-mini"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i></span></div>
+            <div class="butir"><b>Urine Lengkap</b><span class="st st-abu">diproses</span><span>Lab · Rafa · Rab 25 Nov</span><span class="jejak-mini"><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i></span></div>
+            <div class="butir"><b>MCU Gold</b><span class="st st-navy">terbit</span><span>MCU · Budi · 12 Agu 2026</span><span class="jejak-mini"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div>
+            <div class="butir"><b>USG Abdomen</b><span class="st st-navy">terbit</span><span>Radiologi · Budi · 3 Mar 2026</span><span class="jejak-mini"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div>
+          </div>
+          <p class="catatan">Hasil anggota keluarga ikut tampil bila akunnya terhubung.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Daftar hasil</b>Lima titik di setiap baris adalah jejak ringkas. Status selalu ditulis dengan kata: diproses, divalidasi, terbit.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Hasil lab<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Struk hasil · LAB-0412</div>
+            <div class="judul-k" style="font-size:19px">Profil Lipid &amp; Gula Darah Puasa</div>
+            <div class="sub-k">Divalidasi dr. Lestari, Sp.PK · 09.46</div>
+            <hr class="sobek">
+            <div class="baris"><span>Gula darah puasa</span><i></i><b class="luar num">128 mg/dL</b></div>
+            <div style="font-size:12px;color:var(--tinta-3);text-align:right;margin:-2px 0 4px"><span class="tanda" style="margin:0 6px 0 0">tinggi</span>normal 70–99</div>
+            <div class="baris"><span>Kolesterol total</span><i></i><b class="luar num">236 mg/dL</b></div>
+            <div style="font-size:12px;color:var(--tinta-3);text-align:right;margin:-2px 0 4px"><span class="tanda" style="margin:0 6px 0 0">tinggi</span>normal &lt; 200</div>
+            <div class="baris"><span>HDL</span><i></i><b class="num">48 mg/dL</b></div>
+            <div class="baris"><span>LDL</span><i></i><b class="num">151 mg/dL</b></div>
+            <div class="baris"><span>Trigliserida</span><i></i><b class="num">142 mg/dL</b></div>
+            <hr class="sobek">
+            <div style="font-size:14px;color:var(--tinta-2)"><b style="color:var(--tinta)">Catatan dokter:</b> gula puasa dan kolesterol di atas normal. Disarankan kontrol ke Poli Penyakit Dalam.</div>
+          </div></div>
+          <button class="btn btn-isi btn-penuh" type="button"><svg class="i"><use href="#i-dok"/></svg>Buka PDF lengkap</button>
+          <button class="btn btn-teks btn-penuh" type="button">Daftar kontrol Poli Penyakit Dalam</button>
+        </div>
+      </div></div>
+      <figcaption><b>Struk hasil lab</b>Nilai penting tampil sebagai struk. Nilai di luar normal ditulis merah beserta kata dan batas normalnya. PDF asli dari lab tetap tersedia.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Hasil radiologi<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Struk hasil · RAD-0188</div>
+            <div class="judul-k" style="font-size:19px">Rontgen Thorax PA</div>
+            <div class="sub-k">Dibaca dr. Hendra W., Sp.Rad · 25 Nov 14.20</div>
+            <hr class="sobek">
+            <div class="label" style="margin-bottom:4px">Kesan</div>
+            <div style="font-size:15px;line-height:1.5">Cor dan pulmo dalam batas normal. Tidak tampak infiltrat maupun efusi pleura.</div>
+            <hr class="sobek">
+            <div class="baris"><span>Modalitas</span><i></i><b>Rontgen · 1 proyeksi</b></div>
+            <div class="baris"><span>Pengantar</span><i></i><b>dr. Rizki Savina</b></div>
+            <div class="baris"><span>Gambar</span><i></i><b>1 berkas DICOM</b></div>
+          </div></div>
+          <button class="btn btn-isi btn-penuh" type="button"><svg class="i"><use href="#i-dok"/></svg>Buka PDF ekspertise</button>
+          <p class="catatan">Gambar rontgen bisa diminta dalam CD di instalasi radiologi.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Struk hasil radiologi</b>Radiologi tidak punya angka, jadi struknya berisi kesan dokter radiologi dalam bahasa yang tertulis di ekspertise.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── MCU ── -->
+<section>
+  <h2>MCU: pilih paket, bayar, datang puasa</h2>
+  <p class="pengantar">Paket MCU dan harganya diambil dari rsfirdaus.com. Pasien memilih paket dan tanggal dengan kuota harian, lalu membayar di muka lewat QRIS atau virtual account (simulasi). Instruksi puasa dikirim sehari sebelumnya.</p>
+  <div class="rak">
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Medical Check Up<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="daftar">
+            <div class="butir pilih"><b>MCU Platinum</b><span class="harga">Rp1.000.000</span><span>13 pemeriksaan · EKG, rontgen, HbA1c</span></div>
+            <div class="butir"><b>MCU Gold</b><span class="harga">Rp875.000</span><span>10 pemeriksaan · rontgen, lipid</span></div>
+            <div class="butir"><b>MCU Silver</b><span class="harga">Rp750.000</span><span>7 pemeriksaan · rontgen, darah rutin</span></div>
+            <div class="butir"><b>Treadmill</b><span class="harga">Rp400.000</span><span>Uji jantung dengan beban · 45 menit</span></div>
+            <div class="butir"><b>Spirometri</b><span class="harga">Rp250.000</span><span>Fungsi paru · 20 menit</span></div>
+            <div class="butir"><b>Audiometri</b><span class="harga">Rp200.000</span><span>Fungsi pendengaran · 20 menit</span></div>
+          </div>
+          <p class="catatan">MCU perusahaan didaftarkan oleh HRD lewat admin (tahap lanjut).</p>
+        </div>
+      </div></div>
+      <figcaption><b>Daftar paket</b>Satu baris satu paket: nama, harga, dan isi paling penting. Tidak ada kartu bergambar; yang dicari pasien adalah isi dan harga.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>MCU Platinum<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="kop">Paket MCU</span><b class="num" style="font-size:18px">Rp1.000.000</b></div>
+            <div style="font-size:14px;color:var(--tinta-2);margin-top:6px;line-height:1.7;columns:2;column-gap:14px">Pemeriksaan fisik<br>Konsultasi dokter<br>EKG<br>Rontgen Thorax<br>Darah Rutin<br>Urine Lengkap<br>SGOT &amp; SGPT<br>Ureum &amp; Kreatinin<br>HbA1c<br>Gula Darah Puasa<br>Profil Lipid<br>Asam Urat</div>
+            <hr class="sobek">
+            <div class="label" style="margin-bottom:6px">Tanggal</div>
+            <div class="tgl"><span class="tg">Kam<b>26</b></span><span class="tg pilih">Jum<b>27</b></span><span class="tg">Sab<b>28</b></span><span class="tg habis">Sen<b>30</b></span><span class="tg">Sel<b>1</b></span></div>
+            <div class="baris" style="margin-top:10px"><span>Kuota Jumat</span><i></i><b><span class="pips"><i></i><i></i><i></i><i class="h"></i><i class="h"></i></span>Sisa 6</b></div>
+            <div class="baris"><span>Datang</span><i></i><b class="num">07.30 · puasa 10 jam</b></div>
+          </div></div>
+          <button class="btn btn-isi btn-besar btn-penuh" type="button">Lanjut bayar</button>
+        </div>
+      </div></div>
+      <figcaption><b>Isi paket &amp; tanggal</b>Tanggal yang kuotanya habis tetap terlihat, hanya pudar. Jam datang dan lama puasa tertulis sebelum pasien membayar.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Pembayaran<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis" style="text-align:center">
+            <div class="kop">Bayar MCU Platinum</div>
+            <div class="nomor" style="font-size:34px;margin:10px 0 2px">Rp1.000.000</div>
+            <div class="sub-k">Jumat, 27 November · Budi Santoso</div>
+            <svg class="qr" id="qr-bayar" viewBox="0 0 29 29" role="img" aria-label="Kode QRIS simulasi"></svg>
+            <div style="font-size:13px;color:var(--tinta-3);margin-top:6px">QRIS simulasi · semua aplikasi bank &amp; dompet digital</div>
+            <hr class="sobek">
+            <div class="baris"><span>Bayar sebelum</span><i></i><b class="num">09.58 · 29:41</b></div>
+            <div class="baris"><span>Atau VA BCA</span><i></i><b class="num">8801 2604 1121</b></div>
+          </div></div>
+          <button class="btn btn-tonal btn-penuh" type="button">Saya sudah membayar</button>
+          <p class="catatan">Tanpa pembayaran dalam 30 menit, kuota dilepas lagi.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Bayar (simulasi)</b>Hitung mundur 30 menit sesuai aturan bisnis. Di prototipe, pembayaran dianggap berhasil beberapa detik kemudian.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar">Terdaftar<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Firdaus Hospital · MCU</div>
+            <div class="judul-k">MCU Platinum</div>
+            <div class="sub-k">Budi Santoso · lunas Rp1.000.000</div>
+            <span class="cap-daftar">TERDAFTAR<br>27 NOV</span>
+            <hr class="sobek">
+            <div class="baris"><span>Tanggal</span><i></i><b class="num">Jumat, 27 Nov</b></div>
+            <div class="baris"><span>Datang</span><i></i><b class="num">07.30</b></div>
+            <div class="baris"><span>Tempat</span><i></i><b>Lantai 2 · Unit MCU</b></div>
+            <div class="baris"><span>Kode booking</span><i></i><b class="num">FC-M7Q2KD</b></div>
+            <hr class="sobek">
+            <div class="label" style="margin-bottom:4px">Persiapan</div>
+            <div style="font-size:14px;color:var(--tinta-2);line-height:1.5">Puasa 10 jam mulai Kamis 21.30, boleh minum air putih. Bawa KTP. Hindari olahraga berat sehari sebelumnya.</div>
+          </div></div>
+          <p class="catatan">Pengingat puasa dikirim Kamis pukul 18.00 lewat WhatsApp.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Berhasil</b>Satu-satunya cap koral di T4: cap TERDAFTAR, sama dengan karcis poli. Jejak hasil MCU dimulai dari sini.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── Radiologi & CT ── -->
+<section>
+  <h2>Radiologi &amp; CT: pengantar dulu, lalu pilih jam</h2>
+  <p class="pengantar">Radiologi wajib dengan surat pengantar dokter. Pengantar dari dokter Firdaus muncul otomatis; pengantar dari luar cukup difoto. Setiap modalitas punya slot jam sendiri (Rontgen 10 menit, USG 30 menit, CT 20 menit). CT dengan kontras memeriksa dulu hasil fungsi ginjal pasien.</p>
+  <div class="rak">
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Radiologi &amp; CT<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="label">Pengantar Anda</div>
+          <div class="karcis-bayang"><div class="karcis" style="padding:14px 16px 18px">
+            <div class="kop">Order dokter · 25 Nov</div>
+            <div style="font-size:17px;font-weight:800;margin-top:6px">Rontgen Thorax PA</div>
+            <div class="sub-k">dr. Rizki Savina, Sp.PD · Poli Penyakit Dalam</div>
+          </div></div>
+          <div class="label" style="margin-top:4px">Atau pilih modalitas</div>
+          <div class="daftar">
+            <div class="butir"><b>Rontgen</b><span class="num">10 mnt</span><span>Thorax, ekstremitas, lumbal</span></div>
+            <div class="butir"><b>USG</b><span class="num">30 mnt</span><span>Abdomen, mammae, tiroid</span></div>
+            <div class="butir"><b>CT Scan</b><span class="num">20 mnt</span><span>Kepala, thorax, abdomen kontras</span></div>
+          </div>
+          <button class="btn btn-garis btn-penuh" type="button"><svg class="i"><use href="#i-kamera"/></svg>Foto pengantar dari luar</button>
+        </div>
+      </div></div>
+      <figcaption><b>Mulai dari pengantar</b>Order dari dokter Firdaus tinggal dipilih. Tanpa pengantar, pasien diminta memotret suratnya.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Foto pengantar<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div style="background:#fff;border-radius:12px;padding:16px;box-shadow:0 8px 20px -10px rgba(15,31,61,.3);transform:rotate(-1.5deg);font-size:12px;color:var(--tinta-2);line-height:1.6">
+            <b style="font-size:13px;color:var(--tinta)">Klinik Pratama Sehat Warakas</b><br>Kepada TS Radiologi RS Firdaus<br>Mohon <span class="beda" style="background:var(--navy-wadah);border-radius:3px;padding:0 3px">USG Abdomen</span><br>a.n. <span style="background:var(--navy-wadah);border-radius:3px;padding:0 3px">Siti Rahmawati</span>, 71 th<br>Diagnosis: susp. kolelitiasis<br><span style="display:inline-block;margin-top:10px;font-style:italic">dr. Arif M. · 24-11-2026</span>
+          </div>
+          <div class="karcis-bayang"><div class="karcis" style="padding:14px 16px 18px">
+            <div class="kop">Terbaca dari foto</div>
+            <div class="baris"><span>Pemeriksaan</span><i></i><b>USG Abdomen</b></div>
+            <div class="baris"><span>Pasien</span><i></i><b>Siti Rahmawati</b></div>
+            <div class="baris"><span>Dokter</span><i></i><b>dr. Arif M.</b></div>
+          </div></div>
+          <p class="catatan">Petugas radiologi memeriksa ulang foto ini sebelum hari pemeriksaan.</p>
+          <button class="btn btn-isi btn-penuh" type="button">Benar, pilih jam</button>
+        </div>
+      </div></div>
+      <figcaption><b>Pengantar dari luar</b>Isi pentingnya dibaca dan ditampilkan sebagai struk untuk dikonfirmasi pasien. Petugas tetap memverifikasi.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>USG Abdomen<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="tgl"><span class="tg">Rab<b>25</b></span><span class="tg pilih">Kam<b>26</b></span><span class="tg">Jum<b>27</b></span><span class="tg">Sab<b>28</b></span><span class="tg habis">Min<b>29</b></span></div>
+          <div class="label">Kamis pagi · slot 30 menit</div>
+          <div class="slot"><span class="isi-penuh">08.00</span><span class="isi-penuh">08.30</span><span>09.00</span><span class="pilih">09.30</span><span class="isi-penuh">10.00</span><span>10.30</span><span>11.00</span><span class="isi-penuh">11.30</span></div>
+          <div class="label">Kamis siang</div>
+          <div class="slot"><span>13.00</span><span>13.30</span><span class="isi-penuh">14.00</span><span>14.30</span></div>
+          <div class="pesan"><svg class="i"><use href="#i-info"/></svg><div><b>Puasa 6 jam.</b> Minum air putih dan tahan buang air kecil 1 jam sebelum pemeriksaan.</div></div>
+          <button class="btn btn-isi btn-besar btn-penuh" type="button">Daftar Kamis 09.30</button>
+        </div>
+      </div></div>
+      <figcaption><b>Slot jam per modalitas</b>Jam yang sudah terisi dicoret, tidak disembunyikan. Persiapan tampil sebelum pasien menekan tombol daftar.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>CT Abdomen kontras<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Syarat CT dengan kontras</div>
+            <div class="judul-k" style="font-size:18px">Fungsi ginjal 3 bulan terakhir</div>
+            <hr class="sobek">
+            <div class="baris"><span>Ureum</span><i></i><b class="num">28 mg/dL · normal</b></div>
+            <div class="baris"><span>Kreatinin</span><i></i><b class="num">0,9 mg/dL · normal</b></div>
+            <div class="baris"><span>Dari hasil</span><i></i><b class="num">LAB-0381 · 2 Nov</b></div>
+          </div></div>
+          <div class="pesan"><svg class="i"><use href="#i-centang"/></svg><div><b>Syarat terpenuhi.</b> Hasil lab Firdaus ditemukan otomatis. Tanpa hasil ini, sistem menawarkan cek fungsi ginjal dulu.</div></div>
+          <div class="pesan"><svg class="i"><use href="#i-info"/></svg><div><b>Puasa 4 jam</b> sebelum pemeriksaan. Datang 30 menit lebih awal.</div></div>
+          <button class="btn btn-isi btn-besar btn-penuh" type="button">Pilih jam CT</button>
+        </div>
+      </div></div>
+      <figcaption><b>CT kontras</b>Aturan klinis dijalankan sistem, bukan diingat pasien: hasil ureum dan kreatinin dicari dulu sebelum jam CT bisa dipilih.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── Laboratorium + HD + Rehab ── -->
+<section>
+  <h2>Lab, hemodialisa, dan rehab</h2>
+  <p class="pengantar">Lab tidak memakai jam: cukup pilih tanggal dan datang selama lab buka, 07.00–21.00. Hemodialisa dan rehab adalah layanan berulang, jadi karcisnya bertahan lama: jadwal HD rutin dengan konfirmasi hadir, dan kartu sesi rehab yang dilubangi tiap kali datang.</p>
+  <div class="rak">
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Laboratorium<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div style="display:flex;gap:8px"><span class="chip pilih">Tanpa pengantar</span><span class="chip">Dengan pengantar</span></div>
+          <div class="daftar">
+            <div class="butir pilih"><b>Gula Darah Puasa</b><span class="harga">Rp35.000</span><span>Puasa 10 jam · hasil 1 jam</span></div>
+            <div class="butir pilih"><b>Profil Lipid</b><span class="harga">Rp200.000</span><span>Puasa 10 jam · hasil 3 jam</span></div>
+            <div class="butir"><b>Darah Rutin</b><span class="harga">Rp120.000</span><span>Tanpa puasa · hasil 2 jam</span></div>
+            <div class="butir"><b>Asam Urat</b><span class="harga">Rp40.000</span><span>Tanpa puasa · hasil 2 jam</span></div>
+            <div class="butir"><b>Urine Lengkap</b><span class="harga">Rp60.000</span><span>Urine pagi · hasil 2 jam</span></div>
+          </div>
+          <div class="karcis-bayang"><div class="karcis" style="padding:12px 16px 16px">
+            <div class="baris"><span>2 pemeriksaan</span><i></i><b class="num">Rp235.000</b></div>
+            <div class="baris"><span>Datang</span><i></i><b class="num">Rab 25 · 07.00–10.00</b></div>
+          </div></div>
+          <button class="btn btn-isi btn-penuh" type="button">Daftar lab</button>
+          <p class="catatan">Harga lab di prototipe ini masih contoh.</p>
+        </div>
+      </div></div>
+      <figcaption><b>Lab tanpa jam</b>Karena ada pemeriksaan puasa, jam datang disarankan pagi. HbA1c dan fungsi hati/ginjal hanya muncul di tab "Dengan pengantar".</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Hemodialisa<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Jadwal rutin HD</div>
+            <div class="judul-k">Senin &amp; Kamis · Shift 2</div>
+            <div class="sub-k">Hartono Wibowo · BPJS · mesin 2</div>
+            <hr class="sobek">
+            <div class="baris"><span>Berikutnya</span><i></i><b class="num">Kamis 26 Nov · 11.30</b></div>
+            <div class="baris"><span>Datang</span><i></i><b class="num">11.00</b></div>
+            <div class="baris"><span>Tempat</span><i></i><b>Lantai 2 · Unit HD</b></div>
+            <div class="baris"><span>Bulan ini</span><i></i><b class="num">7 dari 9 sesi</b></div>
+          </div></div>
+          <div class="pesan"><svg class="i"><use href="#i-jam"/></svg><div><b>Konfirmasi kehadiran besok.</b> Bila tidak bisa, ajukan tukar paling lambat 18.00.</div></div>
+          <button class="btn btn-isi btn-besar btn-penuh" type="button">Saya hadir Kamis</button>
+          <button class="btn btn-teks btn-penuh" type="button">Ajukan tukar jadwal</button>
+        </div>
+      </div></div>
+      <figcaption><b>Hemodialisa</b>Pasien tidak mendaftar ulang setiap minggu. Pasien hanya mengonfirmasi hadir atau meminta tukar; petugas HD yang menyetujui.</figcaption>
+    </figure>
+    <figure>
+      <div class="hp"><div class="layar">
+        <div class="bar"><svg class="i"><use href="#i-kiri"/></svg>Terapi<span class="demo">MODE DEMO</span></div>
+        <div class="isi">
+          <div class="karcis-bayang"><div class="karcis">
+            <div class="kop">Rehab medik · paket 8 sesi</div>
+            <div class="judul-k">Terapi Wicara Anak</div>
+            <div class="sub-k">Rafa Aditya · rujukan dr. Andini, Sp.KFR</div>
+            <hr class="sobek">
+            <div class="lubang">
+              <div class="lb done"><i>1</i><span class="num">4 Nov</span></div><div class="lb done"><i>2</i><span class="num">11 Nov</span></div><div class="lb done"><i>3</i><span class="num">18 Nov</span></div><div class="lb next"><i>4</i><span class="num">Kam 26</span></div>
+              <div class="lb"><i>5</i><span>pilih</span></div><div class="lb"><i>6</i><span>pilih</span></div><div class="lb"><i>7</i><span>pilih</span></div><div class="lb"><i>8</i><span>pilih</span></div>
+            </div>
+            <hr class="sobek">
+            <div class="baris"><span>Sesi 4</span><i></i><b class="num">Kamis 26 Nov · 10.00</b></div>
+            <div class="baris"><span>Terapis</span><i></i><b>Wulan, A.Md.TW</b></div>
+          </div></div>
+          <button class="btn btn-isi btn-penuh" type="button">Pilih jadwal sesi 5</button>
+        </div>
+      </div></div>
+      <figcaption><b>Kartu sesi rehab</b>Satu rujukan menjadi kartu 8 lubang. Lubang ditekan saat pasien check-in, dan sesi berikutnya dipilih satu per satu.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── Meja unit penunjang ── -->
+<section>
+  <h2>Meja unit: jadwal alat dan unggah hasil</h2>
+  <p class="pengantar">Petugas radiologi melihat hari ini per alat: setiap karcis pasien menempati slot jamnya. Setelah pemeriksaan, petugas mengunggah PDF hasil dan memilih dokter yang memvalidasi. Karcis lalu berpindah ke meja validasi yang tampil di bagian atas.</p>
+  <div class="gulir">
+  <div class="layar-admin">
+    <nav class="rail" aria-label="Navigasi admin">
+      <span class="mark"><img src="aset/logo-firdaus-hospital.png" alt=""></span>
+      <span class="it"><span><svg class="i"><use href="#i-papan"/></svg></span>Antrean</span>
+      <span class="it"><span><svg class="i"><use href="#i-grafik"/></svg></span>Hari ini</span>
+      <span class="it on"><span><svg class="i"><use href="#i-lab"/></svg></span>Penunjang</span>
+      <span class="it"><span><svg class="i"><use href="#i-kalender"/></svg></span>Jadwal</span>
+      <span class="it bawah"><span><svg class="i"><use href="#i-pesan"/></svg></span>WA demo</span>
+      <span class="it"><span><svg class="i"><use href="#i-sinyal"/></svg></span>Integrasi</span>
+    </nav>
+    <div class="isi-admin">
+      <div class="atas"><h3>Radiologi hari ini</h3><span class="chip">Lab</span><span class="chip pilih">Radiologi &amp; CT</span><span class="chip">MCU</span><span class="chip">HD</span><span class="chip">Rehab</span>
+        <div class="kanan"><span class="demo">MODE DEMO</span><span class="petugas"><i>A</i>Andi K. · Radiologi</span></div></div>
+      <div class="unit">
+        <div class="panel" style="padding:14px 18px;overflow:hidden">
+          <h4>Rabu, 25 November <span>08.00–12.00 · 17 terjadwal · 9 selesai</span></h4>
+          <div class="waktu">
+            <span class="jm">Alat</span><span class="jm">08.00</span><span class="jm">08.30</span><span class="jm">09.00</span><span class="jm">09.30</span><span class="jm">10.00</span><span class="jm">10.30</span><span class="jm">11.00</span><span class="jm">11.30</span>
+            <span class="md">Rontgen<small>10 mnt</small></span>
+            <span class="sel"><span class="blok selesai">RO-31<small>selesai</small></span></span>
+            <span class="sel"><span class="blok selesai">RO-33<small>selesai</small></span></span>
+            <span class="sel"><span class="blok hadir">RO-34<small>hadir</small></span></span>
+            <span class="sel"><span class="blok">RO-36<small>Agus P.</small></span></span>
+            <span class="sel"><span class="blok">RO-37<small>Laras K.</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="sel"><span class="blok">RO-39<small>Yudi H.</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="md">USG<small>30 mnt</small></span>
+            <span class="sel"><span class="blok selesai">US-12<small>selesai</small></span></span>
+            <span class="sel"><span class="blok selesai">US-13<small>selesai</small></span></span>
+            <span class="sel"><span class="blok hadir">US-14<small>periksa</small></span></span>
+            <span class="sel"><span class="blok">US-15<small>Siti R.</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="sel"><span class="blok">US-16<small>Dewi L.</small></span></span>
+            <span class="sel"><span class="blok">US-17<small>Hendra</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="md">CT Scan<small>20 mnt</small></span>
+            <span class="sel"><span class="blok selesai">CT-05<small>kepala</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="sel"><span class="blok selesai">CT-06<small>thorax</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="sel"><span class="blok">CT-07<small>kontras</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+            <span class="sel"><span class="blok">CT-08<small>kepala</small></span></span>
+            <span class="sel"><span class="blok kosong">kosong</span></span>
+          </div>
+          <div class="legenda" style="display:flex;gap:18px;font-size:13px;color:var(--tinta-2);margin:12px 0 18px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--navy-tipis);margin-right:6px"></i>Terjadwal</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--navy-wadah);margin-right:6px"></i>Hadir / diperiksa</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--batal);margin-right:6px"></i>Selesai, menunggu hasil</span></div>
+          <h4>Menunggu unggah hasil <span>4 karcis</span></h4>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px">
+            <div class="stub aktif"><div class="r1"><span class="no">RO-34</span><i></i><span class="w">selesai 09.08</span></div><div class="nm">Budi Santoso</div><div class="mt"><span>Rontgen Thorax PA</span><span class="st st-wadah">sedang diunggah</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">US-13</span><i></i><span class="w">selesai 08.58</span></div><div class="nm">Ratna Saputri</div><div class="mt"><span>USG Mammae</span><span>PDF dari PACS siap</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">RO-33</span><i></i><span class="w">selesai 08.41</span></div><div class="nm">Joko Hidayat</div><div class="mt"><span>Rontgen Ekstremitas</span><span>PDF dari PACS siap</span></div></div>
+            <div class="stub"><div class="r1"><span class="no">CT-06</span><i></i><span class="w">selesai 09.12</span></div><div class="nm">Eko Gunawan</div><div class="mt"><span>CT Scan Thorax</span><span>menunggu ekspertise</span></div></div>
+          </div>
+        </div>
+        <div class="panel" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:18px;font-weight:800;color:var(--navy-900)">Unggah hasil · RO-34</div>
+          <div style="font-size:14px;color:var(--tinta-2);margin-top:-8px">Budi Santoso · Rontgen Thorax PA · selesai 09.08</div>
+          <div class="unggah"><svg class="i"><use href="#i-unggah"/></svg><div><b>RAD-0188.pdf</b>Ekspertise dari PACS · 1 halaman</div></div>
+          <div class="field"><span class="kotak panjang">Cor dan pulmo dalam batas normal. Tidak tampak infiltrat maupun efusi pleura.</span><span class="nama-field">Kesan (tampil di HP pasien)</span></div>
+          <div class="field fokus"><span class="kotak">dr. Hendra Wijaya, Sp.Rad</span><span class="nama-field">Dokter yang memvalidasi</span></div>
+          <button class="btn btn-isi" type="button" style="margin-top:auto">Kirim ke validasi dokter</button>
+          <div style="font-size:13px;color:var(--tinta-3)">Cap ke-3 "Hasil diunggah" langsung tampil di HP pasien.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="catatan-bawah">
+    <div><b>Satu papan untuk lima unit</b>Lab memakai daftar tanpa jam, radiologi dan rehab memakai slot per alat atau terapis, HD memakai shift dan mesin. Polanya sama: karcis pasien di tempat waktunya.</div>
+    <div><b>Selesai belum berarti tuntas</b>Karcis abu-abu masih menunggu hasil. Pekerjaan petugas baru selesai setelah hasil diunggah.</div>
+    <div><b>Terhubung ke alat (tahap lanjut)</b>Di rumah sakit sungguhan, PDF datang langsung dari SIMRS lab dan PACS radiologi. Di prototipe, PDF diunggah manual.</div>
+  </div>
+</section>
+
+<!-- ── Persetujuan ── -->
+<section id="persetujuan">
+  <h2>Yang perlu disetujui sebelum T4 dibangun</h2>
+  <p class="pengantar">Bila semua butir di bawah sudah sesuai, T4 langsung dibangun: API penunjang, alur pasien di web, meja unit, dan meja validasi di admin.</p>
+  <div class="persetujuan">
+    <div class="karcis-bayang"><div class="karcis struk-setuju">
+      <div class="kop" style="margin-bottom:8px">Lembar persetujuan T4</div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Jejak lima cap</b>Terdaftar, Diperiksa, Hasil diunggah, Divalidasi dokter, Terbit di HP. Nama cap kedua menyesuaikan unit: "Sampel diambil" di lab, "Foto diambil" di radiologi, "Pemeriksaan selesai" di MCU.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Validasi dua langkah</b>Analis atau radiografer mengunggah, dokter penanggung jawab memvalidasi.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Struk hasil + PDF</b>Nilai penting untuk lab dan MCU, kesan dokter untuk radiologi, PDF asli selalu tersedia.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Empat alur pasien</b>MCU dengan bayar simulasi, radiologi &amp; CT dengan pengantar dan slot jam, lab tanpa jam, HD &amp; rehab berulang.</div></div>
+      <div class="cek"><span class="kotak-cek" aria-hidden="true"></span><div><b>Meja unit</b>Jadwal per alat atau shift, unggah hasil, dan meja validasi dokter.</div></div>
+    </div></div>
+    <div class="ganti">
+      <h3>Masih perlu data dari rumah sakit</h3>
+      <dl>
+        <dt>Harga lab &amp; radiologi</dt><dd>Saat ini contoh. Paket MCU sudah sesuai rsfirdaus.com.</dd>
+        <dt>Dokter validator</dt><dd>Nama dokter penanggung jawab lab (Sp.PK) dan radiologi (Sp.Rad). Prototipe memakai nama fiktif.</dd>
+        <dt>Jam &amp; kapasitas unit</dt><dd>Lab 07.00–21.00, radiologi 08.00–20.00, HD tiga shift. Mohon dikoreksi bila berbeda.</dd>
+        <dt>Pembayaran</dt><dd>QRIS dan VA masih simulasi; penyedia pembayaran dipilih setelah prototipe disetujui.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  // Gerak khas: validasi dokter → cap 4 & 5 mendarat di HP pasien, struk hasil terbuka, WA masuk.
+  var demo = document.getElementById('demo-jejak');
+  var gerakKurang = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pewaktu = [];
+  function bersihkanWa() {
+    pewaktu.forEach(clearTimeout);
+    pewaktu = [];
+    demo.classList.remove('wa-tampil', 'wa-pergi');
+  }
+  function tampilkanWa() {
+    bersihkanWa();
+    pewaktu.push(setTimeout(function () { demo.classList.add('wa-tampil'); }, gerakKurang ? 0 : 1100));
+    pewaktu.push(setTimeout(function () { demo.classList.add('wa-pergi'); }, gerakKurang ? 3500 : 4600));
+    pewaktu.push(setTimeout(function () { demo.classList.remove('wa-tampil', 'wa-pergi'); }, gerakKurang ? 3500 : 5000));
+  }
+  function atur(terbit) {
+    demo.classList.toggle('terbit', terbit);
+    if (terbit) tampilkanWa(); else bersihkanWa();
+    demo.querySelectorAll('.sebelum').forEach(function (e) { e.hidden = terbit; });
+    demo.querySelectorAll('.sesudah').forEach(function (e) { e.hidden = !terbit; });
+  }
+  document.getElementById('tombol-validasi').addEventListener('click', function () {
+    atur(true);
+    document.getElementById('tombol-ulang').focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 1080px)').matches) {
+      var halus = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('hp-jejak').scrollIntoView({ behavior: halus ? 'smooth' : 'auto', block: 'center' });
+    }
+  });
+  document.getElementById('tombol-ulang').addEventListener('click', function () { atur(false); document.getElementById('tombol-validasi').focus(); });
+
+  // QRIS simulasi: pola tetap dengan tiga penanda sudut, digambar sebagai kotak SVG.
+  var qr = document.getElementById('qr-bayar'), n = 29, s = 20260427, isi = '';
+  function acak() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+  function penanda(x, y) { isi += '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#111827"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#111827"/>'; }
+  function diSudut(x, y) { return (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); }
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!diSudut(x, y) && acak() < 0.47) isi += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#111827"/>';
+  penanda(0, 0); penanda(n - 7, 0); penanda(0, n - 7);
+  qr.innerHTML = isi;
+})();
+</script>
+</body>
+</html>

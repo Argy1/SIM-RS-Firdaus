@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T00:00:00Z",
+  "title": "Design System: Firdaus Care",
+  "extensions": {
+    "colorMeta": {
+      "meja": { "role": "neutral", "displayName": "Counter Gray", "canonical": "#E6EAF0", "tonalRamp": ["#1E2229", "#353B45", "#525A66", "#737C89", "#99A1AD", "#BEC5CF", "#DCE2EA", "#F2F4F8"] },
+      "kertas": { "role": "neutral", "displayName": "Thermal White", "canonical": "#FFFFFF" },
+      "layar": { "role": "neutral", "displayName": "Screen Surface", "canonical": "#F6F7FA" },
+      "tinta": { "role": "neutral", "displayName": "Thermal Ink", "canonical": "#111827", "tonalRamp": ["#111827", "#1F2937", "#3F4859", "#5D6676", "#8A919D", "#B9C1CE", "#D3D9E2", "#ECEFF3"] },
+      "tinta-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#3F4859" },
+      "tinta-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#5D6676" },
+      "navy": { "role": "primary", "displayName": "Firdaus Navy", "canonical": "#1C3968", "tonalRamp": ["#0B1630", "#0F1F3D", "#1C3968", "#24477F", "#4D6596", "#7D8AA0", "#C9D4E9", "#EEF2F8"] },
+      "navy-hover": { "role": "primary", "displayName": "Navy Hover", "canonical": "#24477F" },
+      "navy-900": { "role": "primary", "displayName": "Deep Night Navy", "canonical": "#0F1F3D" },
+      "navy-wadah": { "role": "primary", "displayName": "Navy Container", "canonical": "#D6DEEE" },
+      "navy-wadah-hover": { "role": "primary", "displayName": "Navy Container Hover", "canonical": "#C9D4E9" },
+      "navy-tipis": { "role": "primary", "displayName": "Navy Wash", "canonical": "#EEF2F8" },
+      "koral": { "role": "secondary", "displayName": "Counter Coral", "canonical": "#F37A74", "tonalRamp": ["#4A1512", "#7A2621", "#B8433C", "#D85C55", "#F37A74", "#F7A39E", "#FBCDC9", "#FDE8E6"] },
+      "koral-tua": { "role": "secondary", "displayName": "Stamp Coral", "canonical": "#B8433C" },
+      "merah": { "role": "error", "displayName": "Error Red", "canonical": "#B3261E" },
+      "garis": { "role": "neutral", "displayName": "Hairline", "canonical": "#D3D9E2" },
+      "titik": { "role": "neutral", "displayName": "Leader Dot", "canonical": "#B9C1CE" },
+      "outline": { "role": "neutral", "displayName": "Outline", "canonical": "#7D8AA0" },
+      "outline-chip": { "role": "neutral", "displayName": "Chip Outline", "canonical": "#A9B2C1" },
+      "navbar": { "role": "neutral", "displayName": "Nav Surface", "canonical": "#ECEFF4" },
+      "batal": { "role": "neutral", "displayName": "Cancelled Gray", "canonical": "#ECEEF2" },
+      "nonaktif": { "role": "neutral", "displayName": "Disabled Fill", "canonical": "#E1E4EA" },
+      "nonaktif-teks": { "role": "neutral", "displayName": "Disabled Text", "canonical": "#8A919D" },
+      "snackbar": { "role": "neutral", "displayName": "Snackbar Slate", "canonical": "#2B313C" },
+      "demo-amber": { "role": "utility", "displayName": "Demo Amber", "canonical": "#FFE7B0" },
+      "demo-amber-teks": { "role": "utility", "displayName": "Demo Amber Text", "canonical": "#7A4B00" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Queue number on the karcis; tabular numerals. 44-54px inside app slips, 112px on the TV." },
+      "headline": { "displayName": "Headline", "purpose": "Screen headings; 32px on the web." },
+      "title": { "displayName": "Title", "purpose": "Top app bar and section titles." },
+      "body": { "displayName": "Body", "purpose": "Reading text and receipt rows; 16px floor in the patient app." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked karcis field labels; 12px is the minimum for any text." },
+      "kop": { "displayName": "Kop", "purpose": "Navy hospital header line at the top of a slip." },
+      "button": { "displayName": "Button", "purpose": "Material button labels." }
+    },
+    "shadows": [
+      { "name": "paper-on-counter", "value": "filter: drop-shadow(0 2px 2px rgba(15,31,61,.06)) drop-shadow(0 10px 18px rgba(15,31,61,.12))", "purpose": "Every karcis and session stub; a filter so it follows the torn edge." },
+      { "name": "list-resting", "value": "0 1px 2px rgba(15,31,61,.06)", "purpose": "Material lists on the screen surface." },
+      { "name": "button-hover", "value": "0 2px 6px rgba(15,31,61,.25)", "purpose": "Filled button hover only." },
+      { "name": "snackbar", "value": "0 6px 14px rgba(15,31,61,.25)", "purpose": "Transient messages." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Default ease for state transitions and the print feed." },
+      { "name": "state-transition", "value": "200ms ease-standard on background-color, box-shadow", "purpose": "Button hover and press." },
+      { "name": "karcis-print", "value": "transform translateY(-101%) to 0, 2200ms ease-standard, 150ms delay, clipped by the printer slot", "purpose": "Signature move: the slip feeds out of the slot on the screen that issues it. Rendered printed by default, replayed on demand, never under prefers-reduced-motion." },
+      { "name": "stamp-land", "value": "opacity 0 to 1, scale 1.6 to 1 at rotate(-12deg), 500ms cubic-bezier(.3,1.6,.5,1), starts at 2050ms", "purpose": "The TERDAFTAR stamp lands as the print finishes. Disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "android", "value": "360dp" },
+      { "name": "stack", "value": "1080px" },
+      { "name": "compact", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "Primary action, navy, one per screen, often pinned full width at the bottom.",
+      "html": "<button class=\"ds-btn-filled\">Daftar berobat</button>",
+      "css": ".ds-btn-filled { display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 24px; border:0; border-radius:24px; background:#1C3968; color:#fff; font-family:Manrope, system-ui, sans-serif; font-size:15px; font-weight:700; letter-spacing:.01em; cursor:pointer; transition:background-color .2s cubic-bezier(.16,1,.3,1), box-shadow .2s cubic-bezier(.16,1,.3,1); } .ds-btn-filled:hover { background:#24477F; box-shadow:0 2px 6px rgba(15,31,61,.25); } .ds-btn-filled:focus-visible { outline:3px solid #1C3968; outline-offset:3px; }"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary action in navy container.",
+      "html": "<button class=\"ds-btn-tonal\">Ubah jadwal</button>",
+      "css": ".ds-btn-tonal { height:48px; padding:0 24px; border:0; border-radius:24px; background:#D6DEEE; color:#0F1F3D; font-family:Manrope, system-ui, sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:background-color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-tonal:hover { background:#C9D4E9; } .ds-btn-tonal:focus-visible { outline:3px solid #1C3968; outline-offset:3px; }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Alternative action with a 1.5px outline.",
+      "html": "<button class=\"ds-btn-outlined\">Pilih pasien lain</button>",
+      "css": ".ds-btn-outlined { height:48px; padding:0 24px; border:0; border-radius:24px; background:transparent; box-shadow:inset 0 0 0 1.5px #7D8AA0; color:#1C3968; font-family:Manrope, system-ui, sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:background-color .2s; } .ds-btn-outlined:hover { background:#EEF2F8; } .ds-btn-outlined:focus-visible { outline:3px solid #1C3968; outline-offset:3px; }"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "status-dipanggil",
+      "description": "Karcis status, always worded; coral only for Giliran Anda.",
+      "html": "<span class=\"ds-chip ds-s-terjadwal\">Terjadwal</span> <span class=\"ds-chip ds-s-checkin\">Sudah check-in</span> <span class=\"ds-chip ds-s-dipanggil\">Giliran Anda</span> <span class=\"ds-chip ds-s-selesai\">Selesai</span> <span class=\"ds-chip ds-s-batal\">Dibatalkan</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:8px; font-family:Manrope, system-ui, sans-serif; font-size:14px; font-weight:700; white-space:nowrap; } .ds-s-terjadwal { background:#EEF2F8; color:#1C3968; } .ds-s-checkin { background:#D6DEEE; color:#0F1F3D; } .ds-s-dipanggil { background:#F37A74; color:#0F1F3D; } .ds-s-selesai { background:#fff; color:#111827; box-shadow:inset 0 0 0 1px #A9B2C1; } .ds-s-batal { background:#ECEEF2; color:#545C6A; }"
+    },
+    {
+      "name": "Outlined Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Material outlined field with a notched label; errors say how to fix.",
+      "html": "<div class=\"ds-field\"><label>Nomor HP</label><input class=\"ds-field-input\" value=\"0812 0000 0001\"><div class=\"ds-field-help\">Kode masuk dikirim lewat WhatsApp</div></div>",
+      "css": ".ds-field { position:relative; width:300px; font-family:Manrope, system-ui, sans-serif; } .ds-field label { position:absolute; top:-9px; left:12px; background:#fff; padding:0 4px; font-size:12px; font-weight:700; color:#3F4859; } .ds-field-input { width:100%; height:56px; border:0; border-radius:6px; box-shadow:inset 0 0 0 1.5px #7D8AA0; padding:0 16px; font:inherit; font-size:16px; color:#111827; font-variant-numeric:tabular-nums; background:#fff; } .ds-field-input:focus { outline:none; box-shadow:inset 0 0 0 2.5px #1C3968; } .ds-field:focus-within label { color:#1C3968; } .ds-field-help { font-size:12px; color:#5D6676; margin:4px 16px 0; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "navigation-bar",
+      "description": "Material 3 navigation bar, four destinations, navy-container active pill.",
+      "html": "<nav class=\"ds-navbar\"><a class=\"ds-nav-item ds-active\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/></svg></span>Beranda</a><a class=\"ds-nav-item\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2M13 17v2M13 11v2\"/></svg></span>Karcis</a><a class=\"ds-nav-item\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z\"/><path d=\"M14 2v6h6M16 13H8M16 17H8\"/></svg></span>Hasil</a><a class=\"ds-nav-item\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg></span>Akun</a></nav>",
+      "css": ".ds-navbar { display:grid; grid-template-columns:repeat(4,1fr); height:80px; padding-top:12px; background:#ECEFF4; width:360px; font-family:Manrope, system-ui, sans-serif; } .ds-nav-item { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; font-weight:600; color:#3F4859; cursor:pointer; } .ds-pill { width:64px; height:32px; border-radius:16px; display:grid; place-items:center; transition:background-color .2s; } .ds-nav-item:hover .ds-pill { background:#E1E6EE; } .ds-active { color:#0F1F3D; font-weight:800; } .ds-active .ds-pill { background:#D6DEEE; }"
+    },
+    {
+      "name": "Karcis",
+      "kind": "custom",
+      "refersTo": "karcis",
+      "description": "The thermal queue slip: zigzag torn edges, kop, display number, penanda, perforation, receipt rows.",
+      "html": "<div class=\"ds-shadow\"><div class=\"ds-karcis\"><div class=\"ds-kop\">Firdaus Hospital</div><div class=\"ds-label\">Nomor antrean</div><div class=\"ds-nomor\">PDB-012</div><div style=\"text-align:center\"><span class=\"ds-penanda\">Dipanggil PDB-009 · 3 lagi</span></div><hr class=\"ds-sobek\"><div class=\"ds-baris\"><span>Ruang</span><i></i><b>101 · Lantai 1</b></div><div class=\"ds-baris\"><span>Perkiraan</span><i></i><b>± 09.50</b></div></div></div>",
+      "css": ".ds-shadow { width:320px; filter:drop-shadow(0 2px 2px rgba(15,31,61,.06)) drop-shadow(0 10px 18px rgba(15,31,61,.12)); font-family:Manrope, system-ui, sans-serif; color:#111827; } .ds-karcis { background:#fff; padding:22px 20px 26px; -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x; mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x; } .ds-kop { text-align:center; font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#1C3968; } .ds-label { text-align:center; margin-top:16px; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#5D6676; } .ds-nomor { text-align:center; font-size:54px; font-weight:800; letter-spacing:-.02em; line-height:1; margin:8px 0 12px; font-variant-numeric:tabular-nums; } .ds-penanda { display:inline-flex; background:#F37A74; color:#0F1F3D; font-weight:800; font-size:14px; padding:6px 12px; border-radius:4px; } .ds-sobek { border:0; border-top:2px dashed #B9C1CE; margin:18px -20px 12px; } .ds-baris { display:flex; align-items:baseline; gap:8px; font-size:16px; padding:5px 0; } .ds-baris span { color:#5D6676; white-space:nowrap; } .ds-baris i { flex:1; border-bottom:2px dotted #B9C1CE; transform:translateY(-4px); min-width:12px; } .ds-baris b { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }"
+    },
+    {
+      "name": "Session Stub with Quota Pips",
+      "kind": "custom",
+      "refersTo": "potongan",
+      "description": "Doctor session as a torn-off stub; quota as fixed pips plus words.",
+      "html": "<div class=\"ds-stub\"><div class=\"ds-stub-row\"><b>dr. Rizki Savina, Sp.PD</b><i></i><b>09.00</b></div><span class=\"ds-sisa\"><span class=\"ds-pips\"><i></i><i></i><i></i><i></i><i></i><i class=\"ds-habis\"></i><i class=\"ds-habis\"></i></span>Sisa 5 dari 7</span></div>",
+      "css": ".ds-stub { width:320px; display:flex; flex-direction:column; gap:2px; padding:12px 16px 12px 24px; background:#fff; font-family:Manrope, system-ui, sans-serif; color:#111827; filter:drop-shadow(0 2px 2px rgba(15,31,61,.06)) drop-shadow(0 10px 18px rgba(15,31,61,.12)); -webkit-mask:conic-gradient(from 45deg at left,#0000,#000 1deg 89deg,#0000 90deg) 0 50%/100% 14px; mask:conic-gradient(from 45deg at left,#0000,#000 1deg 89deg,#0000 90deg) 0 50%/100% 14px; cursor:pointer; transition:background-color .2s; } .ds-stub:hover { background:#EEF2F8; } .ds-stub-row { display:flex; align-items:baseline; gap:8px; font-size:16px; padding:2px 0 10px; } .ds-stub-row i { flex:1; border-bottom:2px dotted #B9C1CE; transform:translateY(-4px); } .ds-stub-row b:last-child { font-variant-numeric:tabular-nums; } .ds-sisa { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:#5D6676; border-top:2px dashed #B9C1CE; padding-top:8px; } .ds-pips { display:flex; gap:4px; } .ds-pips i { width:9px; height:9px; border-radius:50%; background:#1C3968; } .ds-pips i.ds-habis { background:transparent; box-shadow:inset 0 0 0 1.5px #B9C1CE; }"
+    },
+    {
+      "name": "Registration Stamp",
+      "kind": "custom",
+      "refersTo": "karcis",
+      "description": "Round stamp-coral TERDAFTAR stamp, once, on the slip issued at registration success.",
+      "html": "<span class=\"ds-cap\">TERDAFTAR<small>25·11·26</small></span>",
+      "css": ".ds-cap { width:104px; height:104px; padding:14px; border-radius:50%; border:3px solid #B8433C; box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 6px #B8433C; color:#B8433C; display:grid; place-items:center; text-align:center; font-family:Manrope, system-ui, sans-serif; font-weight:800; font-size:12px; letter-spacing:.03em; line-height:1.25; transform:rotate(-12deg); mix-blend-mode:multiply; } .ds-cap small { display:block; font-size:12px; letter-spacing:.06em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Karcis Antrean",
+    "overview": "Every registration is a karcis: the thermal queue slip Indonesians tear from the antrean machine at hospitals, banks and kelurahan. One huge black number, a perforated tear, the code underneath, receipt lines below. Firdaus Care builds every patient surface from four things found at a queue counter: the counter (cool gray ground), the paper (white slips with torn zigzag edges), the ink (near-black, tabular numerals) and the marker (coral, used only when it is your turn). The hospital's navy carries the institution: the slip header line, the primary buttons, navigation.\n\nThe Android app keeps Material 3 structure (top app bar, navigation bar, filled and tonal buttons, chips, outlined text fields, snackbar) so it behaves like Android; the counter world enters only through color, type and the karcis. The patient web and the TV display speak the same language at larger scale: on the web the karcis fills in beside the form and is \"printed\" on confirmation; the TV shows the same numbers in the same face so a patient can match slip to screen. Density is low and legible for elderly users outdoors: 16px body floor, 48dp targets, WCAG AA.\n\nThe category default (a blue header over stacked rounded white cards and an icon-tile grid) is what this world refuses. Services appear as a Material list, not a tile grid.",
+    "keyCharacteristics": [
+      "White karcis with zigzag torn edges lying on a cool gray counter, no frame needed.",
+      "Queue numbers in Manrope ExtraBold with tabular numerals, near-black ink, never shifting width.",
+      "Receipt rows: label, dotted leader, value.",
+      "Dashed perforation (sobek) separating the number from the details.",
+      "Navy for every action; coral only as the \"your turn\" marker and the registration stamp.",
+      "Material 3 structure, themed, never restyled into something Android users do not recognize.",
+      "The karcis prints out of a slot: the one signature motion."
+    ],
+    "rules": [
+      { "name": "The Marker Rule", "body": "Coral means \"it is your turn\" and nothing else: the \"Sedang dipanggil\" penanda, the \"Giliran Anda\" status, and the registration stamp. No coral buttons, icons, headings, links or decoration. Its rarity is the point.", "section": "colors" },
+      { "name": "The Navy Action Rule", "body": "Every button is navy. White on coral is only 2.7:1, unreadable for elderly patients in sunlight; coral never carries an action.", "section": "colors" },
+      { "name": "The Never-Color-Alone Rule", "body": "Every status color is paired with words (\"Terjadwal\", \"Sudah check-in\", \"Giliran Anda\", \"Selesai\", \"Dibatalkan\"); every quota dot row is paired with \"Sisa 5 dari 7\".", "section": "colors" },
+      { "name": "The Tabular Ink Rule", "body": "Queue numbers, booking codes, times and counts always use tabular numerals, so a number never shifts when it changes.", "section": "typography" },
+      { "name": "The Printed Label Rule", "body": "Uppercase tracked text exists only as a slip's own kop and field labels, never as a decorative line above a page heading.", "section": "typography" },
+      { "name": "The Paper Rule", "body": "A slip has no border and no radius; its edge is the tear. A closed (full) session stub loses its shadow and goes gray: it is no longer a slip you can take.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every slip on the counter gray (#E6EAF0) and let the white paper and its shadow carry the edge.",
+      "Do write queue numbers in Manrope 800 with tabular numerals in near-black ink.",
+      "Do use the label, dotted leader, value row for any key/value detail on a slip.",
+      "Do keep every button navy (filled, tonal, outlined or text), 48px tall, one filled button per screen.",
+      "Do pair every status color with words and every quota pip row with a count.",
+      "Do keep Material 3 structure on Android: top app bar, navigation bar, outlined fields, snackbar.",
+      "Do show the full logo only on navy-900; in the app bar show only the cropped mark.",
+      "Do keep every rejection on a slip followed by a next step and a navy action.",
+      "Do carry the amber MODE DEMO badge on every prototype screen."
+    ],
+    "donts": [
+      "Don't use coral for buttons, links, icons, headings or decoration; never put white text on coral (2.7:1).",
+      "Don't give slips a border or rounded corners; the torn edge is the shape.",
+      "Don't use the karcis for things that are not slips (menus, settings, marketing blocks).",
+      "Don't build a blue header over stacked rounded white cards, or an icon-tile grid of services.",
+      "Don't set text below 12px, or patient-app body text below 16px.",
+      "Don't put uppercase tracked lines above headings as decoration.",
+      "Don't use hard offset shadows; depth is paper on a counter.",
+      "Don't let a closed session disappear; show it gray with the next option."
+    ]
+  }
+}

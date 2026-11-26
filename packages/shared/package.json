@@ -1,0 +1,20 @@
+{
+  "name": "@firdaus/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Konstanta, tipe, dan aturan yang dipakai bersama oleh API, web, dan app",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2"
+  }
+}

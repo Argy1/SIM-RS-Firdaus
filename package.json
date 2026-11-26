@@ -1,0 +1,26 @@
+{
+  "name": "firdaus-care",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipe pendaftaran online Firdaus Hospital (Firdaus Care)",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @firdaus/api db:migrate",
+    "db:seed": "pnpm --filter @firdaus/api db:seed",
+    "db:reset": "pnpm --filter @firdaus/api db:reset",
+    "db:studio": "pnpm --filter @firdaus/api db:studio",
+    "demo:siap": "node scripts/siap-demo.mjs"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.2"
+  }
+}
